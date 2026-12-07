@@ -1,0 +1,16 @@
+# The Forge
+
+Autobattler de mochila em pixel art, feito em um único arquivo HTML (JavaScript puro, sem dependências).
+
+## Como jogar
+
+Abra `index.html` no navegador.
+
+- Escolha um herói: Ferreira, Arqueira ou Monge.
+- Ande pela masmorra escolhendo uma das três passagens (esquerda, frente, direita). Cada uma esconde uma sala: luta, elite, mercador, tesouro, fogueira ou mistério.
+- Monte a mochila (grade 6×4). Itens vizinhos se fortalecem e os itens que não são quadrados podem ser girados (tecla R ou botão direito durante o arraste, ou o botão Girar).
+- No Mercador, solte um item sobre outro para forjar os dois.
+- As lutas são automáticas. Perder custa 1 vida e leva ao Mercador das cinzas.
+- Vença os chefes dos 3 andares e, se quiser, continue na masmorra infinita.
+
+O progresso, o recorde e as "sombras" de jogadas anteriores ficam salvos no `localStorage` do navegador.
