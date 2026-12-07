@@ -14,3 +14,7 @@ Abra `index.html` no navegador.
 - Vença os chefes dos 3 andares e, se quiser, continue na masmorra infinita.
 
 O progresso, o recorde e as "sombras" de jogadas anteriores ficam salvos no `localStorage` do navegador.
+
+## Jogar online
+
+https://nemo-ia.github.io/the-forge-play/ (publicado a partir do repositório público `the-forge-play`, que recebe uma cópia desta branch `main`).
