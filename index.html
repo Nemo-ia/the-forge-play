@@ -168,7 +168,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 <div id="layer"></div>
 <script>
 {
-const PAL={k:'#1a1110',w:'#f4f1ea',s:'#b3bec7',d:'#5d666e',b:'#a86e3c',B:'#62401f',o:'#ff7a1f',y:'#ffd24a',r:'#d8343a',g:'#82d64e',G:'#2f7a2a',p:'#a56be0',c:'#6cc4ff',n:'#e8ae7f',h:'#3a2a20',m:'#a59e95',M:'#5e5852'};
+const PAL={k:'#1a1110',w:'#f4f1ea',s:'#b3bec7',d:'#5d666e',b:'#a86e3c',B:'#62401f',o:'#ff7a1f',y:'#ffd24a',r:'#d8343a',g:'#82d64e',G:'#2f7a2a',p:'#a56be0',c:'#6cc4ff',n:'#e8ae7f',h:'#3a2a20',m:'#a59e95',M:'#5e5852',z:'#8fae6a',Z:'#56703f',F:'#b5524a',e:'#d9d0bc'};
 const SPR={
 dagger:["..........kk",".........kwk","........kwsk",".......kwsk.","......kwsk..",".....kwsk...","..kk.ksk....","..kyksk.....","...kyk......","..kBkyk.....",".kBk..k.....",".kk........."],
 sword:["...kk...","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","kkkyykkk","kyyyyyyk","kkkBBkkk","..kBBk..","..kyyk..","...kk..."],
@@ -198,6 +198,27 @@ fire:[".....o......","....oyo.....","...oyyo..o..","..oyywyo.o..","..oywwyyoo.."
 eye:["............","....kkkk....","..kkppppkk..",".kppwwwwppk.","kppwwkkwwppk","kppwkkkkwppk","kppwwkkwwppk",".kppwwwwppk.","..kkppppkk..","....kkkk....","............","............"],
 ghost:["...kkkkkk...","..kwwwwwwk..",".kwwwwwwwwk.",".kwkkwwkkwk.",".kwkkwwkkwk.",".kwwwwwwwwk.",".kwwwkkwwwk.",".kwwwwwwwwk.",".kwwwwwwwwk.",".kwkwwkwwkk.",".kk.kk.kk...","............"]
 };
+/* formas depois de morrer: 1 zumbi, 2 esqueleto com restos de carne */
+function undead(rows,form){
+  const H=(x,y)=>(x*73+y*151+form*29)%17,cloth='BGohdp';
+  return rows.map((row,y)=>[...row].map((c,x)=>{const h=H(x,y),L=row[x-1],Rr=row[x+1];
+    const eye=c==='k'&&L==='n'&&Rr==='n';
+    if(form===1){
+      if(c==='n')return h<4?'Z':'z';
+      if(eye)return'y';
+      if(c==='r')return'k';
+      if(cloth.includes(c))return h===0?'k':h===1?'Z':h===2?'r':c;
+      return c}
+    const skin=c==='n'||c==='r';
+    if(eye||(skin&&rows[y-1]&&rows[y-1][x]==='k'&&rows[y-1][x-1]==='n'&&rows[y-1][x+1]==='n'))return'k';
+    if(y===5&&skin)return x%2?'w':'k';
+    if(y===4&&skin&&(x===5||x===6))return'M';
+    if(skin)return h<3?'F':h===3?'r':Rr==='k'?'e':'w';
+    if(y>=7&&y<=8&&x>=4&&x<=7&&cloth.includes(c))return x===5||x===6?'e':y===7?'w':'k';
+    if(cloth.includes(c))return h<2?'k':h===2?'F':c;
+    return c}).join(''));
+}
+for(const k of['smith','archer','monk']){SPR[k+'_1']=undead(SPR[k],1);SPR[k+'_2']=undead(SPR[k],2)}
 const SC={};
 const spr=k=>{if(SC[k])return SC[k];const rows=SPR[k],h=rows.length,w=Math.max(...rows.map(r=>r.length));let s='';rows.forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=PAL[row[x]];if(c)s+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${c}"/>`}});return SC[k]=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`};
 
@@ -249,7 +270,7 @@ const KEYS=['dmg','block','heal','burn','poison','hp','sharp','haste','ember','a
 const ACT=['dmg','block','heal','burn','poison'];
 const pct=v=>Math.round(v*100);
 const LBL={dmg:v=>`Causa <b>${v}</b> de dano`,block:v=>`Ganha <b>${v}</b> de bloqueio`,heal:v=>`Cura <b>${v}</b> de vida`,burn:v=>`Aplica <b>${v}</b> de queimadura`,poison:v=>`Aplica <b>${v}</b> de veneno`,hp:v=>`<b>+${v}</b> de vida máxima`,sharp:v=>`Vizinhos que causam dano: <b>+${v}</b> de dano`,haste:v=>`Vizinhos <b>${pct(v)}%</b> mais rápidos`,ember:v=>`Vizinhos aplicam <b>+${v}</b> de queimadura`,amp:v=>`Vizinhos com <b>+${pct(v)}%</b> de efeito`};
-const COLS=6,ROWS=4,BENCH=7,LIVES=5,PER_FLOOR=8,FLOORS_TO_WIN=3;
+const COLS=6,ROWS=4,BENCH=7,LIVES=3,PER_FLOOR=8,FLOORS_TO_WIN=3;
 const NAMES=['Brasa_77','Martelo Torto','Lia da Serra','Corvo','Tibúrcio','Ana Faísca','Grimaldo','Zéfiro','Duda Ferro','Velho Bento','Rosa Cinza','Tonho Bigorna'];
 const RK='fornalha_run2',GK='fornalha_sombras',BK='fornalha_recorde';
 let uidN=Date.now()%100000;
@@ -295,6 +316,12 @@ const giveItem=it=>{if(place(S.grid,it))return true;if(S.bench.length<BENCH){del
 /* ---------- progressão ---------- */
 const floorDef=()=>FLOORS[(S.floor-1)%FLOORS.length];
 const floorName=()=>S.floor>FLOORS_TO_WIN?`Profundezas ${S.floor-FLOORS_TO_WIN}`:floorDef().n;
+const TURN=['',' Você se levanta de novo, mas agora como zumbi.',' A carne cai dos ossos. Você volta como esqueleto, com o que sobrou do corpo.'];
+const form=()=>Math.min(2,S.deaths||0);
+const heroSpr=()=>spr(HEROES[S.hero].spr+(form()?'_'+form():''));
+const FORMS=['',' zumbi',' esqueleto'];
+const heroName=()=>HEROES[S.hero].n+FORMS[form()];
+function die(){S.lives--;S.deaths=(S.deaths||0)+1}
 const power=()=>(S.floor-1)*4+Math.ceil(Math.min(S.room,PER_FLOOR)/2);
 const baseHp=p=>40+10*(p-1);
 const rarCap=p=>p>=4?3:p>=2?2:1;
@@ -307,7 +334,7 @@ function rollDoors(){
 }
 function rollShop(){const cap=rarCap(power());const pool=[];for(const k in DEFS){const r=DEFS[k].rar;if(r<=cap)for(let i=0;i<4-r;i++)pool.push(k)}S.shop=Array.from({length:5},()=>rnd(pool))}
 function newRun(h){
-  S={phase:'path',hero:h,floor:1,room:1,depth:0,gold:12,lives:LIVES,grid:[],bench:[],shop:[],sel:null,run:uid(),modal:null,trail:[],doors:[],cur:null,say:'',sinceShop:0,endless:false,back:'path',bagMode:'bag',ev:null,loot:null,msg:null,won:false,kills:0};
+  S={phase:'path',hero:h,floor:1,room:1,depth:0,gold:12,lives:LIVES,grid:[],bench:[],shop:[],sel:null,run:uid(),modal:null,trail:[],doors:[],cur:null,say:'',sinceShop:0,endless:false,back:'path',bagMode:'bag',ev:null,loot:null,msg:null,won:false,kills:0,deaths:0};
   HEROES[h].start.forEach(k=>place(S.grid,mk(k)));rollDoors();S.entry=true;rollShop();S.phase='shop';render();
 }
 function nextRoom(){
@@ -378,7 +405,7 @@ const effList=(e,cd,self,base)=>{let h='';if(cd)h+=`<li>Recarga <b>${cd}s</b></l
 function renderStats(){
   if(!S||S.phase==='pick'){$('#stats').innerHTML='';return}
   const H=HEROES[S.hero];let hearts='';for(let i=0;i<LIVES;i++)hearts+=`<span class="${i<S.lives?'':'off'}">${spr('heart')}</span>`;
-  $('#stats').innerHTML=`<span class="chip">${spr(H.spr)}${H.n}</span><span class="chip">Andar ${S.floor}</span><span class="chip">${spr('coin')}${S.gold}</span><span class="chip hearts" aria-label="${S.lives} vidas">${hearts}</span><button id="reset" style="min-height:36px;padding:4px 12px">Recomeçar</button>`;
+  $('#stats').innerHTML=`<span class="chip">${heroSpr()}${heroName()}</span><span class="chip">Andar ${S.floor}</span><span class="chip">${spr('coin')}${S.gold}</span><span class="chip hearts" aria-label="${S.lives} vidas">${hearts}</span><button id="reset" style="min-height:36px;padding:4px 12px">Recomeçar</button>`;
 }
 function render(){
   persist();renderStats();const app=$('#app');$('#layer').innerHTML='';
@@ -407,7 +434,7 @@ function floorEndHtml(){const last=S.floor===FLOORS_TO_WIN&&!S.endless;
   return`<div class="room"><div class="icon">${spr('skull')}</div><h2 class="win">${floorDef().boss} caiu!</h2><p class="say">${last?'The Forge é sua. O fundo da masmorra continua chamando, sem fim e cada vez mais quente.':`Uma escada desce para ${FLOORS[S.floor%FLOORS.length].n}. Você recupera 1 vida no caminho.`}</p>
   <div class="row" style="justify-content:center">${last?'<button class="hot" data-act="endless">Continuar na masmorra infinita</button><button data-act="finish">Encerrar jornada com vitória</button>':'<button class="hot" data-act="descend">Descer</button>'}</div></div>`}
 const pickHtml=()=>`<div class="pick"><h2>Escolha quem desce à masmorra</h2><p class="muted" style="margin:0;font-size:16px">Escolha passagens às cegas, monte a mochila, forje itens uns nos outros e vença os chefes de ${FLOORS_TO_WIN} andares.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>`<button class="hero" data-hero="${k}"><div class="por">${spr(h.spr)}</div><h3>${h.n}</h3><span>${h.txt}</span><span class="muted">Começa com: ${h.start.map(s=>DEFS[s].n.toLowerCase()).join(' e ')}</span></button>`).join('')}</div></div>`;
-const endHtml=()=>{const w=S.won;return`<div class="pick" style="text-align:center;justify-items:center"><div style="width:140px">${spr(HEROES[S.hero].spr)}</div><h2 class="${w?'win':'loss'}">${w?'The Forge é sua!':'A brasa se apagou'}</h2><p style="margin:0">${HEROES[S.hero].n} atravessou ${S.depth} salas e chegou ao andar ${S.floor}${S.endless?` (masmorra infinita)`:''}. ${S.kills} lutas vencidas. Recorde: ${bestDepth()} salas.</p><div class="bagwrap"><div class="bag">${S.grid.map(it=>`<div class="${itemCls(it)}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}">${itemArt(it)}</div>`).join('')}</div></div><button class="hot" data-act="again">Nova jornada</button></div>`};
+const endHtml=()=>{const w=S.won;return`<div class="pick" style="text-align:center;justify-items:center"><div style="width:140px">${heroSpr()}</div><h2 class="${w?'win':'loss'}">${w?'The Forge é sua!':'A brasa se apagou'}</h2><p style="margin:0">${heroName()} atravessou ${S.depth} salas e chegou ao andar ${S.floor}${S.endless?` (masmorra infinita)`:''}. ${S.kills} lutas vencidas. Recorde: ${bestDepth()} salas.</p><div class="bagwrap"><div class="bag">${S.grid.map(it=>`<div class="${itemCls(it)}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}">${itemArt(it)}</div>`).join('')}</div></div><button class="hot" data-act="again">Nova jornada</button></div>`};
 
 function manageHtml(){
   const shop=S.phase==='shop',altar=S.phase==='bag'&&S.bagMode==='altar';
@@ -420,7 +447,7 @@ function manageHtml(){
   if(sel){const ef=eff.find(x=>x.it===sel);const e=ef?ef.e:sel.e,cd=ef?ef.cd:sel.cd;insp=`<div class="insp"><div class="art">${spr(sel.spr)}</div><div><h3>${nameOf(sel)}</h3><div class="muted">${sel.w}×${sel.h} · ${cd?'ativo':'passivo'}${sel.tier>1?` · forjado ${sel.tier-1}×`:''}${inGrid(sel)?'':' · na bancada (não luta)'}</div><ul>${effList(e,cd,sel.self,sel.e)}</ul><div class="row" style="margin-top:10px">${sel.w!==sel.h?'<button data-act="rot">Girar ↻</button>':''}${shop?`<button data-act="sell">Vender por ${Math.max(1,Math.floor(sel.value/2))}</button>`:''}</div></div></div>`}
   else if(shop&&S.sel&&S.sel[0]==='s'){const k=S.shop[+S.sel.slice(1)];if(k){const d=DEFS[k];insp=`<div class="insp"><div class="art">${spr(d.spr)}</div><div><h3>${d.n}</h3><div class="muted">${d.w}×${d.h} · ${d.cd?'ativo':'passivo'} · custa ${d.cost}</div><ul>${effList(d.e,d.cd||0,0)}</ul><div class="row" style="margin-top:10px"><button data-act="buy" data-i="${S.sel.slice(1)}" ${S.gold<d.cost?'disabled':''}>Comprar</button></div></div></div>`}}
   const shopHtml=S.shop.map((k,i)=>{if(!k)return`<div class="card empty">Vendido</div>`;const d=DEFS[k];return`<div class="card${S.gold<d.cost?' poor':''}${S.sel==='s'+i?' sel':''}" data-shop="${i}"><div class="art">${spr(d.spr)}</div><div class="nm">${d.n}</div><div class="pr">${spr('coin')}${d.cost}</div></div>`}).join('');
-  const top=shop?`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:24px">${S.entry?'Mercador da entrada':S.afterLoss?'Mercador das cinzas':'Mercador'}</h2><button data-act="reroll" ${S.gold<1?'disabled':''}>Novas ofertas · 1 ouro</button></div>${S.afterLoss?'<p class="muted" style="margin:-4px 0 10px">Você cai, perde 1 vida e acorda ao lado de um mercador. Gaste o que juntou e volte mais forte.</p>':''}<div class="shop">${shopHtml}</div></div>
+  const top=shop?`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:24px">${S.entry?'Mercador da entrada':S.afterLoss?'Mercador das cinzas':'Mercador'}</h2><button data-act="reroll" ${S.gold<1?'disabled':''}>Novas ofertas · 1 ouro</button></div>${S.afterLoss?`<div class="row" style="gap:12px;margin:-4px 0 10px;align-items:center"><div style="width:56px;flex:none">${heroSpr()}</div><p class="muted" style="margin:0">Você cai e perde 1 vida.${TURN[form()]} Um mercador espera ao seu lado: gaste o que juntou e volte mais forte.</p></div>`:''}<div class="shop">${shopHtml}</div></div>
    <div class="zones"><div class="zone sell" data-zone="sell"><b>Vender</b>Solte um item aqui para receber metade do valor.</div><div class="zone" style="border-color:#7a5640"><b style="color:var(--ember)">Bigorna do mercador</b>Solte um item sobre outro para forjar os dois.</div></div>`
    :altar?`<div class="zones"><div class="zone altar" data-zone="altar"><b>Altar sombrio</b>Solte aqui um item ativo: +50% de efeito, mas ele fere você em 2 a cada uso. Só uma oferenda.</div></div>`
    :`<div class="panel"><h2 style="font-size:24px">Mochila</h2><p class="muted" style="margin:4px 0 0">Arraste para reorganizar. Para girar, aperte R ou o botão direito enquanto arrasta, ou toque no item e use Girar. A bancada guarda itens que não lutam.</p></div>`;
@@ -468,7 +495,7 @@ function evAct(a){
   if(a==='altar'){if(!S.grid.concat(S.bench).some(o=>o.cd&&!o.cursed)){S.msg={ic:'eye',t:'O altar se cala',d:'Você não tem nenhum item ativo que o altar aceite.'};S.phase='msg';return render()}S.bagMode='altar';S.sel=null;S.phase='bag';return render()}
   if(a==='beggar'){if(S.gold<4)return toast('Ouro insuficiente');S.gold-=4;const pool=Object.keys(DEFS).filter(k=>DEFS[k].rar>=2&&DEFS[k].rar<=rarCap(P+2));const it=mk(rnd(pool.length?pool:Object.keys(DEFS)));const ok=giveItem(it);S.msg={ic:it.spr,t:'O andarilho sorri',d:ok?`Dentro do pano: ${nameOf(it)}.`:'Dentro do pano havia algo, mas sua mochila e a bancada estão cheias. O velho leva de volta.'};S.phase='msg';return render()}
   if(a==='trapGold'){const g=Math.min(5,S.gold);S.gold-=g;S.msg={ic:'coin',t:'Por pouco',d:`Você pula para trás. ${g} moedas rolam para o buraco.`};S.phase='msg';return render()}
-  if(a==='trapRisk'){if(Math.random()<.5){S.lives--;S.msg={ic:'heart',t:'Lâminas!',d:'As lâminas saem da parede. Você atravessa, mas perde 1 vida.',cls:'loss'}}else S.msg={ic:'heart',t:'Ileso',d:'Você corre e as lâminas cortam só o ar.'};S.phase=S.lives<=0?'end':'msg';if(S.lives<=0)recordDepth();return render()}
+  if(a==='trapRisk'){if(Math.random()<.5){die();S.msg={ic:'heart',t:'Lâminas!',d:'As lâminas saem da parede. Você atravessa, mas perde 1 vida.'+(S.lives>0?TURN[form()]:''),cls:'loss'}}else S.msg={ic:'heart',t:'Ileso',d:'Você corre e as lâminas cortam só o ar.'};S.phase=S.lives<=0?'end':'msg';if(S.lives<=0)recordDepth();return render()}
   if(a==='fount'){if(Math.random()<.6){if(S.lives<LIVES)S.lives++;S.msg={ic:'heart',t:'Água morna',d:S.lives<LIVES?'Você se sente renovado. +1 vida.':'Você se sente renovado.'}}else{const g=Math.min(3,S.gold);S.gold-=g;S.msg={ic:'coin',t:'Que azar',d:`A água ferve e você deixa cair ${g} moedas tentando não se queimar.`}}S.phase='msg';return render()}
 }
 
@@ -569,9 +596,9 @@ function startBattle(kind){
   if(!S.grid.some(o=>o.cd))return toast('Coloque ao menos um item ativo na mochila');
   const p=power(),op=kind==='elite'?p+1:kind==='chefe'?p+2:p;
   saveGhost(p);const o=pickOpp(op,kind);S.sel=null;S.modal=null;S.phase='battle';persist();renderStats();$('#layer').innerHTML='';
-  B={kind,p:mkF(S.grid,S.hero,'Você',HEROES[S.hero].n,p,0),o:mkF(o.items,o.hero,o.name,o.tag,p,kind==='chefe'?10*S.floor:kind==='elite'?5:0),t:0,tick:0,acc:0,speed:1,done:false,res:null,fast:false,shown:false};
+  B={kind,p:mkF(S.grid,S.hero,'Você',heroName(),p,0),o:mkF(o.items,o.hero,o.name,o.tag,p,kind==='chefe'?10*S.floor:kind==='elite'?5:0),t:0,tick:0,acc:0,speed:1,done:false,res:null,fast:false,shown:false};
   const fh=(f,id,cls)=>{let cells='';for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)cells+=`<div class="cell" style="grid-area:${y+1}/${x+1}"></div>`;
-    return`<div class="fighter panel ${cls}" id="${id}"><div class="top">${spr(HEROES[f.hero].spr)}<div><h3>${f.name}</h3><div class="muted">${f.tag}</div></div></div><div class="hpwrap"><div class="hp"><i></i></div><div class="hpt"></div></div><div class="st"></div><div class="bagwrap"><div class="bag mini">${cells}${f.items.map(it=>`<div class="${itemCls(it)}" data-bi="${it.id}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}" title="${nameOf(it)}">${itemArt(it)}${it.cd?'<i class="cdf"></i>':''}</div>`).join('')}</div></div></div>`};
+    return`<div class="fighter panel ${cls}" id="${id}"><div class="top">${f===B.p?heroSpr():spr(HEROES[f.hero].spr)}<div><h3>${f.name}</h3><div class="muted">${f.tag}</div></div></div><div class="hpwrap"><div class="hp"><i></i></div><div class="hpt"></div></div><div class="st"></div><div class="bagwrap"><div class="bag mini">${cells}${f.items.map(it=>`<div class="${itemCls(it)}" data-bi="${it.id}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}" title="${nameOf(it)}">${itemArt(it)}${it.cd?'<i class="cdf"></i>':''}</div>`).join('')}</div></div></div>`};
   $('#app').innerHTML=`<div class="arena">${fh(B.p,'fP','')}<div class="vs"><span class="px">VS</span><span class="t" id="bt">0,0s</span><div class="row" style="justify-content:center"><button data-act="speed" data-v="1" style="border-color:var(--gold)">1×</button><button data-act="speed" data-v="2">2×</button><button data-act="speed" data-v="4">4×</button></div><button data-act="skip">Pular</button></div>${fh(B.o,'fO',kind==='chefe'||kind==='elite'?'foe boss':'foe')}<div class="result" id="bres"></div></div>`;
   for(const[f,id]of[[B.p,'#fP'],[B.o,'#fO']]){const r=$(id);f.ui={hp:r.querySelector('.hp i'),hpt:r.querySelector('.hpt'),st:r.querySelector('.st'),wrap:r.querySelector('.hpwrap')};f.acts.forEach(a=>{const e=r.querySelector(`[data-bi="${a.id}"]`);a.box=e;a.cdf=e&&e.querySelector('.cdf')})}
   drawB();last=0;clearInterval(timer);timer=setInterval(loop,33);window.scrollTo(0,0);
@@ -606,7 +633,7 @@ function finishB(){if(B.shown)return;B.shown=true;const r=B.res,k=B.kind;
 }
 function applyResult(){
   const r=B.res,k=B.kind;B=null;
-  if(r==='loss')S.lives--;
+  if(r==='loss')die();
   if(S.lives<=0){recordDepth();S.phase='end';return render()}
   if(r==='win'){S.kills++;S.gold+=reward(k)}else S.gold+=3;
   if(r==='loss'){S.afterLoss=k;rollShop();S.sel=null;S.phase='shop';return render()}
@@ -619,7 +646,7 @@ function applyResult(){
 function start(data){
   let s=data&&data.phase?data:null;
   if(!s)try{s=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}
-  if(s&&s.phase){S=s;if(S.phase==='battle')S.phase='reveal';S.modal=null}
+  if(s&&s.phase){S=s;if(S.phase==='battle')S.phase='reveal';S.modal=null;if(S.lives>LIVES)S.lives=LIVES;S.deaths=S.deaths||0}
   render();
 }
 window.claude?.hot?.snapshot?.(()=>S);
