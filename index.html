@@ -1223,7 +1223,7 @@ async function pfAuth(path,body){
     if(ACC.cid){try{const d=await pf('LoginWithCustomID',{CustomId:ACC.cid,CreateAccount:false});keep(ACC,d);saveAcc()}catch(e2){ACC.cid=null}if(ACC.cid)return pf(path,body,true)}
     ACC.ticket=null;ACC.et=null;saveAcc();throw e}}
 /* rankings do PlayFab (Leaderboards v2): coluna única "Pontos" = salas atravessadas; o apelido vai no Metadata */
-const BOARDS=[['RankingDiario','Diário'],['RankingSemanal','Semanal'],['RankingMensal','Mensal']];
+const BOARDS=[['RankingDiario','Diário'],['RankingSemanal','Semanal'],['RankingMensal','Mensal'],['RankingGlobal','Global']];
 const DBOARD=[['RankingDesafio','Desafio do dia']];
 const TABS=BOARDS.concat(DBOARD);
 let RANKMSG='';
