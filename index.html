@@ -15,7 +15,7 @@
    COLOUR fuligem #17100d, couro #5a3720, brasa #ff6a1f, ouro #ffc940, roxo de maldição; cada andar tinge a pedra
    TYPE   Pixelify Sans para títulos e números, Rubik para texto
    LAYOUT laptop: cena larga com trilha do andar em cima; mochila à esquerda e painéis à direita; celular: empilhado */
-:root{color-scheme:dark;--bg:#17100d;--panel:#241914;--panel2:#2f211a;--edge:#4a3326;--ink:#f3e6d8;--mute:#bfa58f;--ember:#ff6a1f;--gold:#ffc940;--steel:#8fc3ea;--heal:#ff7b9c;--burn:#ff9a3a;--poison:#9be35f;--curse:#b97cff;--c:clamp(40px,calc((100vw - 76px) / 6),64px)}
+:root{color-scheme:dark;--bg:#17100d;--panel:#241914;--panel2:#2f211a;--edge:#4a3326;--ink:#f3e6d8;--mute:#bfa58f;--ember:#ff6a1f;--gold:#ffc940;--steel:#8fc3ea;--heal:#ff7b9c;--burn:#ff9a3a;--poison:#9be35f;--curse:#b97cff;--ice:#9fe3ff;--c:clamp(40px,calc((100vw - 76px) / 6),64px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:radial-gradient(110% 55% at 50% 105%,#6a2309 0%,#2b130b 45%,var(--bg) 78%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100%}
@@ -84,7 +84,7 @@ main{padding:18px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
 .insp ul{margin:6px 0 0;padding-left:18px;font-size:15px}
 .insp .up{color:var(--gold)}
 .muted{color:var(--mute);font-size:14px}
-.k-dmg{color:#ffd9c2}.k-block{color:var(--steel)}.k-heal{color:var(--heal)}.k-burn{color:var(--burn)}.k-poison{color:var(--poison)}.k-self{color:var(--curse)}
+.k-dmg{color:#ffd9c2}.k-block{color:var(--steel)}.k-heal{color:var(--heal)}.k-burn{color:var(--burn)}.k-poison{color:var(--poison)}.k-self{color:var(--curse)}.k-leech{color:#ff5a6e}.k-freeze{color:var(--ice)}.k-thorns{color:#d2c39a}
 details{font-size:15px;color:var(--mute)}
 details summary{cursor:pointer;color:var(--ink);font-weight:500}
 .modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:60;padding:16px}
@@ -146,7 +146,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 .pop{animation:pop .3s ease-out}
 @keyframes pop{40%{transform:scale(1.14);filter:brightness(1.7)}}
 .fl{position:absolute;right:8px;top:-6px;font:700 22px "Silkscreen","Pixelify Sans",sans-serif;pointer-events:none;animation:fl .9s ease-out forwards;text-shadow:0 2px 0 #000}
-.fl.dmg{color:#fff}.fl.block{color:var(--steel)}.fl.heal{color:var(--heal)}.fl.burn{color:var(--burn)}.fl.poison{color:var(--poison)}.fl.fury{color:#ff4a4a}.fl.self{color:var(--curse)}
+.fl.dmg{color:#fff}.fl.block{color:var(--steel)}.fl.heal{color:var(--heal)}.fl.burn{color:var(--burn)}.fl.poison{color:var(--poison)}.fl.fury{color:#ff4a4a}.fl.self{color:var(--curse)}.fl.leech{color:#ff5a6e}.fl.freeze{color:var(--ice)}.fl.thorns{color:#d2c39a}
 @keyframes fl{to{transform:translateY(-34px);opacity:0}}
 .vs{display:grid;gap:10px;justify-items:center;padding-top:30px}
 .vs .px{font-size:40px;color:var(--ember)}
@@ -156,7 +156,57 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 .win{color:var(--gold)}.loss{color:#ff6b6b}
 @media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}.arena{grid-template-columns:minmax(0,1fr)}.vs{grid-auto-flow:column;padding:0;align-items:center}.fighter{--c:clamp(30px,calc((100vw - 92px) / 6),48px)}}
 @media(max-width:600px){header h1{font-size:32px}.stats{margin-left:0}.insp{grid-template-columns:56px minmax(0,1fr)}.insp .art{width:56px;height:56px}.pip{width:24px;height:24px}.pip svg{width:16px;height:16px}.scene{aspect-ratio:4/3}}
-@media(prefers-reduced-motion:reduce){.pop,.fl,.flick{animation:none}.hp i,.scene>svg{transition:none}}
+/* heróis na escolha */
+.hero .por svg{animation:idle 1.4s steps(2) infinite;transform-origin:50% 100%}
+.hero:hover .por svg{animation-duration:.5s}
+.hero.locked{opacity:.7;cursor:not-allowed}
+.hero.locked:hover{border-color:var(--edge)}
+.hero.locked .por svg{filter:brightness(0);opacity:.55;animation:none}
+/* palco da luta */
+.stage{grid-column:1/-1;position:relative;height:clamp(160px,24vw,230px);border:2px solid var(--edge);border-radius:14px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 110%,color-mix(in srgb,var(--glow) 35%,transparent),transparent 60%),
+  linear-gradient(transparent 62%,#0000004d 62%),
+  repeating-linear-gradient(90deg,transparent 0 46px,#00000033 46px 48px),
+  repeating-linear-gradient(transparent 0 22px,#00000033 22px 24px),
+  linear-gradient(var(--wall) 0 62%,var(--floor) 62%)}
+.actor{position:absolute;bottom:10%;width:clamp(96px,15vw,140px);aspect-ratio:1;transform:translateX(-50%);z-index:2}
+.actor.me{left:28%;--dx:38%}.actor.foe{left:72%;--dx:-38%}
+.actor .mv,.actor .body{width:100%;height:100%;transform-origin:50% 100%}
+.actor .body{animation:idle 1.2s steps(2) infinite}
+.actor.foe .body{animation-delay:-.6s}
+.actor svg{width:100%;height:100%;display:block}
+.actor.foe svg{transform:scaleX(-1);filter:hue-rotate(160deg) saturate(.7)}
+.actor.foe.boss svg{filter:hue-rotate(300deg) saturate(1.6) brightness(.8)}
+.actor .sh{position:absolute;left:18%;right:18%;bottom:-5%;height:10%;background:#0008;border-radius:50%;z-index:-1}
+.actor.atk{animation:lunge .3s ease-out}
+.actor .mv.hurt{animation:shake .3s linear,flash .3s steps(2)}
+.actor .mv.cold{filter:hue-rotate(180deg) saturate(2) brightness(1.3);transition:filter .2s}
+.actor .mv.fall{animation:fall .8s ease-in forwards}
+.actor.foe .mv.fall{animation-name:fallR}
+.actor .mv.cheer{animation:cheer .45s ease-in-out 4}
+.actor .mv.fall+.sh,.actor .mv.fall~.sh{opacity:.3}
+@keyframes idle{50%{transform:translateY(3%) scaleY(.95)}}
+@keyframes lunge{40%{transform:translateX(calc(-50% + var(--dx)))}}
+@keyframes shake{20%{transform:translateX(-7%)}40%{transform:translateX(7%)}60%{transform:translateX(-5%)}80%{transform:translateX(3%)}}
+@keyframes flash{0%{filter:brightness(3) saturate(0)}}
+@keyframes fall{to{transform:translateY(8%) rotate(-90deg);opacity:.55}}
+@keyframes fallR{to{transform:translateY(8%) rotate(90deg);opacity:.55}}
+@keyframes cheer{50%{transform:translateY(-22%)}}
+.pt{position:absolute;width:var(--s,6px);height:var(--s,6px);left:var(--x);top:var(--y);z-index:3;pointer-events:none;animation:pt var(--d,.6s) ease-out forwards}
+.pt.spark{background:#fff3b0;box-shadow:0 0 6px #ffd24a}
+.pt.blood{background:#d8343a}
+.pt.flame{background:var(--burn);box-shadow:0 0 8px #ff6a1f;--d:.8s}
+.pt.bubble{background:transparent;border:2px solid var(--poison);border-radius:50%;--d:.9s}
+.pt.snow{background:var(--ice);box-shadow:0 0 6px #9fe3ff;--d:.9s}
+.pt.heal{background:var(--heal);--d:.9s}
+.pt.leech{background:#ff5a6e;--d:.7s}
+.pt.thorn{background:#d2c39a;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pt.block{background:var(--steel);--d:.5s}
+.pt.fury{background:#ff4a4a;--d:.5s}
+@keyframes pt{to{transform:translate(var(--tx),var(--ty));opacity:0}}
+.ring{position:absolute;left:var(--x);top:var(--y);width:10px;height:10px;margin:-5px 0 0 -5px;border:3px solid var(--steel);border-radius:50%;z-index:3;pointer-events:none;animation:ring .45s ease-out forwards}
+@keyframes ring{to{transform:scale(11);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop,.fl,.flick,.hero .por svg,.actor,.actor *,.pt,.ring{animation:none!important}.hp i,.scene>svg{transition:none}.pt,.ring{display:none}}
 </style>
 </head>
 <body>
@@ -168,7 +218,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 <div id="layer"></div>
 <script>
 {
-const PAL={k:'#1a1110',w:'#f4f1ea',s:'#b3bec7',d:'#5d666e',b:'#a86e3c',B:'#62401f',o:'#ff7a1f',y:'#ffd24a',r:'#d8343a',g:'#82d64e',G:'#2f7a2a',p:'#a56be0',c:'#6cc4ff',n:'#e8ae7f',h:'#3a2a20',m:'#a59e95',M:'#5e5852',z:'#8fae6a',Z:'#56703f',F:'#b5524a',e:'#d9d0bc'};
+const PAL={k:'#1a1110',w:'#f4f1ea',s:'#b3bec7',d:'#5d666e',b:'#a86e3c',B:'#62401f',o:'#ff7a1f',y:'#ffd24a',r:'#d8343a',g:'#82d64e',G:'#2f7a2a',p:'#a56be0',c:'#6cc4ff',n:'#e8ae7f',h:'#3a2a20',m:'#a59e95',M:'#5e5852',z:'#8fae6a',Z:'#56703f',F:'#b5524a',e:'#d9d0bc',i:'#d6f4ff',u:'#4a8fe0',R:'#8e1f2c'};
 const SPR={
 dagger:["..........kk",".........kwk","........kwsk",".......kwsk.","......kwsk..",".....kwsk...","..kk.ksk....","..kyksk.....","...kyk......","..kBkyk.....",".kBk..k.....",".kk........."],
 sword:["...kk...","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","..kwsk..","kkkyykkk","kyyyyyyk","kkkBBkkk","..kBBk..","..kyyk..","...kk..."],
@@ -196,11 +246,31 @@ skull:["...kkkkkk...","..kwwwwwwk..",".kwwwwwwwwk.",".kwkkwwkkwk.",".kwkkwwkkwk.
 chest:["............","..kkkkkkkk..",".kbbbbbbbbk.","kbBbbbbbbBbk","kbbbbbbbbbbk","kkkkkyykkkkk","kbbbkyykbbbk","kbBbbkkbbBbk","kbbbbbbbbbbk","kbBbbbbbbBbk","kkkkkkkkkkkk","............"],
 fire:[".....o......","....oyo.....","...oyyo..o..","..oyywyo.o..","..oywwyyoo..",".oyywwwyyo..",".oyywwwyyyo.","..oyyyyyyo..","kBbkBbkBbk..",".kBbkBbkBk..","..kkkkkkk...","............"],
 eye:["............","....kkkk....","..kkppppkk..",".kppwwwwppk.","kppwwkkwwppk","kppwkkkkwppk","kppwwkkwwppk",".kppwwwwppk.","..kkppppkk..","....kkkk....","............","............"],
+rogue:["...kkkkkk...","..khhhhhhk..",".khhnnnnhhk.",".khnknnknhk.",".khnnnnnnhk.","..khkkkkhk..","..khhhhhhk..",".knhhyyhhnk.",".knhhhhhhnk.","..khhhhhhk..","...khk.khk..","...kkk.kkk.."],
+paladin:["....kyyk....","...kssssk...","..kssssssk..","..knknnknk..","..knnnnnnk..","...knrrnk...","..kssssssk..",".knssRRssnk.",".knsRRRRsnk.","..kssRRssk..","...kdk.kdk..","...kkk.kkk.."],
+pyro:[".....kkk....","...kkRRRk...",".kkyyyyyykk.","..knknnknk..","..knnnnnnk..","...knrrnk...","..kRRRRRRk..",".knRRooRRnk.",".knRRRRRRnk.","..kRRRRRRk..","..kRRRRRRk..","..kkkkkkkk.."],
+barb:[".k........k.",".kwkkkkkkwk.","..kssssssk..","..knknnknk..","..knnnnnnk..","..kbnrrnbk..",".kknbbbbnkk.","knnnBnnnnnnk","knnnnBnnnnnk",".kBBBBBBBBk.","...kBk.kBk..","...kkk.kkk.."],
+spear:["...kk...","..kwsk..","..kwsk..",".kwssdk.","..kssk..","...kk...","...kBk..","...kbk..","...kBk..","...kbk..","...kBk..","...kbk..","...kBk..","...kbk..","...kBk..","....k..."],
+hammer:["............",".kkkkkkkkkk.",".kwssssssdk.",".kssssssddk.",".kkkkkkkkkk.",".....kBk....",".....kbk....",".....kBk....",".....kbk....",".....kBk....",".....kyk....",".....kkk...."],
+scythe:["..kkkk..",".kwsssk.","kwsk.kBk","ksk..kbk","kk...kBk",".....kbk",".....kBk",".....kbk",".....kRk",".....kBk",".....kbk",".....kBk",".....kbk",".....kBk",".....kbk","......k."],
+fang:["............","..kkkkkkkk..",".kwwwwwwwwk.",".kwwwwwwwek.","..kwwwwwek..","..kwwwweek..","...kwwwek...","...kwweek...","....kwek....","....krrk....",".....rk.....","......r....."],
+ice:[".....kk.....","....kick....","...kiwick...","...kiwcck...","..kiwccuck..","..kiwccuck..","..kicccuck..","..kiccuuck..","...kccuck...","...kcuuck...","....kuuk....",".....kk....."],
+scepter:["..kkkk..",".kiicck.",".kicuuk.",".kccuuk.","..kuuk..","...kk...","..kyyk..","...ksk..","...kdk..","...ksk..","...kdk..","...ksk..","...kdk..","...ksk..","..kyyk..","...kk..."],
+mail:["..w......w..",".kmk.kk.kmk.","kmmmkmmkmmmk","kmMmmmmmmMmk","wmmMmmmmMmmw",".kmmmmmmmmk.","kmMmmmmmmMmk","wkmmmmmmmmkw","kmMmmmmmmMmk",".kmmmmmmmmk.","..kkkkkkkk..","............"],
+thistle:["....p..p....","...pkppkp...","..p.kppk.p..","...kppppk...","...kgggGk...","..kgkggkGk..","....kggk....","....kGGk....","..kgkGk.....",".kggkGk.....","..kkkGk.....","....kk......"],
+studs:[".kkkkkk.","ksswssdk","ksbbbbdk","kswbbwdk","ksbbbbdk","ksbbbbdk","kswbbwdk","ksbbbbdk","ksbbbbdk","kswbbwdk","ksbbbbdk",".ksbbdk.",".kswwdk.","..ksdk..","..kssk..","...kk..."],
+bomb:[".........o..","........oyo.",".......kB...","......kB....","...kkkkk....","..kMMMMMk...",".kMwMMMMMk..",".kMMMMMMMk..",".kMMMMMMMk..",".kMMMMMMMk..","..kMMMMMk...","...kkkkk...."],
+xbow:["...........kk...","..........kbk...","kkkkkkkkkkkbkkk.","kBbbbbbbbbbbsswk","kBbbbbbbbbbbsswk","kkkkkkkkkkkbkkk.","..........kbk...","...........kk..."],
+acid:["..y.kkkk....","....kMMk.y..","....kwwk....","...kwyyyk...","..kwyyygyk..",".kwyyggyyyk.",".kwyggyygyk.",".kyyyyggyyk.",".kyggyyyyyk.","..kyyyyyyk..","...kkkkkk...","............"],
+bandage:["............","...kkkkkk...","..kwwwwwwk..",".kwwwwwwwwk.",".kwwkkkkwek.",".kwkemmekek.",".kwkemmekek.",".kwwkkkkwek.",".kwwwwwwwek.","..kwwwwrek..","...kkkkkkwwk","..........kk"],
+tome:["............",".kkkkkkkkk..","kRRRRRRRRRk.","kRRRRyRRRRkw","kRRRyoyRRRkw","kRRRyooyRRkw","kRRRyoyyRRkw","kRRRRyyRRRkw","kRRRRRRRRRkw","kkkkkkkkkkkw",".kkkkkkkkkkk","............"],
+glass:["..kkkkkkkk..","..kBBBBBBk..","...kwwwwk...","...kwyyyk...","....kyyk....",".....kk.....",".....kk.....","....kwwk....","...kwwyyk...","...kyyyyk...","..kBBBBBBk..","..kkkkkkkk.."],
+troll:["............","..kk...kk...",".kGgk.kGgk..","kGgggkGgggk.","kGgwgggggggk","kGgggggggggk",".kGgggggggk.","..kGgggggk..","...kGgggk...","....kGgk....",".....kk.....","............"],
 ghost:["...kkkkkk...","..kwwwwwwk..",".kwwwwwwwwk.",".kwkkwwkkwk.",".kwkkwwkkwk.",".kwwwwwwwwk.",".kwwwkkwwwk.",".kwwwwwwwwk.",".kwwwwwwwwk.",".kwkwwkwwkk.",".kk.kk.kk...","............"]
 };
 /* formas depois de morrer: 1 zumbi, 2 esqueleto com restos de carne */
 function undead(rows,form){
-  const H=(x,y)=>(x*73+y*151+form*29)%17,cloth='BGohdp';
+  const H=(x,y)=>(x*73+y*151+form*29)%17,cloth='BGohdpMRs';
   return rows.map((row,y)=>[...row].map((c,x)=>{const h=H(x,y),L=row[x-1],Rr=row[x+1];
     const eye=c==='k'&&L==='n'&&Rr==='n';
     if(form===1){
@@ -218,7 +288,7 @@ function undead(rows,form){
     if(cloth.includes(c))return h<2?'k':h===2?'F':c;
     return c}).join(''));
 }
-for(const k of['smith','archer','monk']){SPR[k+'_1']=undead(SPR[k],1);SPR[k+'_2']=undead(SPR[k],2)}
+for(const k of['smith','archer','monk','rogue','paladin','pyro','barb']){SPR[k+'_1']=undead(SPR[k],1);SPR[k+'_2']=undead(SPR[k],2)}
 const SC={};
 const spr=k=>{if(SC[k])return SC[k];const rows=SPR[k],h=rows.length,w=Math.max(...rows.map(r=>r.length));let s='';rows.forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=PAL[row[x]];if(c)s+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${c}"/>`}});return SC[k]=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`};
 
@@ -238,12 +308,33 @@ const DEFS={
  fole:{n:'Fole',f:0,a:['ligeiro','ligeira'],spr:'bellows',w:2,h:1,cost:6,rar:2,e:{haste:.15}},
  runa:{n:'Runa de brasa',f:1,a:['rúnico','rúnica'],spr:'rune',w:1,h:1,cost:5,rar:2,e:{ember:1}},
  amuleto:{n:'Amuleto',f:0,a:['robusto','robusta'],spr:'amulet',w:1,h:1,cost:5,rar:2,e:{hp:12}},
- bigorna:{n:'Bigorna',f:1,a:['temperado','temperada'],spr:'anvil',w:2,h:2,cost:9,rar:3,e:{amp:.3}}
+ bigorna:{n:'Bigorna',f:1,a:['temperado','temperada'],spr:'anvil',w:2,h:2,cost:9,rar:3,e:{amp:.3}},
+ lanca:{n:'Lança',f:1,a:['perfurante','perfurante'],spr:'spear',w:1,h:2,cost:5,rar:1,cd:3.2,e:{dmg:9}},
+ cristal:{n:'Cristal de gelo',f:0,a:['gélido','gélida'],spr:'ice',w:1,h:1,cost:4,rar:1,cd:3.8,e:{freeze:.5}},
+ cardo:{n:'Cardo',f:0,a:['espinhoso','espinhosa'],spr:'thistle',w:1,h:1,cost:3,rar:1,e:{thorns:1}},
+ bandagem:{n:'Bandagem',f:1,a:['curativo','curativa'],spr:'bandage',w:1,h:1,cost:3,rar:1,cd:3.2,e:{heal:4}},
+ martelo:{n:'Martelo de guerra',f:0,a:['pesado','pesada'],spr:'hammer',w:2,h:2,cost:8,rar:2,cd:4.4,e:{dmg:15,freeze:.5}},
+ foice:{n:'Foice',f:1,a:['sanguinário','sanguinária'],spr:'scythe',w:1,h:2,cost:7,rar:2,cd:3,e:{dmg:6,leech:.5}},
+ presa:{n:'Presa de vampiro',f:1,a:['vampírico','vampírica'],spr:'fang',w:1,h:1,cost:6,rar:2,e:{vamp:.25}},
+ cota:{n:'Cota de espinhos',f:1,a:['espinhento','espinhenta'],spr:'mail',w:2,h:2,cost:7,rar:2,e:{thorns:3,hp:6}},
+ cravado:{n:'Escudo cravado',f:0,a:['cravejado','cravejada'],spr:'studs',w:1,h:2,cost:6,rar:2,cd:3.2,e:{block:6,thorns:2}},
+ bomba:{n:'Bomba de fuligem',f:1,a:['explosivo','explosiva'],spr:'bomb',w:1,h:1,cost:6,rar:2,cd:5,e:{dmg:6,burn:4}},
+ besta:{n:'Besta',f:1,a:['implacável','implacável'],spr:'xbow',w:2,h:1,cost:7,rar:2,cd:3.4,e:{dmg:11}},
+ acido:{n:'Ácido',f:0,a:['corrosivo','corrosiva'],spr:'acid',w:1,h:1,cost:5,rar:2,cd:2.8,e:{dmg:2,poison:2}},
+ tomo:{n:'Tomo de chamas',f:0,a:['flamejante','flamejante'],spr:'tome',w:1,h:1,cost:7,rar:2,cd:3.6,e:{burn:4}},
+ cetro:{n:'Cetro do inverno',f:0,a:['invernal','invernal'],spr:'scepter',w:1,h:2,cost:9,rar:3,cd:3.6,e:{dmg:5,freeze:.8}},
+ ampulheta:{n:'Ampulheta',f:1,a:['veloz','veloz'],spr:'glass',w:1,h:1,cost:8,rar:3,e:{haste:.2}},
+ coracao:{n:'Coração de troll',f:0,a:['regenerante','regenerante'],spr:'troll',w:1,h:1,cost:9,rar:3,cd:2.5,e:{heal:5,hp:10}}
 };
+/* lock: quantos chefes vencidos (somando todas as jornadas) liberam o herói */
 const HEROES={
  ferreira:{n:'Ferreira',spr:'smith',txt:'Forjar custa 2 de ouro a menos.',start:['adaga','amolar'],hp:0,haste:0,forge:-2},
  arqueira:{n:'Arqueira',spr:'archer',txt:'Todos os itens ficam 10% mais rápidos.',start:['arco'],hp:0,haste:.1,forge:0},
- monge:{n:'Monge',spr:'monk',txt:'Começa cada luta com +15 de vida.',start:['broquel','tocha'],hp:15,haste:0,forge:0}
+ monge:{n:'Monge',spr:'monk',txt:'Começa cada luta com +15 de vida.',start:['broquel','tocha'],hp:15,haste:0,forge:0},
+ ladino:{n:'Ladino',spr:'rogue',txt:'Itens que envenenam aplicam +1 de veneno.',start:['adaga','veneno'],hp:0,haste:0,forge:0,plus:{poison:1},lock:1},
+ paladina:{n:'Paladina',spr:'paladin',txt:'Todo bloqueio fica 30% maior.',start:['escudo','adaga'],hp:0,haste:0,forge:0,amp:{block:.3},lock:2},
+ piromante:{n:'Piromante',spr:'pyro',txt:'Itens que queimam aplicam +1 de queimadura.',start:['cajado'],hp:0,haste:0,forge:0,plus:{burn:1},lock:3},
+ barbaro:{n:'Bárbaro',spr:'barb',txt:'Causa 25% mais dano, mas tem 10 de vida a menos.',start:['machado'],hp:-10,haste:0,forge:0,amp:{dmg:.25},lock:4}
 };
 /* andares: cores da pedra e chefe */
 const FLOORS=[
@@ -266,13 +357,16 @@ const EVENTS={
  armadilha:{t:'Armadilha',d:'O chão estala sob seus pés. Dá para pular para trás e deixar cair moedas, ou atravessar correndo.',ops:[['Perder 5 ouros','trapGold'],['Correr (metade das vezes custa 1 vida)','trapRisk']]},
  fonte:{t:'Fonte de brasa',d:'Uma água que brilha como lava morna borbulha numa bacia de pedra.',ops:[['Beber (60%: +1 vida, 40%: perde 3 ouros)','fount'],['Não arriscar','leave']]}
 };
-const KEYS=['dmg','block','heal','burn','poison','hp','sharp','haste','ember','amp'];
+const KEYS=['dmg','block','heal','burn','poison','leech','freeze','thorns','hp','sharp','haste','ember','vamp','amp'];
+const KCLS=['dmg','block','heal','burn','poison','leech','freeze','thorns'];
 const ACT=['dmg','block','heal','burn','poison'];
 const pct=v=>Math.round(v*100);
-const LBL={dmg:v=>`Causa <b>${v}</b> de dano`,block:v=>`Ganha <b>${v}</b> de bloqueio`,heal:v=>`Cura <b>${v}</b> de vida`,burn:v=>`Aplica <b>${v}</b> de queimadura`,poison:v=>`Aplica <b>${v}</b> de veneno`,hp:v=>`<b>+${v}</b> de vida máxima`,sharp:v=>`Vizinhos que causam dano: <b>+${v}</b> de dano`,haste:v=>`Vizinhos <b>${pct(v)}%</b> mais rápidos`,ember:v=>`Vizinhos aplicam <b>+${v}</b> de queimadura`,amp:v=>`Vizinhos com <b>+${pct(v)}%</b> de efeito`};
+const LBL={dmg:v=>`Causa <b>${v}</b> de dano`,block:v=>`Ganha <b>${v}</b> de bloqueio`,heal:v=>`Cura <b>${v}</b> de vida`,burn:v=>`Aplica <b>${v}</b> de queimadura`,poison:v=>`Aplica <b>${v}</b> de veneno`,hp:v=>`<b>+${v}</b> de vida máxima`,sharp:v=>`Vizinhos que causam dano: <b>+${v}</b> de dano`,haste:v=>`Vizinhos <b>${pct(v)}%</b> mais rápidos`,ember:v=>`Vizinhos aplicam <b>+${v}</b> de queimadura`,amp:v=>`Vizinhos com <b>+${pct(v)}%</b> de efeito`,leech:v=>`Rouba <b>${pct(Math.min(1,v))}%</b> do dano como vida`,freeze:v=>`Congela: atrasa os itens do inimigo em <b>${String(Math.min(1.5,v)).replace('.',',')}s</b>`,thorns:v=>`Espinhos: quem acerta você leva <b>${v}</b> de dano`,vamp:v=>`Vizinhos que causam dano roubam <b>+${pct(v)}%</b> como vida`};
 const COLS=6,ROWS=4,BENCH=7,LIVES=3,PER_FLOOR=8,FLOORS_TO_WIN=3;
 const NAMES=['Brasa_77','Martelo Torto','Lia da Serra','Corvo','Tibúrcio','Ana Faísca','Grimaldo','Zéfiro','Duda Ferro','Velho Bento','Rosa Cinza','Tonho Bigorna'];
-const RK='fornalha_run2',GK='fornalha_sombras',BK='fornalha_recorde';
+const RK='fornalha_run2',GK='fornalha_sombras',BK='fornalha_recorde',WK='fornalha_chefes';
+const bossWins=()=>{try{return+(localStorage.getItem(WK)||0)}catch(e){return 0}};
+const locked=h=>(h.lock||0)>bossWins();
 let uidN=Date.now()%100000;
 const uid=()=>'i'+(uidN++)+Math.random().toString(36).slice(2,5);
 const rnd=a=>a[Math.random()*a.length|0];
@@ -294,9 +388,14 @@ function fuse(a,b){
 const forgeCost=(a,b)=>Math.max(1,2*(Math.max(a.tier,b.tier)+1)+(HEROES[S.hero].forge||0));
 const adj=(a,b)=>{const ox=a.x<b.x+b.w&&b.x<a.x+a.w,oy=a.y<b.y+b.h&&b.y<a.y+a.h;return(ox&&(a.y+a.h===b.y||b.y+b.h===a.y))||(oy&&(a.x+a.w===b.x||b.x+b.w===a.x))};
 function effective(items,H){
-  return items.map(it=>{const e={...it.e};let cd=it.cd,amp=0,sh=0,ha=0,em=0;
-    for(const o of items){if(o===it||!adj(it,o))continue;amp+=o.e.amp||0;sh+=o.e.sharp||0;ha+=o.e.haste||0;em+=o.e.ember||0}
-    if(cd){if(e.dmg)e.dmg+=sh;if(em)e.burn=(e.burn||0)+em;for(const k of ACT)if(e[k])e[k]=Math.round(e[k]*(1+amp));cd=r2(cd/(1+ha+(H.haste||0)))}
+  return items.map(it=>{const e={...it.e};let cd=it.cd,amp=0,sh=0,ha=0,em=0,va=0;
+    for(const o of items){if(o===it||!adj(it,o))continue;amp+=o.e.amp||0;sh+=o.e.sharp||0;ha+=o.e.haste||0;em+=o.e.ember||0;va+=o.e.vamp||0}
+    if(cd){if(e.dmg)e.dmg+=sh;if(em)e.burn=(e.burn||0)+em;
+      if(H.plus)for(const k in H.plus)if(e[k])e[k]+=H.plus[k];
+      for(const k of ACT)if(e[k])e[k]=Math.round(e[k]*(1+amp+((H.amp&&H.amp[k])||0)));
+      if(e.freeze)e.freeze=r2(e.freeze*(1+amp));
+      if(va&&e.dmg)e.leech=r2((e.leech||0)+va);
+      cd=r2(cd/(1+ha+(H.haste||0)))}
     return{it,e,cd}});
 }
 const fitsIn=(list,it,x,y,ign)=>{if(x<0||y<0||x+it.w>COLS||y+it.h>ROWS)return false;return!list.some(o=>o.id!==ign&&x<o.x+o.w&&o.x<x+it.w&&y<o.y+o.h&&o.y<y+it.h)};
@@ -401,7 +500,7 @@ function sceneSvg(){
 /* ---------- render ---------- */
 const itemArt=it=>`${spr(it.spr)}${it.tier>1?`<span class="tier">+${it.tier-1}</span>`:''}${it.srcs.length?`<span class="srcs">${it.srcs.map(spr).join('')}</span>`:''}`;
 const itemCls=it=>`item r${DEFS[it.base].rar}${it.tier>1?' fz':''}${it.cursed?' cursed':''}${it.rot?' rot':''}`;
-const effList=(e,cd,self,base)=>{let h='';if(cd)h+=`<li>Recarga <b>${cd}s</b></li>`;for(const k of KEYS)if(e[k]){const up=base&&base[k]!==e[k];h+=`<li class="k-${ACT.includes(k)?k:'x'}${up?' up':''}">${LBL[k](e[k])}${up?' (com vizinhos)':''}</li>`}if(self)h+=`<li class="k-self">Fere você em <b>${self}</b> a cada uso</li>`;return h};
+const effList=(e,cd,self,base)=>{let h='';if(cd)h+=`<li>Recarga <b>${cd}s</b></li>`;for(const k of KEYS)if(e[k]){const up=base&&base[k]!==e[k];h+=`<li class="k-${KCLS.includes(k)?k:'x'}${up?' up':''}">${LBL[k](e[k])}${up?' (com vizinhos)':''}</li>`}if(self)h+=`<li class="k-self">Fere você em <b>${self}</b> a cada uso</li>`;return h};
 
 function renderStats(){
   if(!S||S.phase==='pick'){$('#stats').innerHTML='';return}
@@ -432,9 +531,9 @@ function treasureHtml(){return`<div class="room"><div class="icon">${spr('chest'
 function eventHtml(){const E=EVENTS[S.ev];return`<div class="room"><div class="icon">${spr('eye')}</div><h2>${E.t}</h2><p class="say">${E.d}</p><div class="row" style="justify-content:center">${E.ops.map(([l,a],i)=>`<button class="${i?'':'hot'}" data-act="ev" data-a="${a}">${l}</button>`).join('')}</div></div>`}
 function msgHtml(){const M=S.msg;return`<div class="room"><div class="icon">${spr(M.ic)}</div><h2 class="${M.cls||''}">${M.t}</h2><p class="say">${M.d}</p><div class="row" style="justify-content:center"><button class="hot" data-act="${M.next||'next'}">${M.btn||'Seguir caminho'}</button></div></div>`}
 function floorEndHtml(){const last=S.floor===FLOORS_TO_WIN&&!S.endless;
-  return`<div class="room"><div class="icon">${spr('skull')}</div><h2 class="win">${floorDef().boss} caiu!</h2><p class="say">${last?'The Forge é sua. O fundo da masmorra continua chamando, sem fim e cada vez mais quente.':`Uma escada desce para ${FLOORS[S.floor%FLOORS.length].n}. ${S.lives<LIVES?`Você recupera 1 vida no caminho.${form()===2?' A carne volta aos ossos: você será zumbi de novo.':form()===1?' A cor volta à pele: você será humano de novo.':''}`:''}`}</p>
+  return`<div class="room"><div class="icon">${spr('skull')}</div><h2 class="win">${floorDef().boss} caiu!</h2><p class="say">${last?'The Forge é sua. O fundo da masmorra continua chamando, sem fim e cada vez mais quente.':`Uma escada desce para ${FLOORS[S.floor%FLOORS.length].n}. ${S.lives<LIVES?`Você recupera 1 vida no caminho.${form()===2?' A carne volta aos ossos: você será zumbi de novo.':form()===1?' A cor volta à pele: você será humano de novo.':''}`:''}`}</p>${S.newHero?`<p class="win" style="margin:0">Novo herói liberado: ${S.newHero}! Ele aparece na escolha da próxima jornada.</p>`:''}
   <div class="row" style="justify-content:center">${last?'<button class="hot" data-act="endless">Continuar na masmorra infinita</button><button data-act="finish">Encerrar jornada com vitória</button>':'<button class="hot" data-act="descend">Descer</button>'}</div></div>`}
-const pickHtml=()=>`<div class="pick"><h2>Escolha quem desce à masmorra</h2><p class="muted" style="margin:0;font-size:16px">Escolha passagens às cegas, monte a mochila, forje itens uns nos outros e vença os chefes de ${FLOORS_TO_WIN} andares.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>`<button class="hero" data-hero="${k}"><div class="por">${spr(h.spr)}</div><h3>${h.n}</h3><span>${h.txt}</span><span class="muted">Começa com: ${h.start.map(s=>DEFS[s].n.toLowerCase()).join(' e ')}</span></button>`).join('')}</div></div>`;
+const pickHtml=()=>`<div class="pick"><h2>Escolha quem desce à masmorra</h2><p class="muted" style="margin:0;font-size:16px">Escolha passagens às cegas, monte a mochila, forje itens uns nos outros e vença os chefes de ${FLOORS_TO_WIN} andares.</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>locked(h)?`<button class="hero locked" disabled><div class="por">${spr(h.spr)}</div><h3>???</h3><span>Vença ${h.lock} chefe${h.lock>1?'s':''} para liberar.</span><span class="muted">Chefes vencidos até agora: ${bossWins()}</span></button>`:`<button class="hero" data-hero="${k}"><div class="por">${spr(h.spr)}</div><h3>${h.n}</h3><span>${h.txt}</span><span class="muted">Começa com: ${h.start.map(s=>DEFS[s].n.toLowerCase()).join(' e ')}</span></button>`).join('')}</div></div>`;
 const endHtml=()=>{const w=S.won;return`<div class="pick" style="text-align:center;justify-items:center"><div style="width:140px">${heroSpr()}</div><h2 class="${w?'win':'loss'}">${w?'The Forge é sua!':'A brasa se apagou'}</h2><p style="margin:0">${heroName()} atravessou ${S.depth} salas e chegou ao andar ${S.floor}${S.endless?` (masmorra infinita)`:''}. ${S.kills} lutas vencidas. Recorde: ${bestDepth()} salas.</p><div class="bagwrap"><div class="bag">${S.grid.map(it=>`<div class="${itemCls(it)}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}">${itemArt(it)}</div>`).join('')}</div></div><button class="hot" data-act="again">Nova jornada</button></div>`};
 
 function manageHtml(){
@@ -456,7 +555,7 @@ function manageHtml(){
   return`<div class="play"><section><p class="lbl">Mochila: só o que está aqui entra na luta</p><div class="bagwrap"><div class="bag" id="bag">${cells}${gi}</div></div>
   <p class="lbl" style="margin-top:14px">Bancada</p><div class="bench" id="bench">${bench}</div></section>
   <section class="side">${top}<div class="panel">${insp}</div><div class="row" style="justify-content:flex-end">${leave}</div>
-  <details><summary>Como jogar</summary><p>Cada andar tem ${PER_FLOOR} salas e um chefe. Nas setas você não sabe o que vem: luta, elite, mercador, tesouro, fogueira ou mistério. Só o que está na mochila luta. Solte um item sobre outro no Mercador para <b>forjar</b>: o resultado fica com o formato do item de baixo e soma os efeitos. Passivos (pedra, fole, runa, bigorna) fortalecem os vizinhos que encostam neles. Queimadura fere a cada segundo e diminui; veneno fere e não passa. Depois de 20s a fúria da masmorra fere os dois lados. Perder uma luta custa 1 vida. Vença ${FLOORS_TO_WIN} chefes para conquistar The Forge.</p></details></section></div>`;
+  <details><summary>Como jogar</summary><p>Cada andar tem ${PER_FLOOR} salas e um chefe. Nas setas você não sabe o que vem: luta, elite, mercador, tesouro, fogueira ou mistério. Só o que está na mochila luta. Solte um item sobre outro no Mercador para <b>forjar</b>: o resultado fica com o formato do item de baixo e soma os efeitos. Passivos (como pedra, fole, runa, presa e bigorna) fortalecem os vizinhos que encostam neles. Espinhos ferem quem acerta você. Gelo atrasa os itens do inimigo. Roubo de vida transforma parte do dano em cura. Cada chefe vencido libera um herói novo. Queimadura fere a cada segundo e diminui; veneno fere e não passa. Depois de 20s a fúria da masmorra fere os dois lados. Perder uma luta custa 1 vida. Vença ${FLOORS_TO_WIN} chefes para conquistar The Forge.</p></details></section></div>`;
 }
 function renderModal(){
   const L=$('#layer');if(!S.modal){L.innerHTML='';return}
@@ -592,7 +691,7 @@ function dropOn(d,t){
 
 /* ---------- luta ---------- */
 function mkF(items,hk,name,tag,p,bonus){const H=HEROES[hk],eff=effective(items,H);const hp=baseHp(p)+H.hp+(bonus||0)+eff.reduce((s,x)=>s+(x.e.hp||0),0);
-  return{name,tag,hero:hk,items,hp,max:hp,block:0,burn:0,poison:0,acts:eff.filter(x=>x.cd).map(x=>({id:x.it.id,e:x.e,cd:x.cd,t:0,self:x.it.self||0}))}}
+  return{name,tag,hero:hk,items,hp,max:hp,block:0,burn:0,poison:0,thorns:eff.reduce((s,x)=>s+(x.e.thorns||0),0),acts:eff.filter(x=>x.cd).map(x=>({id:x.it.id,e:x.e,cd:x.cd,t:0,self:x.it.self||0}))}}
 function startBattle(kind){
   if(!S.grid.some(o=>o.cd))return toast('Coloque ao menos um item ativo na mochila');
   const p=power(),op=kind==='elite'?p+1:kind==='chefe'?p+2:p;
@@ -600,14 +699,38 @@ function startBattle(kind){
   B={kind,p:mkF(S.grid,S.hero,'Você',heroName(),p,0),o:mkF(o.items,o.hero,o.name,o.tag,p,kind==='chefe'?10*S.floor:kind==='elite'?5:0),t:0,tick:0,acc:0,speed:1,done:false,res:null,fast:false,shown:false};
   const fh=(f,id,cls)=>{let cells='';for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)cells+=`<div class="cell" style="grid-area:${y+1}/${x+1}"></div>`;
     return`<div class="fighter panel ${cls}" id="${id}"><div class="top">${f===B.p?heroSpr():spr(HEROES[f.hero].spr)}<div><h3>${f.name}</h3><div class="muted">${f.tag}</div></div></div><div class="hpwrap"><div class="hp"><i></i></div><div class="hpt"></div></div><div class="st"></div><div class="bagwrap"><div class="bag mini">${cells}${f.items.map(it=>`<div class="${itemCls(it)}" data-bi="${it.id}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}" title="${nameOf(it)}">${itemArt(it)}${it.cd?'<i class="cdf"></i>':''}</div>`).join('')}</div></div></div>`};
-  $('#app').innerHTML=`<div class="arena">${fh(B.p,'fP','')}<div class="vs"><span class="px">VS</span><span class="t" id="bt">0,0s</span><div class="row" style="justify-content:center"><button data-act="speed" data-v="1" style="border-color:var(--gold)">1×</button><button data-act="speed" data-v="2">2×</button><button data-act="speed" data-v="4">4×</button></div><button data-act="skip">Pular</button></div>${fh(B.o,'fO',kind==='chefe'||kind==='elite'?'foe boss':'foe')}<div class="result" id="bres"></div></div>`;
-  for(const[f,id]of[[B.p,'#fP'],[B.o,'#fO']]){const r=$(id);f.ui={hp:r.querySelector('.hp i'),hpt:r.querySelector('.hpt'),st:r.querySelector('.st'),wrap:r.querySelector('.hpwrap')};f.acts.forEach(a=>{const e=r.querySelector(`[data-bi="${a.id}"]`);a.box=e;a.cdf=e&&e.querySelector('.cdf')})}
+  const F=floorDef(),big=kind==='chefe'||kind==='elite';
+  const actor=(f,cls,svg)=>`<div class="actor ${cls}"><div class="mv"><div class="body">${svg}</div></div><div class="sh"></div></div>`;
+  const stage=`<div class="stage" id="stage" style="--wall:${F.wall};--floor:${F.floor};--glow:${F.glow}">${actor(B.p,'me',heroSpr())}${actor(B.o,'foe'+(big?' boss':''),spr(HEROES[B.o.hero].spr))}</div>`;
+  $('#app').innerHTML=`<div class="arena">${stage}${fh(B.p,'fP','')}<div class="vs"><span class="px">VS</span><span class="t" id="bt">0,0s</span><div class="row" style="justify-content:center"><button data-act="speed" data-v="1" style="border-color:var(--gold)">1×</button><button data-act="speed" data-v="2">2×</button><button data-act="speed" data-v="4">4×</button></div><button data-act="skip">Pular</button></div>${fh(B.o,'fO',kind==='chefe'||kind==='elite'?'foe boss':'foe')}<div class="result" id="bres"></div></div>`;
+  for(const[f,id,ac]of[[B.p,'#fP','.actor.me'],[B.o,'#fO','.actor.foe']]){const r=$(id),A=$(ac);f.ui={hp:r.querySelector('.hp i'),hpt:r.querySelector('.hpt'),st:r.querySelector('.st'),wrap:r.querySelector('.hpwrap'),ac:A,mv:A.querySelector('.mv')};f.acts.forEach(a=>{const e=r.querySelector(`[data-bi="${a.id}"]`);a.box=e;a.cdf=e&&e.querySelector('.cdf')})}
   drawB();last=0;clearInterval(timer);timer=setInterval(loop,33);window.scrollTo(0,0);
 }
-function fx(f,k,v){if(B.fast||!f.ui)return;const s=document.createElement('span');s.className='fl '+k;s.textContent=(k==='heal'||k==='block'?'+':'-')+v;s.style.right=(8+Math.random()*60)+'px';f.ui.wrap.appendChild(s);setTimeout(()=>s.remove(),900)}
-function hit(f,d){const ab=Math.min(f.block,d);f.block-=ab;if(d-ab>0){f.hp-=d-ab;fx(f,'dmg',d-ab)}else fx(f,'block',0)}
+const FXP={dmg:'spark',burn:'flame',poison:'bubble',heal:'heal',leech:'leech',thorns:'thorn',fury:'fury',self:'blood',freeze:'snow'};
+const calm=()=>B.fast||matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* partículas saindo do personagem no palco */
+function burst(f,kind,n){if(calm()||!f.ui||!f.ui.ac)return;const st=$('#stage');if(!st)return;
+  const a=f.ui.ac,cx=a.offsetLeft,cy=a.offsetTop+a.offsetHeight*.45,w=a.offsetWidth;
+  if(kind==='block'){const r=document.createElement('i');r.className='ring';r.style.cssText=`--x:${cx}px;--y:${cy}px`;st.appendChild(r);setTimeout(()=>r.remove(),500);return}
+  const up=kind==='flame'||kind==='bubble'||kind==='heal'||kind==='leech';
+  for(let i=0;i<n;i++){const p=document.createElement('i');p.className='pt '+kind;
+    const x=cx+(Math.random()-.5)*w*.6,y=cy+(Math.random()-.5)*w*.5,ang=Math.random()*Math.PI*2,dist=20+Math.random()*40;
+    const tx=up?(Math.random()-.5)*24:Math.cos(ang)*dist,ty=up?-(30+Math.random()*50):kind==='snow'?Math.sin(ang)*dist*.6+20:Math.sin(ang)*dist;
+    p.style.cssText=`--x:${x}px;--y:${y}px;--tx:${tx}px;--ty:${ty}px;--s:${4+Math.random()*5|0}px`;st.appendChild(p);setTimeout(()=>p.remove(),950)}}
+function anim(f,cls){if(calm()||!f.ui||!f.ui.ac)return;const el=cls==='atk'?f.ui.ac:f.ui.mv;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function fx(f,k,v){if(B.fast||!f.ui)return;const s=document.createElement('span');s.className='fl '+k;s.textContent=typeof v==='string'?v:(k==='heal'||k==='block'||k==='leech'?'+':'-')+v;s.style.right=(8+Math.random()*60)+'px';f.ui.wrap.appendChild(s);setTimeout(()=>s.remove(),900);
+  if(k==='block')burst(f,'block');else if(FXP[k])burst(f,FXP[k],k==='dmg'?Math.min(14,4+(v|0)):6);
+  if(['dmg','burn','poison','thorns','fury','self'].includes(k))anim(f,'hurt')}
+function hit(f,d){const ab=Math.min(f.block,d);f.block-=ab;if(d-ab>0){f.hp-=d-ab;fx(f,'dmg',d-ab)}else fx(f,'block',0);return d-ab}
 function hurt(f,d,k){if(d<=0)return;f.hp-=d;fx(f,k,d)}
-function fire(a,me,foe){const e=a.e;if(e.dmg)hit(foe,e.dmg);if(e.block){me.block+=e.block;fx(me,'block',e.block)}if(e.heal){const h=Math.min(e.heal,me.max-me.hp);me.hp+=h;if(h>0)fx(me,'heal',h)}if(e.burn)foe.burn+=e.burn;if(e.poison)foe.poison+=e.poison;if(a.self)hurt(me,a.self,'self');
+function fire(a,me,foe){const e=a.e;
+  if(e.dmg){anim(me,'atk');const d=hit(foe,e.dmg);
+    if(e.leech&&d>0){const h=Math.min(Math.round(d*Math.min(1,e.leech)),me.max-me.hp);if(h>0){me.hp+=h;fx(me,'leech',h)}}
+    if(foe.thorns)hurt(me,foe.thorns,'thorns')}
+  if(e.block){me.block+=e.block;fx(me,'block',e.block)}if(e.heal){const h=Math.min(e.heal,me.max-me.hp);me.hp+=h;if(h>0)fx(me,'heal',h)}if(e.burn)foe.burn+=e.burn;if(e.poison)foe.poison+=e.poison;
+  if(e.freeze){const v=Math.min(1.5,e.freeze);foe.acts.forEach(x=>x.t=Math.max(0,x.t-v));fx(foe,'freeze','-'+String(v).replace('.',',')+'s');
+    if(!calm()&&foe.ui&&foe.ui.mv){const m=foe.ui.mv;m.classList.add('cold');clearTimeout(m._c);m._c=setTimeout(()=>m.classList.remove('cold'),Math.max(250,v*600/B.speed))}}
+  if(a.self)hurt(me,a.self,'self');
   if(!B.fast&&a.box){a.box.classList.remove('pop');void a.box.offsetWidth;a.box.classList.add('pop')}}
 function simStep(dt){
   B.t+=dt;
@@ -629,6 +752,9 @@ function reward(kind){const p=power();return kind==='chefe'?12+2*p:kind==='elite
 function finishB(){if(B.shown)return;B.shown=true;const r=B.res,k=B.kind;
   const txt=r==='win'?'Vitória!':r==='loss'?'Derrota':'Empate';
   const sub=r==='win'?`+${reward(k)} ouros${k==='elite'?' e um item da elite':''}.`:r==='loss'?(k==='chefe'?'Você perde 1 vida e cata 3 ouros. Um mercador espera você antes de voltar ao chefe.':'Você perde 1 vida e cata 3 ouros. Um mercador espera você.'):(k==='chefe'?'Ninguém caiu. +3 ouros. O chefe continua na porta.':'Ninguém caiu. Você cata 3 ouros e segue.');
+  const W=r==='win'?B.p:r==='loss'?B.o:null,L=r==='win'?B.o:r==='loss'?B.p:null;
+  for(const f of[B.p,B.o])if(f.ui&&f.ui.mv){f.ui.mv.classList.remove('hurt','cold');f.ui.mv.querySelector('.body').style.animationPlayState=f===L?'paused':''}
+  if(L&&L.ui&&L.ui.mv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){L.ui.mv.classList.add('fall');W.ui.mv.classList.add('cheer')}
   $('#bres').innerHTML=`<h2 class="${r}">${txt}</h2><p style="margin:0">${sub}</p><button class="hot" data-act="cont">Continuar</button>`;
   $('#bres').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -638,7 +764,7 @@ function applyResult(){
   if(S.lives<=0){recordDepth();S.phase='end';return render()}
   if(r==='win'){S.kills++;S.gold+=reward(k)}else S.gold+=3;
   if(r==='loss'){S.afterLoss=k;rollShop();S.sel=null;S.phase='shop';return render()}
-  if(k==='chefe'){if(r==='win'){S.trail.push('chefe');S.depth++;recordDepth();S.phase='floorEnd'}else{S.retry=true;S.phase='reveal'}return render()}
+  if(k==='chefe'){if(r==='win'){const w=bossWins()+1;try{localStorage.setItem(WK,w)}catch(e){}const nh=Object.values(HEROES).find(h=>h.lock===w);S.newHero=nh?nh.n:null;S.trail.push('chefe');S.depth++;recordDepth();S.phase='floorEnd'}else{S.retry=true;S.phase='reveal'}return render()}
   if(r==='win'&&k==='elite'){const pool=Object.keys(DEFS).filter(x=>DEFS[x].rar>=2&&DEFS[x].rar<=rarCap(power()+2));const it=mk(rnd(pool));const ok=giveItem(it);S.msg={ic:it.spr,t:'Saque da elite',d:ok?`Entre os restos você encontra: ${nameOf(it)}.`:'A elite deixou um item, mas não há espaço na mochila nem na bancada.'};S.phase='msg';return render()}
   nextRoom();
 }

@@ -46,7 +46,17 @@ O jogo inteiro está em **`index.html`**: JavaScript puro dentro de um bloco `{ 
   - Ferreira: forja mais barata; começa com adaga e pedra de amolar.
   - Arqueira: itens 10% mais rápidos; começa com arco.
   - Monge: +15 de vida; começa com broquel e tocha.
-- **Salvamento:** o `localStorage` usa as chaves antigas `fornalha_run2`, `fornalha_sombras` e `fornalha_recorde`. Não renomeie essas chaves, ou os jogos salvos se perdem.
+  - Ladino: +1 de veneno nos itens que envenenam; começa com adaga e frasco. Libera com 1 chefe vencido.
+  - Paladina: bloqueio 30% maior; começa com escudo e adaga. Libera com 2 chefes.
+  - Piromante: +1 de queimadura nos itens que queimam; começa com cajado. Libera com 3 chefes.
+  - Bárbaro: dano 25% maior e 10 de vida a menos; começa com machado. Libera com 4 chefes.
+  - Os chefes vencidos somam entre jornadas (campo `lock` em `HEROES`). Os bônus usam `plus` (soma fixa) e `amp` (porcentagem por efeito).
+- **Itens:** são 32 (16 originais e 16 novos). Os efeitos novos são:
+  - roubo de vida (`leech`), e a Presa de vampiro dá roubo aos vizinhos (`vamp`);
+  - espinhos (`thorns`): passivo, fere quem acerta você;
+  - gelo (`freeze`): atrasa a recarga dos itens do inimigo, no máximo 1,5 s por uso.
+- **Palco da luta:** uma faixa no alto da luta mostra herói e inimigo grandes, frente a frente. Eles respiram, avançam ao atacar, tremem ao apanhar e soltam partículas (faísca, chama, bolha, gelo, cura, espinho). No fim, quem perde cai e quem vence pula. Tudo para com `prefers-reduced-motion`.
+- **Salvamento:** o `localStorage` usa as chaves antigas `fornalha_run2`, `fornalha_sombras` e `fornalha_recorde`, e a nova `fornalha_chefes` (chefes vencidos). Não renomeie essas chaves, ou os jogos salvos se perdem.
 
 ## Repositórios e publicação
 
@@ -101,7 +111,8 @@ Os jogos salvos não vão junto. Eles ficam no `localStorage` do navegador de ca
 
 ## Testes
 
-- Abra `index.html` no navegador do app.
+- O navegador do app não abre `index.html` direto da pasta. Suba um servidor local em segundo plano com `python -m http.server 8765 --bind 127.0.0.1` e abra http://127.0.0.1:8765/.
+- Para ver os heróis travados ou liberados, mude `fornalha_chefes` no `localStorage` e recarregue.
 - O estado `S` fica dentro de um bloco e não aparece em `window`. Para testar, use cliques simulados, como os `data-act`, `data-go` e `data-hero`.
 - Quando o painel do navegador está escondido, os timers ficam lentos. Por isso, rode testes longos sem esperar o retorno e leia o resultado de `window.__out`.
 - A prévia local não baixa fontes da internet. Para conferir as fontes, use o site do Pages.
