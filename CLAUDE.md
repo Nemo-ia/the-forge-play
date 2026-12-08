@@ -35,7 +35,7 @@ O jogo está em **`index.html`** (JavaScript puro dentro de um bloco `{ }`, CSS 
 - **Mochila e forja:**
   - A mochila (6×4) e a bancada (7 espaços) podem ser reorganizadas a qualquer hora.
   - Comprar e vender só acontecem no Mercador.
-  - Itens iguais (mesma base) se fundem a qualquer hora em que a mochila esteja aberta, pelo preço normal. Itens diferentes só se fundem na sala Forja (`canFuse()`).
+  - Itens iguais (mesma base) se fundem a qualquer hora em que a mochila esteja aberta, pelo preço normal. Itens diferentes só se fundem na sala Forja. Nos dois casos os itens precisam ter o mesmo nível (`tier`: 1 com 1, 2 com 2…); o item mostra o selo "Nv2", "Nv3"… e o inspetor mostra "Nível N" (`fuseBlock()`, `canFuse()`).
   - Forjar soma os efeitos dos dois itens e o resultado fica com o formato do item de baixo.
   - Itens vizinhos se fortalecem.
   - Itens que não são quadrados giram 90°: tecla R ou botão direito durante o arraste, ou o botão "Girar ↻" do inspetor.

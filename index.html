@@ -443,7 +443,9 @@ const forgeCost=(a,b)=>Math.max(1,2*(Math.max(a.tier,b.tier)+1)+(HEROES[S.hero].
 /* itens iguais (mesma base) se fundem a qualquer hora; diferentes, só na sala Forja */
 const inForja=()=>S.phase==='bag'&&S.bagMode==='forja';
 const sameKind=(a,b)=>a&&b&&a.base===b.base;
-const canFuse=(a,b)=>sameKind(a,b)||inForja();
+/* só itens do mesmo nível se fundem (nível 1 com 1, 2 com 2…); itens diferentes, só na Forja */
+const fuseBlock=(a,b)=>!a||!b?'x':!sameKind(a,b)&&!inForja()?T('Itens diferentes só se fundem na Forja'):a.tier!==b.tier?T('Só itens do mesmo nível se fundem (nível {0} e nível {1})',a.tier,b.tier):'';
+const canFuse=(a,b)=>!fuseBlock(a,b);
 /* na Forja a primeira fusão de itens diferentes é grátis; as outras custam caro (iguais pagam o preço normal) */
 const fuseCost=(a,b)=>inForja()&&!sameKind(a,b)?(S.forjaFree?0:Math.max(15,forgeCost(a,b)*3)):forgeCost(a,b);
 /* atualizar a loja: o preço começa em 1 a cada visita e dobra a cada clique */
@@ -565,7 +567,7 @@ function sceneSvg(){
 }
 
 /* ---------- render ---------- */
-const itemArt=it=>`${spr(it.spr)}${it.tier>1?`<span class="tier">+${it.tier-1}</span>`:''}${it.srcs.length?`<span class="srcs">${it.srcs.map(spr).join('')}</span>`:''}`;
+const itemArt=it=>`${spr(it.spr)}${it.tier>1?`<span class="tier">${T('Nv')}${it.tier}</span>`:''}${it.srcs.length?`<span class="srcs">${it.srcs.map(spr).join('')}</span>`:''}`;
 const itemCls=it=>`item r${DEFS[it.base].rar}${it.tier>1?' fz':''}${it.cursed?' cursed':''}${it.rot?' rot':''}`;
 const effList=(e,cd,self,base)=>{let h='';if(cd)h+=`<li>${T('Recarga <b>{0}s</b>',num(cd))}</li>`;for(const k of KEYS)if(e[k]){const up=base&&base[k]!==e[k];h+=`<li class="k-${KCLS.includes(k)?k:'x'}${up?' up':''}">${LBL[k](e[k])}${up?' '+T('(com vizinhos)'):''}</li>`}if(self)h+=`<li class="k-self">${T('Fere você em <b>{0}</b> a cada uso',self)}</li>`;return h};
 
@@ -614,7 +616,7 @@ function manageHtml(){
   const gi=S.grid.map(it=>`<div class="${itemCls(it)}${S.sel===it.id?' sel':''}${nbs.includes(it.id)?' nb':''}" data-item="${it.id}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}" title="${nameOf(it)}">${itemArt(it)}</div>`).join('');
   let bench='';for(let i=0;i<BENCH;i++){const it=S.bench[i];bench+=`<div class="slot" data-zone="bench">${it?`<div class="${itemCls(it)}${S.sel===it.id?' sel':''}" data-item="${it.id}" title="${nameOf(it)}">${itemArt(it)}</div>`:''}</div>`}
   let insp=`<p class="muted">${T('Toque em um item para ver o que ele faz. Itens vizinhos se fortalecem: a posição na mochila importa. Gire com R ou o botão direito durante o arraste.')}${shop?'':' '+T('Comprar e vender só no Mercador. Itens iguais se fundem a qualquer hora; itens diferentes, só na Forja.')}</p>`;
-  if(sel){const ef=eff.find(x=>x.it===sel);const e=ef?ef.e:sel.e,cd=ef?ef.cd:sel.cd;insp=`<div class="insp"><div class="art">${spr(sel.spr)}</div><div><h3>${nameOf(sel)}</h3><div class="muted">${sel.w}×${sel.h} · ${cd?T('ativo'):T('passivo')}${sel.tier>1?' · '+T('forjado {0}×',sel.tier-1):''}${inGrid(sel)?'':' · '+T('na bancada (não luta)')}</div><ul>${effList(e,cd,sel.self,sel.e)}</ul><div class="row" style="margin-top:10px">${sel.w!==sel.h?`<button data-act="rot">${T('Girar')} ↻</button>`:''}${shop?`<button data-act="sell">${T('Vender por {0}',Math.max(1,Math.floor(sel.value/2)))}</button>`:''}</div></div></div>`}
+  if(sel){const ef=eff.find(x=>x.it===sel);const e=ef?ef.e:sel.e,cd=ef?ef.cd:sel.cd;insp=`<div class="insp"><div class="art">${spr(sel.spr)}</div><div><h3>${nameOf(sel)}</h3><div class="muted">${sel.w}×${sel.h} · ${cd?T('ativo'):T('passivo')}${' · '+T('Nível {0}',sel.tier)}${inGrid(sel)?'':' · '+T('na bancada (não luta)')}</div><ul>${effList(e,cd,sel.self,sel.e)}</ul><div class="row" style="margin-top:10px">${sel.w!==sel.h?`<button data-act="rot">${T('Girar')} ↻</button>`:''}${shop?`<button data-act="sell">${T('Vender por {0}',Math.max(1,Math.floor(sel.value/2)))}</button>`:''}</div></div></div>`}
   else if(shop&&S.sel&&S.sel[0]==='s'){const k=S.shop[+S.sel.slice(1)];if(k){const d=DEFS[k];insp=`<div class="insp"><div class="art">${spr(d.spr)}</div><div><h3>${itemN(k)}</h3><div class="muted">${d.w}×${d.h} · ${d.cd?T('ativo'):T('passivo')} · ${T('custa {0}',d.cost)}</div><ul>${effList(d.e,d.cd||0,0)}</ul><div class="row" style="margin-top:10px"><button data-act="buy" data-i="${S.sel.slice(1)}" ${S.gold<d.cost?'disabled':''}>${T('Comprar')}</button></div></div></div>`}}
   const shopHtml=S.shop.map((k,i)=>{if(!k)return`<div class="card empty">${T('Vendido')}</div>`;const d=DEFS[k];return`<div class="card${S.gold<d.cost?' poor':''}${S.sel==='s'+i?' sel':''}" data-shop="${i}"><div class="art">${spr(d.spr)}</div><div class="nm">${itemN(k)}</div><div class="pr">${spr('coin')}${d.cost}</div></div>`}).join('');
   const top=shop?`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:24px">${S.entry?T('Mercador da entrada'):S.afterLoss?T('Mercador das cinzas'):T('Mercador')}</h2><button data-act="reroll" ${S.gold<(S.rr||1)?'disabled':''} title="${T('O preço dobra a cada clique')}">${T('Atualizar loja · {0} ouro',S.rr||1)}</button></div>${S.afterLoss?`<div class="row" style="gap:12px;margin:-4px 0 10px;align-items:center"><div style="width:56px;flex:none">${heroSpr()}</div><p class="muted" style="margin:0">${T('Você cai e perde 1 vida.')}${TURN[form()]} ${T('Um mercador espera ao seu lado: gaste o que juntou e volte mais forte.')}</p></div>`:''}<div class="shop">${shopHtml}</div></div>
@@ -760,10 +762,10 @@ function dropOn(d,t){
     if(t.cell&&!t.item){const[ax,ay]=anchor();if(fitsIn(S.grid,it,ax,ay)){if(!buy(d.src.i,it))return;it.x=ax;it.y=ay;S.grid.push(it);S.sel=it.id;return true}}
     if(S.bench.length>=BENCH)return toast(T('Bancada cheia'));
     if(!buy(d.src.i,it))return;S.bench.push(it);S.sel=it.id;if(!t.item)return true;
-    if(t.item){const tg=find(t.item.dataset.item);if(tg&&canFuse(it,tg))S.modal={a:it.id,b:tg.id}}
+    if(t.item){const tg=find(t.item.dataset.item);if(tg){const m=fuseBlock(it,tg);if(m)toast(m);else S.modal={a:it.id,b:tg.id}}}
     return;
   }
-  if(t.item&&t.item.dataset.item!==it.id){const tg=find(t.item.dataset.item);if(!tg)return;if(!canFuse(it,tg))return toast(T('Itens diferentes só se fundem na Forja'));S.modal={a:it.id,b:tg.id};return}
+  if(t.item&&t.item.dataset.item!==it.id){const tg=find(t.item.dataset.item);if(!tg)return;{const m=fuseBlock(it,tg);if(m)return toast(m)}S.modal={a:it.id,b:tg.id};return}
   if(t.cell){const[ax,ay]=anchor();if(fitsIn(S.grid,it,ax,ay,it.id)){removeIt(it);it.x=ax;it.y=ay;S.grid.push(it);return true}toast(T('Não cabe aí'));return}
   if(zone==='bench'){if(!inGrid(it))return;if(S.bench.length>=BENCH)return toast(T('Bancada cheia'));removeIt(it);delete it.x;delete it.y;S.bench.push(it);return true}
   if(zone==='sell'&&shop)return sell(it);
