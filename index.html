@@ -594,7 +594,9 @@ function tipShow(){let el=$('#tip');const o=tipLoad();const t=S&&S.phase!=='pick
 /* herói com os bônus das relíquias */
 const heroFx=()=>{const H=HEROES[S.hero];if(!S.relics||!S.relics.length)return H;return{...H,haste:(H.haste||0)+(has('areia')?.1:0),amp:{...(H.amp||{}),dmg:((H.amp&&H.amp.dmg)||0)+(has('dente')?.15:0)}}};
 /* ---------- itens ---------- */
-const mk=(k,q)=>{const d=DEFS[k];q=q||1;const m=QM[q],e={};for(const x in d.e)e[x]=FLO.includes(x)?r2(d.e[x]*m):Math.round(d.e[x]*m);
+/* raridade: multiplica os atributos (QM); números inteiros ganham sempre pelo menos +1 a cada raridade acima */
+const qVal=(v,q,fl)=>{if(fl)return r2(v*QM[q]);let r=v;for(let i=2;i<=q;i++)r=Math.max(Math.round(v*QM[i]),r+1);return r};
+const mk=(k,q)=>{const d=DEFS[k];q=q||1;const e={};for(const x in d.e)e[x]=qVal(d.e[x],q,FLO.includes(x));
   return{id:uid(),base:k,spr:d.spr,w:d.w,h:d.h,cd:d.cd||0,e,q,tier:1,adjs:[],srcs:[],cursed:false,self:d.self||0,value:priceOf(k,q)}};
 const nameOf=it=>{const d=DEFS[it.base],L0=LANG!=='pt'&&window.IT&&IT[LANG],L=L0&&[it.base,...it.adjs].every(k=>L0[k])&&L0;
   if(L&&LANG==='en'){const ad=it.adjs.map(k=>L[k][1]);let s=L[it.base][0];if(ad.length)s=ad.slice(0,2).join(', ')+(ad.length>2?' +':'')+' '+s;return(it.cursed?'Cursed ':'')+s}
