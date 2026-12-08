@@ -909,44 +909,60 @@ document.addEventListener('keydown',()=>startMusic(),{capture:true});
 document.addEventListener('click',ev=>{if(ev.target.closest('button,select'))sfx('click')},{capture:true});
 
 /* ---------- conta: PlayFab (só o Title ID fica no código; nunca a Secret Key) ---------- */
-const PF_TITLE='';
+const PF_TITLE='1C05B5';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ACC=(()=>{try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}})();
 const saveAcc=()=>{try{ACC?localStorage.setItem(PK,JSON.stringify(ACC)):localStorage.removeItem(PK)}catch(e){}};
 const PFE={InvalidEmailAddress:'E-mail inválido.',InvalidPassword:'A senha precisa ter de 6 a 100 caracteres.',EmailAddressNotAvailable:'Este e-mail já tem conta. Use Entrar.',AccountNotFound:'Conta não encontrada.',InvalidEmailOrPassword:'E-mail ou senha errados.',InvalidUsernameOrPassword:'E-mail ou senha errados.',NameNotAvailable:'Este apelido já está em uso.',InvalidParams:'Confira os campos.',NotAuthenticated:'Sessão expirada. Entre de novo.',APIClientRequestRateLimitExceeded:'Muitas tentativas. Espere um pouco.'};
+/* path sem barra = API Client (ticket); com barra (ex.: Leaderboard/...) = API de entidade (EntityToken) */
 async function pf(path,body,auth){
   if(!PF_TITLE)throw new Error(T('Servidor de contas ainda não configurado.'));
-  let r,j={};try{r=await fetch(`https://${PF_TITLE}.playfabapi.com/Client/${path}`,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth&&ACC&&ACC.ticket?{'X-Authorization':ACC.ticket}:{}),body:JSON.stringify(Object.assign({TitleId:PF_TITLE},body))});j=await r.json()}catch(e){throw new Error(T('Não foi possível falar com o servidor.'))}
-  if(!r.ok||j.code!==200){const e=new Error(PFE[j.error]?T(PFE[j.error]):T('Não foi possível falar com o servidor.')+(j.errorMessage?' ('+j.errorMessage+')':''));e.code=j.error;throw e}
+  const ent=path.includes('/'),h={'Content-Type':'application/json'};
+  if(auth&&ACC){if(ent&&ACC.et)h['X-EntityToken']=ACC.et;else if(!ent&&ACC.ticket)h['X-Authorization']=ACC.ticket}
+  let r,j={};try{r=await fetch(`https://${PF_TITLE}.playfabapi.com/${ent?path:'Client/'+path}`,{method:'POST',headers:h,body:JSON.stringify(ent?body:Object.assign({TitleId:PF_TITLE},body))});j=await r.json()}catch(e){throw new Error(T('Não foi possível falar com o servidor.'))}
+  if(!r.ok||j.code!==200){const code=r.status===401?'NotAuthenticated':j.error;const e=new Error(PFE[code]?T(PFE[code]):T('Não foi possível falar com o servidor.')+(j.errorMessage?' ('+j.errorMessage+')':''));e.code=code;throw e}
   return j.data}
 const cid=()=>{let c=ACC&&ACC.cid;if(!c){c='tf-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}return c};
+/* guarda o ticket e o token de entidade que o login devolve */
+const keep=(o,d)=>Object.assign(o,{ticket:d.SessionTicket,pfid:d.PlayFabId,et:d.EntityToken&&d.EntityToken.EntityToken,eid:d.EntityToken&&d.EntityToken.Entity&&d.EntityToken.Entity.Id});
 async function setName(name){try{await pf('UpdateUserTitleDisplayName',{DisplayName:name},true)}catch(e){if(e.code==='NameNotAvailable'){const n2=(name.slice(0,20)+'#'+(Math.random()*900+100|0));await pf('UpdateUserTitleDisplayName',{DisplayName:n2},true);return n2}throw e}return name}
 async function loginGuest(name){
   if(!PF_TITLE){ACC={name,mode:'offline'};saveAcc();return}
   const c=cid(),d=await pf('LoginWithCustomID',{CustomId:c,CreateAccount:true});
-  ACC={name,mode:'guest',cid:c,ticket:d.SessionTicket,pfid:d.PlayFabId};ACC.name=await setName(name);saveAcc()}
+  ACC=keep({name,mode:'guest',cid:c},d);ACC.name=await setName(name);saveAcc()}
 async function register(name,email,pass){
   const d=await pf('RegisterPlayFabUser',{Email:email,Password:pass,DisplayName:name,RequireBothUsernameAndEmail:false});
-  ACC={name,mode:'email',email,ticket:d.SessionTicket,pfid:d.PlayFabId};saveAcc()}
+  ACC=keep({name,mode:'email',email},d);saveAcc()}
 async function loginEmail(email,pass){
   const d=await pf('LoginWithEmailAddress',{Email:email,Password:pass,InfoRequestParameters:{GetPlayerProfile:true}});
   const prof=d.InfoResultPayload&&d.InfoResultPayload.PlayerProfile;
-  ACC={name:(prof&&prof.DisplayName)||email.split('@')[0],mode:'email',email,ticket:d.SessionTicket,pfid:d.PlayFabId};saveAcc()}
+  ACC=keep({name:(prof&&prof.DisplayName)||email.split('@')[0],mode:'email',email},d);saveAcc()}
 /* chama a API autenticada; convidado entra de novo sozinho se a sessão expirou */
 async function pfAuth(path,body){
   if(!ACC||ACC.mode==='offline'||!PF_TITLE)throw new Error(T('Entre com uma conta online para usar o ranking.'));
-  try{return await pf(path,body,true)}catch(e){
+  try{if(path.includes('/')&&!ACC.et){const e=new Error(T(PFE.NotAuthenticated));e.code='NotAuthenticated';throw e}return await pf(path,body,true)}catch(e){
     if(e.code!=='NotAuthenticated')throw e;
-    if(ACC.mode==='guest'){const d=await pf('LoginWithCustomID',{CustomId:ACC.cid,CreateAccount:true});ACC.ticket=d.SessionTicket;saveAcc();return pf(path,body,true)}
-    ACC.ticket=null;saveAcc();throw e}}
-const STAT='profundidade';
+    if(ACC.mode==='guest'){const d=await pf('LoginWithCustomID',{CustomId:ACC.cid,CreateAccount:true});keep(ACC,d);saveAcc();return pf(path,body,true)}
+    ACC.ticket=null;ACC.et=null;saveAcc();throw e}}
+/* rankings do PlayFab (Leaderboards v2): coluna única "Pontos" = salas atravessadas; o apelido vai no Metadata */
+const BOARDS=[['RankingDiario','Diário'],['RankingSemanal','Semanal'],['RankingMensal','Mensal']];
 let RANKMSG='';
 const rankNote=()=>RANKMSG;
+/* conta salva antes dos rankings novos não tem token de entidade: o convidado entra de novo */
+const ensureEnt=()=>ACC&&ACC.et?Promise.resolve():pfAuth('Leaderboard/GetLeaderboard',{LeaderboardName:BOARDS[0][0],StartingPosition:1,PageSize:1});
+async function myScore(lb){const d=await pfAuth('Leaderboard/GetLeaderboardForEntities',{LeaderboardName:lb,EntityIds:[ACC.eid]});const r=(d.Rankings||[])[0];return r?+r.Scores[0]||0:0}
+/* o PlayFab troca a pontuação a cada envio, então só a melhor jornada vale: lê o recorde atual e só envia se o novo for maior */
+async function postBest(v){
+  await ensureEnt();let sent=false,best=v;
+  for(const[lb]of BOARDS){const cur=await myScore(lb);
+    if(v>cur){await pfAuth('Leaderboard/UpdateLeaderboardEntries',{LeaderboardName:lb,Entries:[{EntityId:ACC.eid,Scores:[String(v)],Metadata:String(ACC.name||'').slice(0,40)}]});sent=true}
+    else best=Math.max(best,cur)}
+  return{sent,best}}
 function submitScore(v){
   if(!ACC||ACC.mode==='offline'||!PF_TITLE){RANKMSG=T('Recorde salvo neste navegador. Entre com uma conta online para aparecer no ranking global.');return}
   if(!ACC.ticket&&ACC.mode==='email'){ACC.pending=Math.max(ACC.pending||0,v);saveAcc();RANKMSG=T('Sua sessão expirou. Entre de novo para enviar o recorde ao ranking.');return}
   RANKMSG=T('Enviando ao ranking…');
-  pfAuth('UpdatePlayerStatistics',{Statistics:[{StatisticName:STAT,Value:v}]}).then(()=>{ACC.pending=0;saveAcc();RANKMSG=T('Recorde enviado ao ranking global.')}).catch(e=>{ACC.pending=Math.max(ACC.pending||0,v);saveAcc();RANKMSG=e.message}).finally(()=>{const n=$('#rankNote');if(n)n.textContent=RANKMSG})}
+  postBest(v).then(r=>{ACC.pending=0;saveAcc();RANKMSG=r.sent?T('Recorde enviado ao ranking global.'):T('Seu recorde no ranking continua sendo {0} salas.',r.best)}).catch(e=>{ACC.pending=Math.max(ACC.pending||0,v);saveAcc();RANKMSG=e.message}).finally(()=>{const n=$('#rankNote');if(n)n.textContent=RANKMSG})}
 function endRun(){recordDepth();trackMax('deep',S.depth);submitScore(S.depth);try{localStorage.removeItem(RK)}catch(e){}SAVED=null}
 
 /* ---------- missões: conquistas fixas e 3 diárias ---------- */
@@ -974,7 +990,7 @@ const takeBank=()=>{M=loadM();const b=M.bank;M.bank=0;saveM();return b};
 const misReady=()=>{M=loadM();return ACH.filter(a=>!M.got[a.id]&&(M.tot[a.k]||0)>=a.n).length+M.dl.filter(i=>!M.dg[i]&&(M.dp[DAILY[i].k]||0)>=DAILY[i].n).length};
 
 /* ---------- telas fora da jornada ---------- */
-let UI={screen:'menu',tab:PF_TITLE?'login':'guest',err:'',busy:false,rank:null,rankErr:'',me:null,confirm:''};
+let UI={screen:'menu',tab:PF_TITLE?'login':'guest',err:'',busy:false,rank:null,rankErr:'',me:null,confirm:'',board:0,reset:null};
 let SAVED=null;
 const soloOk=()=>{if(SAVED&&UI.confirm!=='new'){UI.confirm='new';render();return false}UI.confirm='';SAVED=null;try{localStorage.removeItem(RK)}catch(e){}return true};
 function toMenu(){S=null;B=null;clearInterval(timer);UI.screen='menu';UI.confirm='';try{SAVED=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){SAVED=null}musicMode('menu');render()}
@@ -1005,16 +1021,20 @@ function menuHtml(){const n=misReady();
   ${UI.confirm==='new'?`<p class="err" role="alert">${T('Você tem uma jornada salva. Clique de novo para abandoná-la e começar outra.')}</p>`:''}</div>`}
 const soonHtml=()=>`<div class="screen"><div class="row" style="justify-content:space-between"><h2>${T('Multijogador')}</h2>${backBtn()}</div><div class="panel"><p style="margin:0">${T('Em breve: lutas contra mochilas de outros jogadores. Por enquanto, jogue no modo solo e suba no ranking.')}</p></div></div>`;
 function rankHtml(){let body;
+  const tabs=`<div class="tabs" role="tablist">${BOARDS.map(([k,l],i)=>`<button role="tab" aria-selected="${UI.board===i}" data-act="board" data-v="${i}">${T(l)}</button>`).join('')}</div>`;
   if(!PF_TITLE||!ACC||ACC.mode==='offline')body=`<p style="margin:0">${T('O ranking global precisa de uma conta online.')}</p><p class="muted" style="margin:0">${T('Seu recorde neste navegador: {0} salas.',bestDepth())}</p>`;
   else if(UI.rankErr)body=`<p class="err">${esc(UI.rankErr)}</p>${ACC.mode==='email'&&!ACC.ticket?`<button data-act="logout">${T('Entrar de novo')}</button>`:''}`;
   else if(!UI.rank)body=`<p class="muted" style="margin:0">${T('Carregando…')}</p>`;
-  else body=UI.rank.length?`<table class="rank"><thead><tr><th>#</th><th>${T('Jogador')}</th><th>${T('Salas')}</th></tr></thead><tbody>${UI.rank.map(r=>`<tr class="${r.PlayFabId===ACC.pfid?'me':''}"><td>${r.Position+1}</td><td>${esc(r.DisplayName||'???')}</td><td>${r.StatValue}</td></tr>`).join('')}${UI.me&&!UI.rank.some(r=>r.PlayFabId===ACC.pfid)?`<tr class="me"><td>${UI.me.Position+1}</td><td>${esc(UI.me.DisplayName||ACC.name)}</td><td>${UI.me.StatValue}</td></tr>`:''}</tbody></table>`:`<p style="margin:0">${T('Ninguém no ranking ainda. Seja o primeiro!')}</p>`;
-  return`<div class="screen"><div class="row" style="justify-content:space-between"><h2>${T('Ranking')}</h2>${backBtn()}</div><p class="muted" style="margin:0">${T('Melhor jornada de cada jogador, em salas atravessadas.')}</p><div class="panel">${body}</div></div>`}
-function loadRank(){UI.rank=null;UI.rankErr='';UI.me=null;if(!PF_TITLE||!ACC||ACC.mode==='offline')return;
-  if(ACC.pending)pfAuth('UpdatePlayerStatistics',{Statistics:[{StatisticName:STAT,Value:ACC.pending}]}).then(()=>{ACC.pending=0;saveAcc()}).catch(()=>{});
-  Promise.all([pfAuth('GetLeaderboard',{StatisticName:STAT,StartPosition:0,MaxResultsCount:20}),pfAuth('GetLeaderboardAroundPlayer',{StatisticName:STAT,MaxResultsCount:1}).catch(()=>null)])
-   .then(([a,b])=>{UI.rank=a.Leaderboard||[];UI.me=b&&b.Leaderboard&&b.Leaderboard[0]&&b.Leaderboard[0].StatValue>0?b.Leaderboard[0]:null}).catch(e=>{UI.rankErr=e.message})
-   .finally(()=>{if(!S&&UI.screen==='rank')render()})}
+  else{const row=r=>`<tr class="${r.Entity.Id===ACC.eid?'me':''}"><td>${r.Rank}</td><td>${esc(r.Metadata||(r.Entity.Id===ACC.eid?ACC.name:'???'))}</td><td>${esc(r.Scores[0])}</td></tr>`;
+    body=UI.rank.length?`<table class="rank"><thead><tr><th>#</th><th>${T('Jogador')}</th><th>${T('Salas')}</th></tr></thead><tbody>${UI.rank.map(row).join('')}${UI.me&&!UI.rank.some(r=>r.Entity.Id===ACC.eid)?row(UI.me):''}</tbody></table>`:`<p style="margin:0">${T('Ninguém no ranking ainda. Seja o primeiro!')}</p>`;
+    if(UI.reset)body+=`<p class="muted" style="margin:0">${T('Recomeça em {0}.',new Date(UI.reset).toLocaleString(LANG==='pt'?'pt-BR':LANG,{dateStyle:'short',timeStyle:'short'}))}</p>`}
+  return`<div class="screen"><div class="row" style="justify-content:space-between"><h2>${T('Ranking')}</h2>${backBtn()}</div><p class="muted" style="margin:0">${T('Melhor jornada de cada jogador, em salas atravessadas.')}</p>${tabs}<div class="panel">${body}</div></div>`}
+function loadRank(){UI.rank=null;UI.rankErr='';UI.me=null;UI.reset=null;if(!PF_TITLE||!ACC||ACC.mode==='offline')return;
+  const lb=BOARDS[UI.board][0],want=UI.board;
+  ensureEnt().then(()=>ACC.pending?postBest(ACC.pending).then(()=>{ACC.pending=0;saveAcc()}).catch(()=>{}):0)
+   .then(()=>Promise.all([pfAuth('Leaderboard/GetLeaderboard',{LeaderboardName:lb,StartingPosition:1,PageSize:20}),pfAuth('Leaderboard/GetLeaderboardForEntities',{LeaderboardName:lb,EntityIds:[ACC.eid]}).catch(()=>null)]))
+   .then(([a,b])=>{if(want!==UI.board)return;UI.rank=a.Rankings||[];UI.reset=a.NextReset||null;UI.me=b&&b.Rankings&&b.Rankings[0]||null}).catch(e=>{UI.rankErr=e.message})
+   .finally(()=>{if(!S&&UI.screen==='rank'&&want===UI.board)render()})}
 function missionsHtml(){M=loadM();
   const row=(id,txt,cur,n,g,got,day)=>{const done=cur>=n;return`<div class="mi${done?' done':''}${got?' got':''}"><div><b>${txt}</b><div class="muted">${T('Prêmio: {0} ouro na próxima jornada',g)}</div></div>${got?`<span class="muted">${T('Pego')}</span>`:done?`<button class="hot" style="font-size:16px;min-height:40px" data-act="claim" data-v="${id}">${T('Pegar')}</button>`:`<span class="muted">${Math.min(cur,n)}/${n}</span>`}<div class="bar"><i style="width:${Math.min(100,cur/n*100)}%"></i></div></div>`};
   const daily=M.dl.map(i=>{const d=DAILY[i];return row('d'+i,T(d.t,d.n),M.dp[d.k]||0,d.n,d.g,M.dg[i])}).join('');
@@ -1047,6 +1067,7 @@ const MENU_ACTS={
   menu:()=>{if(S&&S.phase==='battle')return;persist();toMenu()},
   toMenu:()=>{UI.screen='menu';render()},
   ltab:t=>{UI.tab=t.dataset.v;UI.err='';render()},
+  board:t=>{UI.board=+t.dataset.v;loadRank();render()},
   lang:()=>{},
   cont0:()=>{if(!SAVED)return;S=SAVED;SAVED=null;musicMode('dungeon');render()},
   solo:()=>{if(!soloOk())return;S={phase:'pick'};render()},
