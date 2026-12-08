@@ -158,6 +158,8 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp .slotc{border:2px dashed var(--edge);border-radius:10px;padding:8px;min-height:90px;display:grid;gap:4px;justify-items:center;align-content:start;text-align:center;font-size:14px}.cmp .art{width:48px;height:48px}.cmp .art svg{width:100%;height:100%}
 .cmpt{width:100%;font-size:14px;border-collapse:collapse;margin-top:8px}.cmpt td{padding:2px 4px;text-align:center}.cmpt td:first-child{text-align:left;color:var(--mute)}.cmpt .bt{color:var(--poison);font-weight:700}
 .k-use{color:var(--gold)}.item.spent{opacity:.3;filter:grayscale(1)}.mech{margin:0;max-width:520px;color:#ffb3a0}.relics{display:grid;gap:8px}.rslots{display:flex;gap:8px;flex-wrap:wrap}.rslot{width:64px;height:64px;border:2px dashed var(--edge);border-radius:10px;display:grid;place-items:center;background:var(--panel2);padding:6px;color:var(--mute);font-size:11px;text-align:center}.rslot svg{width:70%;height:70%}.rslot.on{border-style:solid;border-color:var(--gold);cursor:pointer}.rinv{display:flex;gap:8px;flex-wrap:wrap}.rinv button{display:flex;gap:6px;align-items:center;min-height:40px;font-size:14px}.rinv svg{width:22px;height:22px}
+#luck{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:2px solid var(--gold);border-radius:12px;padding:12px 14px;z-index:61;box-shadow:0 8px 24px #000a;cursor:pointer}
+#luck.bad{border-color:#d8343a}#luck .por{width:56px;flex:none}#luck h3{margin:0 0 4px}#luck p{margin:4px 0}#luck .god{font-style:italic}#luck .god.bad{color:#ff8a80}#luck button{margin-top:6px}
 #tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--panel2);border:2px solid var(--gold);border-radius:12px;padding:12px 14px;z-index:60;box-shadow:0 8px 24px #000a}#tip p{margin:0 0 8px}
 .colgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.colf{display:grid;gap:8px}.colit{display:flex;flex-wrap:wrap;gap:4px}.colit span{width:38px;height:38px;background:var(--panel2);border-radius:8px;display:grid;place-items:center}.colit svg{width:80%;height:80%}.colit .unk svg{filter:brightness(0);opacity:.45}
 .fl.dmg{color:#fff}.fl.block{color:var(--steel)}.fl.heal{color:var(--heal)}.fl.burn{color:var(--burn)}.fl.poison{color:var(--poison)}.fl.fury{color:#ff4a4a}.fl.self{color:var(--curse)}.fl.leech{color:#ff5a6e}.fl.freeze{color:var(--ice)}.fl.thorns{color:#d2c39a}
@@ -269,7 +271,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 </header>
 <main id="app"></main>
 <div id="layer"></div>
-<script src="i18n.js?v=20261208e"></script>
+<script src="i18n.js?v=20261208g"></script>
 <script>
 {
 const PAL={k:'#1a1110',w:'#f4f1ea',s:'#b3bec7',d:'#5d666e',b:'#a86e3c',B:'#62401f',o:'#ff7a1f',y:'#ffd24a',r:'#d8343a',g:'#82d64e',G:'#2f7a2a',p:'#a56be0',c:'#6cc4ff',n:'#e8ae7f',h:'#3a2a20',m:'#a59e95',M:'#5e5852',z:'#8fae6a',Z:'#56703f',F:'#b5524a',e:'#d9d0bc',i:'#d6f4ff',u:'#4a8fe0',R:'#8e1f2c'};
@@ -303,6 +305,7 @@ eye:["............","....kkkk....","..kkppppkk..",".kppwwwwppk.","kppwwkkwwppk",
 rogue:["...kkkkkk...","..khhhhhhk..",".khhnnnnhhk.",".khnknnknhk.",".khnnnnnnhk.","..khkkkkhk..","..khhhhhhk..",".knhhyyhhnk.",".knhhhhhhnk.","..khhhhhhk..","...khk.khk..","...kkk.kkk.."],
 paladin:["....kyyk....","...kssssk...","..kssssssk..","..knknnknk..","..knnnnnnk..","...knrrnk...","..kssssssk..",".knssRRssnk.",".knsRRRRsnk.","..kssRRssk..","...kdk.kdk..","...kkk.kkk.."],
 pyro:[".....kkk....","...kkRRRk...",".kkyyyyyykk.","..knknnknk..","..knnnnnnk..","...knrrnk...","..kRRRRRRk..",".knRRooRRnk.",".knRRRRRRnk.","..kRRRRRRk..","..kRRRRRRk..","..kkkkkkkk.."],
+gambler:["...kkkkkk...","...khhhhk...","...kRRRRk...",".kkkkkkkkkk.","..knknnknk..","..knnnnnnk..","...knyynk...","kkkkkpRRpk..","kwwwkppppky.","kwrwkppppnk.","kwwwk.kBkBk.","kkkkk.kkkkk."],
 barb:[".k........k.",".kwkkkkkkwk.","..kssssssk..","..knknnknk..","..knnnnnnk..","..kbnrrnbk..",".kknbbbbnkk.","knnnBnnnnnnk","knnnnBnnnnnk",".kBBBBBBBBk.","...kBk.kBk..","...kkk.kkk.."],
 spear:["...kk...","..kwsk..","..kwsk..",".kwssdk.","..kssk..","...kk...","...kBk..","...kbk..","...kBk..","...kbk..","...kBk..","...kbk..","...kBk..","...kbk..","...kBk..","....k..."],
 hammer:["............",".kkkkkkkkkk.",".kwssssssdk.",".kssssssddk.",".kkkkkkkkkk.",".....kBk....",".....kbk....",".....kBk....",".....kbk....",".....kBk....",".....kyk....",".....kkk...."],
@@ -478,7 +481,8 @@ const HEROES={
  ladino:{n:'Ladino',spr:'rogue',txt:'Itens que envenenam aplicam +1 de veneno.',start:['adaga','veneno'],hp:0,haste:0,forge:0,plus:{poison:1},lock:1},
  paladina:{n:'Paladina',spr:'paladin',txt:'Todo bloqueio fica 30% maior.',start:['escudo','adaga'],hp:0,haste:0,forge:0,amp:{block:.3},lock:2},
  piromante:{n:'Piromante',spr:'pyro',txt:'Itens que queimam aplicam +1 de queimadura.',start:['cajado'],hp:0,haste:0,forge:0,plus:{burn:1},lock:3},
- barbaro:{n:'Bárbaro',spr:'barb',txt:'Causa 25% mais dano, mas tem 10 de vida a menos.',start:['machado'],hp:-10,haste:0,forge:0,amp:{dmg:.25},lock:4}
+ barbaro:{n:'Bárbaro',spr:'barb',txt:'Causa 25% mais dano, mas tem 10 de vida a menos.',start:['machado'],hp:-10,haste:0,forge:0,amp:{dmg:.25},lock:4},
+ gambler:{n:'Gambler',spr:'gambler',txt:'Depois de cada luta, a sorte mexe num item da mochila: forja instantânea, sobe de nível, amaldiçoa ou quebra (25% cada).',start:['adaga'],rand:1,hp:0,haste:0,forge:0,lock:'g'}
 };
 /* andares: cores da pedra e chefe */
 const FLOORS=[
@@ -513,7 +517,11 @@ const NAMES=['Brasa_77','Martelo Torto','Lia da Serra','Corvo','Tibúrcio','Ana 
 const RK='fornalha_run2',GK='fornalha_sombras',BK='fornalha_recorde',WK='fornalha_chefes';
 const bossWins=()=>{try{return+(localStorage.getItem(WK)||0)}catch(e){return 0}};
 let ADM=false;
-const locked=h=>!ADM&&(h.lock||0)>bossWins();
+const GBK='fornalha_apostador';
+const gambOk=()=>{try{return localStorage.getItem(GBK)==='1'}catch(e){return false}};
+const locked=h=>!ADM&&(h.lock==='g'?!gambOk():(h.lock||0)>bossWins());
+/* o Gambler se libera ao chegar ao andar 5 (4 andares completos) na dificuldade 5 ou maior */
+function gambUnlock(){if(gambOk()||!S||S.daily||S.arena||S.floor<5||(S.diff||1)<5)return;try{localStorage.setItem(GBK,'1')}catch(e){}toast(T('Novo herói liberado: {0}! Ele aparece na escolha da próxima jornada.',T('Gambler')))}
 let uidN=Date.now()%100000;
 const uid=()=>'i'+(uidN++)+Math.random().toString(36).slice(2,5);
 /* sorteio: no desafio do dia usa uma semente fixa (igual para todos); fora dele, Math.random */
@@ -545,7 +553,7 @@ const score=()=>Math.round(S.depth*(1+.2*((S.diff||1)-1)));
 /* desafio do dia: mesmo herói, mesmos itens e mesma masmorra para todos; uma tentativa */
 const DDK='fornalha_desafio';
 const dayKey=()=>new Date().toISOString().slice(0,10);
-const dayHero=()=>Object.keys(HEROES)[hashStr('h'+dayKey())%Object.keys(HEROES).length];
+const dayHero=()=>{const L=Object.keys(HEROES).filter(k=>k!=='gambler');return L[hashStr('h'+dayKey())%L.length]};
 const dayLoad=()=>{try{const o=JSON.parse(localStorage.getItem(DDK)||'null');return o&&o.date===dayKey()?o:null}catch(e){return null}};
 const daySave=o=>{try{localStorage.setItem(DDK,JSON.stringify(o))}catch(e){}};
 /* coleção: itens e inimigos encontrados; cada família completa libera uma skin para um herói */
@@ -673,6 +681,7 @@ function newRun(h,luck,op){
   S={phase:'path',hero:h,floor:1,room:1,depth:0,gold:12+bank,bank,luck:!!luck,lives:LIVES,diff:daily?1:(UI.diff||1),daily:daily||null,rs:daily?hashStr(daily):0,skin:colLoad().skin[h]||'',cols:6,rows:4,exp:0,relics:(UI.rel||[]).slice(),grid:[],bench:[],shop:[],sel:null,run:uid(),modal:null,trail:[],doors:[],cur:null,say:'',sinceShop:0,endless:false,back:'path',bagMode:'bag',ev:null,loot:null,msg:null,won:false,kills:0,deaths:0};
   dims();if(S.relics.length){const o=relLoad();for(const k of S.relics)o.inv[k]=Math.max(0,(o.inv[k]||0)-1);relSave(o)}UI.rel=[];if(has('bolsa'))S.gold+=15;if(dv(4))S.gold-=5;if(dv(10))S.lives=2;
   HEROES[h].start.forEach(k=>place(S.grid,mk(k)));
+  if(HEROES[h].rand){const pool=Object.keys(DEFS).filter(k=>DEFS[k].rar<=1&&DEFS[k].cd);giveItem(mk(rnd(pool),rollQ(3)))}
   if(daily){const pool=Object.keys(DEFS).filter(k=>DEFS[k].rar<=2);for(let i=0;i<2;i++)giveItem(mk(rnd(pool),rollQ(2)))}
   if(luck){const pool=Object.keys(DEFS).filter(k=>DEFS[k].rar<=2);for(let i=0;i<3;i++)giveItem(mk(rnd(pool),rollQ(2)));track('luck')}
   reseed('d');rollDoors();S.entry=true;openShop();SAVED=null;render();
@@ -789,7 +798,7 @@ function relicsHtml(){const o=relLoad(),n=relSlots(),sel=UI.rel||(UI.rel=[]);con
   const left=k=>(o.inv[k]||0)-sel.filter(x=>x===k).length;
   let sl='';for(let i=0;i<3;i++){const k=sel[i];sl+=i>=n?`<div class="rslot" title="${T('Alcance o andar {0} numa jornada para liberar',5*(i+1))}">🔒<br>${T('Andar {0}',5*(i+1))}</div>`:k?`<button class="rslot on" data-act="relout" data-i="${i}" title="${T(RELICS[k].n)}: ${T(RELICS[k].d)}">${spr(RELICS[k].ic)}</button>`:`<div class="rslot">${T('vazio')}</div>`}
   return`<div class="panel relics"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${T('Relíquias')}</h3><span class="muted">${T('Cada relíquia colocada é gasta ao descer.')}</span></div><div class="rslots">${sl}</div>${inv.length?`<div class="rinv">${inv.map(([k,c])=>`<button data-act="relin" data-k="${k}" ${left(k)<=0||sel.length>=n?'disabled':''} title="${T(RELICS[k].d)}">${spr(RELICS[k].ic)}${T(RELICS[k].n)} ×${left(k)}</button>`).join('')}</div>`:`<p class="muted" style="margin:0">${T('Você ainda não tem relíquias. Elas caem raramente de chefes, elites e baús.')}</p>`}</div>`}
-const pickHtml=()=>`<div class="pick"><div class="row" style="justify-content:space-between"><h2>${T('Escolha quem desce à masmorra')}</h2><button data-act="menu">← ${T('Menu')}</button></div><p class="muted" style="margin:0;font-size:16px">${T('Escolha passagens às cegas, monte a mochila, forje itens uns nos outros e vença os chefes de {0} andares.',FLOORS_TO_WIN)}</p>${S.arenaPick?`<p class="win" style="margin:0">${T('Arena: escolha o herói. Cada rodada tem loja e uma luta contra o fantasma de outro jogador.')}</p>`:diffHtml()+relicsHtml()}${skinsHtml()}<div class="heroes">${Object.entries(HEROES).map(([k,h])=>locked(h)?`<button class="hero locked" disabled><div class="por">${spr(h.spr)}</div><h3>???</h3><span>${h.lock>1?T('Vença {0} chefes para liberar.',h.lock):T('Vença 1 chefe para liberar.')}</span><span class="muted">${T('Chefes vencidos até agora: {0}',bossWins())}</span></button>`:`<button class="hero" data-hero="${k}"><div class="por">${heroPic(k,0)}</div><h3>${heroN(h)}</h3><span>${T(h.txt)}</span><span class="muted">${T('Começa com: {0}',h.start.map(s=>itemN(s).toLowerCase()).join(T(' e ')))}</span></button>`).join('')}</div></div>`;
+const pickHtml=()=>`<div class="pick"><div class="row" style="justify-content:space-between"><h2>${T('Escolha quem desce à masmorra')}</h2><button data-act="menu">← ${T('Menu')}</button></div><p class="muted" style="margin:0;font-size:16px">${T('Escolha passagens às cegas, monte a mochila, forje itens uns nos outros e vença os chefes de {0} andares.',FLOORS_TO_WIN)}</p>${S.arenaPick?`<p class="win" style="margin:0">${T('Arena: escolha o herói. Cada rodada tem loja e uma luta contra o fantasma de outro jogador.')}</p>`:diffHtml()+relicsHtml()}${skinsHtml()}<div class="heroes">${Object.entries(HEROES).map(([k,h])=>locked(h)?`<button class="hero locked" disabled><div class="por">${spr(h.spr)}</div><h3>???</h3><span>${h.lock==='g'?T('Chegue ao andar 5 na dificuldade 5 ou maior para liberar.'):h.lock>1?T('Vença {0} chefes para liberar.',h.lock):T('Vença 1 chefe para liberar.')}</span><span class="muted">${h.lock==='g'?'':T('Chefes vencidos até agora: {0}',bossWins())}</span></button>`:`<button class="hero" data-hero="${k}"><div class="por">${heroPic(k,0)}</div><h3>${heroN(h)}</h3><span>${T(h.txt)}</span><span class="muted">${T('Começa com: {0}',h.start.map(s=>itemN(s).toLowerCase()).join(T(' e ')))}</span></button>`).join('')}</div></div>`;
 const endHtml=()=>{const w=S.won;if(S.arena)return`<div class="pick" style="text-align:center;justify-items:center"><div style="width:140px">${heroSpr()}</div><h2 class="${w?'win':'loss'}">${w?T('Campeão da Arena!'):T('Fim da Arena')}</h2><p style="margin:0">${T('{0} venceu {1} lutas e perdeu {2} em {3} rodadas.',heroName(),S.wins,S.losses,S.round)}</p><div class="bagwrap"><div class="bag" style="${bagStyle(S.cols||6,S.rows||4)}">${S.grid.map(it=>`<div class="${itemCls(it)}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}">${itemArt(it)}</div>`).join('')}</div></div><button class="hot" data-act="again">${T('Voltar ao menu')}</button></div>`;return`<div class="pick" style="text-align:center;justify-items:center"><div style="width:140px">${heroSpr()}</div><h2 class="${w?'win':'loss'}">${w?T('The Forge é sua!'):T('A brasa se apagou')}</h2><p style="margin:0">${T('{0} atravessou {1} salas e chegou ao andar {2}',heroName(),S.depth,S.floor)}${S.endless?' '+T('(masmorra infinita)'):''}. ${T('{0} lutas vencidas. Recorde: {1} salas.',S.kills,bestDepth())}</p>${S.luck?`<p class="muted" style="margin:0">${T('Modo Teste sua sorte')}</p>`:''}${S.daily?`<p class="muted" style="margin:0">${T('Desafio do dia')}</p>`:(S.diff||1)>1?`<p class="muted" style="margin:0">${T('Dificuldade {0}: {1} pontos no ranking.',S.diff,score())}</p>`:''}<p class="muted" style="margin:0" id="rankNote">${rankNote()}</p><div class="bagwrap"><div class="bag" style="${bagStyle(S.cols||6,S.rows||4)}">${S.grid.map(it=>`<div class="${itemCls(it)}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}">${itemArt(it)}</div>`).join('')}</div></div><button class="hot" data-act="again">${T('Voltar ao menu')}</button></div>`};
 
 function manageHtml(){
@@ -904,8 +913,8 @@ document.addEventListener('click',ev=>{
   else if(a==='afight'){startBattle('luta')}
   else if(a==='arenaMore'){S.endless=true;S.round++;arenaShop();render()}
   else if(a==='arenaStop'){S.won=true;endRun();S.phase='end';render()}
-  else if(a==='descend'){S.floor++;relDeep(S.floor);S.relicMsg='';S.room=1;reseed('d');S.room=1;S.trail=[];heal();S.gold+=5;rollDoors();S.phase='path';render()}
-  else if(a==='endless'){S.endless=true;S.floor++;relDeep(S.floor);S.relicMsg='';S.room=1;reseed('d');S.room=1;S.trail=[];heal();rollDoors();S.phase='path';render()}
+  else if(a==='descend'){S.floor++;relDeep(S.floor);gambUnlock();S.relicMsg='';S.room=1;reseed('d');S.room=1;S.trail=[];heal();S.gold+=5;rollDoors();S.phase='path';render()}
+  else if(a==='endless'){S.endless=true;S.floor++;relDeep(S.floor);gambUnlock();S.relicMsg='';S.room=1;reseed('d');S.room=1;S.trail=[];heal();rollDoors();S.phase='path';render()}
   else if(a==='finish'){S.won=true;track('won');endRun();S.phase='end';render()}
 });
 document.addEventListener('keydown',ev=>{if(!S||S.phase!=='path'||ev.altKey||ev.ctrlKey||ev.metaKey)return;const m={ArrowLeft:0,ArrowUp:1,ArrowRight:2}[ev.key];if(m==null)return;ev.preventDefault();choose(S.doors.length===1?0:m)});
@@ -1069,7 +1078,7 @@ const ARENA_WIN=10;
 const arenaGold=r=>7+Math.floor(S.round/2)+(r==='win'?3:0);
 function newArena(h){musicMode('dungeon');UI.rel=[];
   S={phase:'shop',arena:true,round:1,wins:0,losses:0,hero:h,floor:1,room:1,depth:0,gold:12,bank:0,lives:LIVES,diff:1,daily:null,rs:0,skin:colLoad().skin[h]||'',cols:6,rows:4,exp:0,relics:[],grid:[],bench:[],shop:[],sel:null,run:uid(),modal:null,trail:[],doors:[],cur:'luta',say:'',sinceShop:0,endless:false,back:'shop',bagMode:'bag',ev:null,loot:null,msg:null,won:false,kills:0,deaths:0};
-  dims();HEROES[h].start.forEach(k=>place(S.grid,mk(k)));arenaShop();SAVED=null;render()}
+  dims();HEROES[h].start.forEach(k=>place(S.grid,mk(k)));if(HEROES[h].rand){const pool=Object.keys(DEFS).filter(k=>DEFS[k].rar<=1&&DEFS[k].cd);giveItem(mk(rnd(pool),rollQ(3)))}arenaShop();SAVED=null;render()}
 function arenaShop(){openShop();S.cur='luta';prefetch('a'+S.round)}
 function arenaAfter(r,stolen){
   if(r==='win'){S.wins++;S.kills++;track('kills');track('arena')}else if(r==='loss'){S.losses++;die()}
@@ -1086,9 +1095,35 @@ function summaryHtml(f){const rows=f.acts.concat(f.uses.filter(u=>u.used)).sort(
   if(f.dot)h+=`<tr><td>${T('Dano de queimadura e veneno')}</td><td></td><td class="k-dmg">${f.dot}</td><td></td><td></td><td></td></tr>`;
   if(f.thornDmg)h+=`<tr><td>${T('Espinhos')}</td><td></td><td class="k-dmg">${f.thornDmg}</td><td></td><td></td><td></td></tr>`;
   return`<details class="panel" style="width:100%;max-width:640px" open><summary>${T('Resumo da luta')}</summary><table class="summ"><tr><th>${T('Item')}</th><th>${T('Usos')}</th><th>${T('Dano')}</th><th>${T('Cura')}</th><th>${T('Bloqueio')}</th><th>${T('Queim./veneno')}</th></tr>${h}</table></details>`}
+/* ---------- Gambler: depois de cada luta, a sorte mexe num item da mochila (25% cada) ---------- */
+const LUCKSAY={
+ forja:['Que tal juntar os dois? Hoje estou generoso.','Dois viram um, e um vira lenda. Não precisa agradecer.','A bigorna nem precisou de martelo. Sorte é isso.'],
+ nivel:['Mais um nível, por conta da casa.','Os dados rolaram a seu favor. Aproveite enquanto dura.','Hoje a sorte sorriu. Amanhã, quem sabe.'],
+ maldicao:['Mais forte e mais perigoso. Toda aposta tem um preço.','Uma maldição é só um presente com espinhos.','Eu dou, eu tiro. Hoje, um pouco dos dois.'],
+ quebra:['Ops. Os dados caíram do lado errado.','Nem toda rodada é sua. Esta não foi.','Eu avisei que era aposta, não avisei?'],
+ zoa:['HA! Apostou e perdeu! Esse item agora é poeira.','A casa sempre vence, meu caro. Diga adeus.','Que mão furada! Quer apostar de novo?','Chora não. Era só um item… o seu melhor, talvez.'],
+ nada:['Os dados rolaram para baixo da mesa. Nada aconteceu.']};
+const isAct=o=>o.cd||DEFS[o.base].use;
+function gamble(){if(S.hero!=='gambler'||!S.grid.length)return;const pick=a=>a[rng()*a.length|0];const say=k=>T(pick(LUCKSAY[k]));
+  let it=pick(S.grid),roll=rng()*4|0,res;const swap=(old,nw)=>{nw.x=old.x;nw.y=old.y;S.grid=S.grid.filter(o=>o.id!==old.id);S.grid.push(nw)};
+  const others=S.grid.filter(o=>o.id!==it.id);if(roll===0&&!others.length)roll=1;
+  if(roll===0){const o=pick(others),nm=nameOf(it),r=fuse(o,it);S.grid=S.grid.filter(x=>x.id!==o.id);swap(it,r);
+    res={ok:1,t:T('Forja instantânea!'),d:T('{0} se fundiu em {1}.',nameOf(o),nm)+' '+T('Agora é {0}, nível {1}.',nameOf(r),r.tier),g:say('forja')}}
+  else if(roll===1){const r=fuse({...it,id:uid()},it);swap(it,r);res={ok:1,t:T('Subiu de nível!'),d:T('{0} subiu para o nível {1}.',nameOf(r),r.tier),g:say('nivel')}}
+  else if(roll===2){const c=S.grid.filter(o=>o.cd&&!o.cursed);if(c.length){if(!c.includes(it))it=pick(c);for(const k of ACT)if(it.e[k])it.e[k]=Math.round(it.e[k]*1.5);it.self+=2;it.cursed=true;
+      res={ok:0,t:T('Amaldiçoado!'),d:T('{0} ficou 50% mais forte, mas agora fere você a cada uso.',nameOf(it)),g:say('maldicao')}}}
+  else{const acts=S.grid.filter(isAct),c=S.grid.filter(o=>!(isAct(o)&&acts.length===1));if(c.length){if(!c.includes(it))it=pick(c);const nm=nameOf(it);S.grid=S.grid.filter(o=>o.id!==it.id);
+      res={ok:0,t:T('Quebrou!'),d:T('{0} se partiu em pedaços.',nm),g:say('quebra'),z:say('zoa')}}}
+  if(!res)res={ok:1,t:T('Nada aconteceu'),d:'',g:say('nada')};
+  setTimeout(()=>luckShow(res),60)}
+function luckShow(r){let el=$('#luck');if(!el){el=document.createElement('div');el.id='luck';document.body.appendChild(el)}
+  el.className=r.ok?'good':'bad';sfx(r.ok?'win':'lose');
+  el.innerHTML=`<div class="por">${spr('gambler')}</div><div><h3>${r.t}</h3>${r.d?`<p>${esc(r.d)}</p>`:''}<p class="god"><b>${T('Deus da Sorte')}:</b> “${r.g}”</p>${r.z?`<p class="god bad"><b>${T('Deus da Aposta')}:</b> “${r.z}”</p>`:''}<button data-luck="1">${T('OK')}</button></div>`;
+  el.onclick=()=>el.remove()}
 function applyResult(){
   const r=B.res,k=B.kind,spent=B.p.uses.filter(u=>u.used).map(u=>u.id),stolen=B.stolen;B=null;if(!(k==='chefe'&&r!=='win'))S.mech=null;
   if(spent.length)S.grid=S.grid.filter(o=>!spent.includes(o.id));
+  gamble();
   if(S.arena)return arenaAfter(r,stolen);
   if(r!=='loss'&&stolen)S.gold+=stolen;
   let saved=false;if(r==='loss'&&has('fenix')&&!S.fenix){S.fenix=true;saved=true}S.saved=saved;
