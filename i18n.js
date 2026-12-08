@@ -5,6 +5,7 @@ pt:{
  'HOWTO':'Cada andar tem {0} salas e um chefe. Nas setas você não sabe o que vem: luta, elite, mercador, tesouro, fogueira ou mistério. Só o que está na mochila luta. Solte um item sobre outro no Mercador para <b>forjar</b>: o resultado fica com o formato do item de baixo e soma os efeitos. Passivos (como pedra, fole, runa, presa e bigorna) fortalecem os vizinhos que encostam neles. Espinhos ferem quem acerta você. Gelo atrasa os itens do inimigo. Roubo de vida transforma parte do dano em cura. Cada chefe vencido libera um herói novo. Queimadura fere a cada segundo e diminui; veneno fere e não passa. Depois de 20s a fúria da masmorra fere os dois lados. Perder uma luta custa 1 vida. Vença {1} chefes para conquistar The Forge.'
 },
 en:{
+ 'Jogar neste navegador':'Play in this browser','Jogar':'Play','O servidor de contas está desligado: o jogo e o recorde ficam neste navegador.':'The account server is off: the game and your record stay in this browser.','conta neste navegador':'account in this browser',
  'Causa <b>{0}</b> de dano':'Deals <b>{0}</b> damage',
  'Ganha <b>{0}</b> de bloqueio':'Gains <b>{0}</b> block',
  'Cura <b>{0}</b> de vida':'Heals <b>{0}</b> health',
@@ -188,9 +189,6 @@ en:{
  'Apelido (aparece no ranking)':'Nickname (shown on the leaderboard)',
  'Senha (6 ou mais caracteres)':'Password (6 or more characters)',
  'Criar conta':'Create account',
- 'Sem e-mail e sem senha. A conta fica presa a este navegador.':'No email, no password. The account is tied to this browser.',
- 'Jogar como convidado':'Play as guest',
- 'O servidor de contas ainda não foi ligado. Por enquanto, entre como convidado: o jogo e o recorde ficam neste navegador.':'The account server is not switched on yet. For now, enter as a guest: the game and your record stay in this browser.',
  'Conectando…':'Connecting…',
  'Idioma':'Language',
  'em breve':'coming soon',
@@ -223,8 +221,6 @@ en:{
  'Trocam à meia-noite.':'They change at midnight.',
  'Conquistas':'Achievements',
  'conta com e-mail':'email account',
- 'convidado online':'online guest',
- 'convidado neste navegador':'guest in this browser',
  'Opções':'Options',
  'Música':'Music',
  'Efeitos (clique e batalha)':'Effects (clicks and battle)',
@@ -324,6 +320,7 @@ en:{
  'Convidado':'Guest'
 },
 es:{
+ 'Jogar neste navegador':'Jugar en este navegador','Jogar':'Jugar','O servidor de contas está desligado: o jogo e o recorde ficam neste navegador.':'El servidor de cuentas está apagado: el juego y el récord se quedan en este navegador.','conta neste navegador':'cuenta en este navegador',
  'Causa <b>{0}</b> de dano':'Causa <b>{0}</b> de daño',
  'Ganha <b>{0}</b> de bloqueio':'Gana <b>{0}</b> de bloqueo',
  'Cura <b>{0}</b> de vida':'Cura <b>{0}</b> de vida',
@@ -507,9 +504,6 @@ es:{
  'Apelido (aparece no ranking)':'Apodo (aparece en la clasificación)',
  'Senha (6 ou mais caracteres)':'Contraseña (6 o más caracteres)',
  'Criar conta':'Crear cuenta',
- 'Sem e-mail e sem senha. A conta fica presa a este navegador.':'Sin correo y sin contraseña. La cuenta queda ligada a este navegador.',
- 'Jogar como convidado':'Jugar como invitado',
- 'O servidor de contas ainda não foi ligado. Por enquanto, entre como convidado: o jogo e o recorde ficam neste navegador.':'El servidor de cuentas aún no está activo. Por ahora, entra como invitado: el juego y el récord quedan en este navegador.',
  'Conectando…':'Conectando…',
  'Idioma':'Idioma',
  'em breve':'próximamente',
@@ -542,8 +536,6 @@ es:{
  'Trocam à meia-noite.':'Cambian a medianoche.',
  'Conquistas':'Logros',
  'conta com e-mail':'cuenta con correo',
- 'convidado online':'invitado en línea',
- 'convidado neste navegador':'invitado en este navegador',
  'Opções':'Opciones',
  'Música':'Música',
  'Efeitos (clique e batalha)':'Efectos (clics y combate)',

@@ -682,7 +682,6 @@ document.addEventListener('click',ev=>{
   else if(a==='forge')doForge();
   else if(a==='cancel'){S.modal=null;render()}
   else if(a==='speed'){B.speed=+t.dataset.v;document.querySelectorAll('[data-act=speed]').forEach(b=>b.style.borderColor=b===t?'var(--gold)':'')}
-  else if(a==='skip'){B.fast=true;while(!B.done)simStep(.05);drawB();finishB()}
   else if(a==='cont')applyResult();
   else if(a==='descend'){S.floor++;S.room=1;S.trail=[];heal();S.gold+=5;rollDoors();S.phase='path';render()}
   else if(a==='endless'){S.endless=true;S.floor++;S.room=1;S.trail=[];heal();rollDoors();S.phase='path';render()}
@@ -723,6 +722,15 @@ function dragPaint(){
 }
 function dragTurn(){if(!drag||!drag.moved||drag.it.w===drag.it.h)return;const h=dshape().h;const gx=drag.gx;drag.gx=h-1-drag.gy;drag.gy=gx;drag.r=!drag.r;styleGhost();dragPaint()}
 document.addEventListener('keydown',ev=>{if(drag&&(ev.key==='r'||ev.key==='R')){ev.preventDefault();dragTurn()}});
+/* Espaço = ação principal da tela (o botão em destaque: Continuar, Seguir caminho, Entrar na masmorra…).
+   Se o foco já está num botão ou campo, o Espaço faz o padrão do navegador. */
+document.addEventListener('keydown',ev=>{
+  if(ev.code!=='Space'&&ev.key!==' ')return;if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.repeat||drag)return;
+  const f=document.activeElement;if(f&&f!==document.body&&f.matches('button,input,select,textarea,a,[tabindex]'))return;
+  const vis=b=>b&&!b.disabled&&b.offsetParent!==null;
+  const scope=[...document.querySelectorAll('.modal')].pop()||document;
+  const b=[...scope.querySelectorAll('button.hot')].find(vis);
+  if(b){ev.preventDefault();b.click()}});
 document.addEventListener('pointermove',ev=>{if(drag&&drag.moved&&ev.button===2)dragTurn()});
 document.addEventListener('contextmenu',ev=>{if(drag)ev.preventDefault()});
 function endDrag(ev,cancel){
@@ -764,7 +772,7 @@ function startBattle(kind){
   const F=floorDef(),big=kind==='chefe'||kind==='elite';
   const actor=(f,cls,svg)=>`<div class="actor ${cls}"><div class="mv"><div class="body">${svg}</div></div><div class="sh"></div></div>`;
   const stage=`<div class="stage" id="stage" style="--wall:${F.wall};--floor:${F.floor};--glow:${F.glow}">${actor(B.p,'me',heroSpr())}${actor(B.o,'foe'+(big?' boss':''),spr(HEROES[B.o.hero].spr))}</div>`;
-  $('#app').innerHTML=`<div class="arena">${stage}${fh(B.p,'fP','')}<div class="vs"><span class="px">VS</span><span class="t" id="bt">0,0s</span><div class="row" style="justify-content:center"><button data-act="speed" data-v="1" style="border-color:var(--gold)">1×</button><button data-act="speed" data-v="2">2×</button><button data-act="speed" data-v="4">4×</button></div><button data-act="skip">${T('Pular')}</button></div>${fh(B.o,'fO',kind==='chefe'||kind==='elite'?'foe boss':'foe')}<div class="result" id="bres"></div></div>`;
+  $('#app').innerHTML=`<div class="arena">${stage}${fh(B.p,'fP','')}<div class="vs"><span class="px">VS</span><span class="t" id="bt">0,0s</span><div class="row" style="justify-content:center"><button data-act="speed" data-v="1" style="border-color:var(--gold)">1×</button><button data-act="speed" data-v="2">2×</button><button data-act="speed" data-v="4">4×</button></div></div>${fh(B.o,'fO',kind==='chefe'||kind==='elite'?'foe boss':'foe')}<div class="result" id="bres"></div></div>`;
   for(const[f,id,ac]of[[B.p,'#fP','.actor.me'],[B.o,'#fO','.actor.foe']]){const r=$(id),A=$(ac);f.ui={hp:r.querySelector('.hp i'),hpt:r.querySelector('.hpt'),st:r.querySelector('.st'),wrap:r.querySelector('.hpwrap'),ac:A,mv:A.querySelector('.mv')};f.acts.forEach(a=>{const e=r.querySelector(`[data-bi="${a.id}"]`);a.box=e;a.cdf=e&&e.querySelector('.cdf')})}
   drawB();renderAdm();last=0;clearInterval(timer);timer=setInterval(loop,33);window.scrollTo(0,0);
 }
@@ -912,6 +920,8 @@ document.addEventListener('click',ev=>{if(ev.target.closest('button,select'))sfx
 const PF_TITLE='1C05B5';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ACC=(()=>{try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}})();
+/* o modo convidado saiu: só vale conta com e-mail (o modo offline fica só para quando não há servidor) */
+if(ACC&&PF_TITLE&&ACC.mode!=='email'){ACC=null;try{localStorage.removeItem(PK)}catch(e){}}
 const saveAcc=()=>{try{ACC?localStorage.setItem(PK,JSON.stringify(ACC)):localStorage.removeItem(PK)}catch(e){}};
 const PFE={InvalidEmailAddress:'E-mail inválido.',InvalidPassword:'A senha precisa ter de 6 a 100 caracteres.',EmailAddressNotAvailable:'Este e-mail já tem conta. Use Entrar.',AccountNotFound:'Conta não encontrada.',InvalidEmailOrPassword:'E-mail ou senha errados.',InvalidUsernameOrPassword:'E-mail ou senha errados.',NameNotAvailable:'Este apelido já está em uso.',InvalidParams:'Confira os campos.',NotAuthenticated:'Sessão expirada. Entre de novo.',APIClientRequestRateLimitExceeded:'Muitas tentativas. Espere um pouco.'};
 /* path sem barra = API Client (ticket); com barra (ex.: Leaderboard/...) = API de entidade (EntityToken) */
@@ -926,29 +936,28 @@ const cid=()=>{let c=ACC&&ACC.cid;if(!c){c='tf-'+(crypto.randomUUID?crypto.rando
 /* guarda o ticket e o token de entidade que o login devolve */
 const keep=(o,d)=>Object.assign(o,{ticket:d.SessionTicket,pfid:d.PlayFabId,et:d.EntityToken&&d.EntityToken.EntityToken,eid:d.EntityToken&&d.EntityToken.Entity&&d.EntityToken.Entity.Id});
 async function setName(name){try{await pf('UpdateUserTitleDisplayName',{DisplayName:name},true)}catch(e){if(e.code==='NameNotAvailable'){const n2=(name.slice(0,20)+'#'+(Math.random()*900+100|0));await pf('UpdateUserTitleDisplayName',{DisplayName:n2},true);return n2}throw e}return name}
-async function loginGuest(name){
-  if(!PF_TITLE){ACC={name,mode:'offline'};saveAcc();return}
-  const c=cid(),d=await pf('LoginWithCustomID',{CustomId:c,CreateAccount:true});
-  ACC=keep({name,mode:'guest',cid:c},d);ACC.name=await setName(name);saveAcc()}
+async function loginOffline(name){ACC={name,mode:'offline'};saveAcc()}
+/* "lembrar de mim": liga um CustomId secreto à conta, para renovar a sessão sem pedir a senha de novo */
+async function remember(){try{const c=cid();await pf('LinkCustomID',{CustomId:c,ForceLink:true},true);ACC.cid=c;saveAcc()}catch(e){}}
 async function register(name,email,pass){
   const d=await pf('RegisterPlayFabUser',{Email:email,Password:pass,DisplayName:name,RequireBothUsernameAndEmail:false});
-  ACC=keep({name,mode:'email',email},d);saveAcc()}
+  ACC=keep({name,mode:'email',email},d);saveAcc();await remember()}
 async function loginEmail(email,pass){
   const d=await pf('LoginWithEmailAddress',{Email:email,Password:pass,InfoRequestParameters:{GetPlayerProfile:true}});
   const prof=d.InfoResultPayload&&d.InfoResultPayload.PlayerProfile;
-  ACC=keep({name:(prof&&prof.DisplayName)||email.split('@')[0],mode:'email',email},d);saveAcc()}
-/* chama a API autenticada; convidado entra de novo sozinho se a sessão expirou */
+  ACC=keep({name:(prof&&prof.DisplayName)||email.split('@')[0],mode:'email',email},d);saveAcc();await remember()}
+/* chama a API autenticada; se a sessão expirou, renova pelo CustomId ligado à conta */
 async function pfAuth(path,body){
   if(!ACC||ACC.mode==='offline'||!PF_TITLE)throw new Error(T('Entre com uma conta online para usar o ranking.'));
   try{if(path.includes('/')&&!ACC.et){const e=new Error(T(PFE.NotAuthenticated));e.code='NotAuthenticated';throw e}return await pf(path,body,true)}catch(e){
     if(e.code!=='NotAuthenticated')throw e;
-    if(ACC.mode==='guest'){const d=await pf('LoginWithCustomID',{CustomId:ACC.cid,CreateAccount:true});keep(ACC,d);saveAcc();return pf(path,body,true)}
+    if(ACC.cid){try{const d=await pf('LoginWithCustomID',{CustomId:ACC.cid,CreateAccount:false});keep(ACC,d);saveAcc()}catch(e2){ACC.cid=null}if(ACC.cid)return pf(path,body,true)}
     ACC.ticket=null;ACC.et=null;saveAcc();throw e}}
 /* rankings do PlayFab (Leaderboards v2): coluna única "Pontos" = salas atravessadas; o apelido vai no Metadata */
 const BOARDS=[['RankingDiario','Diário'],['RankingSemanal','Semanal'],['RankingMensal','Mensal']];
 let RANKMSG='';
 const rankNote=()=>RANKMSG;
-/* conta salva antes dos rankings novos não tem token de entidade: o convidado entra de novo */
+/* conta salva antes dos rankings novos não tem token de entidade: renova a sessão */
 const ensureEnt=()=>ACC&&ACC.et?Promise.resolve():pfAuth('Leaderboard/GetLeaderboard',{LeaderboardName:BOARDS[0][0],StartingPosition:1,PageSize:1});
 async function myScore(lb){const d=await pfAuth('Leaderboard/GetLeaderboardForEntities',{LeaderboardName:lb,EntityIds:[ACC.eid]});const r=(d.Rankings||[])[0];return r?+r.Scores[0]||0:0}
 /* o PlayFab troca a pontuação a cada envio, então só a melhor jornada vale: lê o recorde atual e só envia se o novo for maior */
@@ -1000,13 +1009,13 @@ function screenHtml(){
 const back=`<button data-act="toMenu">← ${'{MENU}'}</button>`;
 const backBtn=()=>back.replace('{MENU}',T('Menu'));
 function loginHtml(){const tab=UI.tab,off=!PF_TITLE;
-  const tabs=[['login','Entrar'],['register','Criar conta'],['guest','Convidado']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="ltab" data-v="${k}">${T(l)}</button>`).join('');
+  const tabs=(off?[['guest','Jogar neste navegador']]:[['login','Entrar'],['register','Criar conta']]).map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="ltab" data-v="${k}">${T(l)}</button>`).join('');
   let f='';
   if(tab==='login')f=`<form class="form" data-form="login"><label>${T('E-mail')}<input name="email" type="email" autocomplete="email" required></label><label>${T('Senha')}<input name="pass" type="password" autocomplete="current-password" required minlength="6"></label><button class="hot" ${UI.busy?'disabled':''}>${T('Entrar')}</button></form>`;
   else if(tab==='register')f=`<form class="form" data-form="register"><label>${T('Apelido (aparece no ranking)')}<input name="name" required minlength="3" maxlength="25"></label><label>${T('E-mail')}<input name="email" type="email" autocomplete="email" required></label><label>${T('Senha (6 ou mais caracteres)')}<input name="pass" type="password" autocomplete="new-password" required minlength="6"></label><button class="hot" ${UI.busy?'disabled':''}>${T('Criar conta')}</button></form>`;
-  else f=`<form class="form" data-form="guest"><label>${T('Apelido (aparece no ranking)')}<input name="name" required minlength="3" maxlength="25"></label><p class="muted" style="margin:0">${T('Sem e-mail e sem senha. A conta fica presa a este navegador.')}</p><button class="hot" ${UI.busy?'disabled':''}>${T('Jogar como convidado')}</button></form>`;
+  else f=`<form class="form" data-form="guest"><label>${T('Apelido (aparece no ranking)')}<input name="name" required minlength="3" maxlength="25"></label><button class="hot" ${UI.busy?'disabled':''}>${T('Jogar')}</button></form>`;
   return`<div class="menu"><div class="logo">The Forge</div><div class="parade">${['smith','archer','monk'].map(spr).join('')}</div>
-  <div class="panel screen" style="width:min(460px,100%);text-align:left"><div class="tabs" role="tablist">${tabs}</div>${off?`<p class="muted" style="margin:0">${T('O servidor de contas ainda não foi ligado. Por enquanto, entre como convidado: o jogo e o recorde ficam neste navegador.')}</p>`:''}${f}${UI.err?`<p class="err" role="alert">${esc(UI.err)}</p>`:''}${UI.busy?`<p class="muted" style="margin:0">${T('Conectando…')}</p>`:''}</div>
+  <div class="panel screen" style="width:min(460px,100%);text-align:left"><div class="tabs" role="tablist">${tabs}</div>${off?`<p class="muted" style="margin:0">${T('O servidor de contas está desligado: o jogo e o recorde ficam neste navegador.')}</p>`:''}${f}${UI.err?`<p class="err" role="alert">${esc(UI.err)}</p>`:''}${UI.busy?`<p class="muted" style="margin:0">${T('Conectando…')}</p>`:''}</div>
   <div class="form" style="width:min(220px,100%)"><select data-act="lang" aria-label="${T('Idioma')}">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===LANG?' selected':''}>${v}</option>`).join('')}</select></div></div>`}
 function menuHtml(){const n=misReady();
   const b=(act,label,sub,extra)=>`<button data-act="${act}"${extra||''}><span>${T(label)}<br><small>${sub}</small></span>${act==='mp'?`<span class="badge soon">${T('em breve')}</span>`:act==='missions'&&n?`<span class="badge">${n}</span>`:''}</button>`;
@@ -1047,7 +1056,7 @@ function claim(id){M=loadM();let g=0;
   if(id[0]==='d'){const i=+id.slice(1),d=DAILY[i];if(M.dg[i]||(M.dp[d.k]||0)<d.n)return;M.dg[i]=1;g=d.g}
   else{const a=ACH.find(x=>x.id===id);if(!a||M.got[id]||(M.tot[a.k]||0)<a.n)return;M.got[id]=1;g=a.g}
   M.bank+=g;saveM();sfx('coin');render()}
-function optionsHtml(){const kind=!ACC?'':ACC.mode==='email'?T('conta com e-mail'):ACC.mode==='guest'?T('convidado online'):T('convidado neste navegador');
+function optionsHtml(){const kind=!ACC?'':ACC.mode==='email'?T('conta com e-mail'):T('conta neste navegador');
   return`<div class="screen"><div class="row" style="justify-content:space-between"><h2>${T('Opções')}</h2>${backBtn()}</div>
   <div class="panel form"><label>${T('Idioma')}<select data-act="lang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}"${k===LANG?' selected':''}>${v}</option>`).join('')}</select></label>
   <label>${T('Música')}: <span id="vMusic">${Math.round(OPT.music*100)}%</span><input type="range" min="0" max="100" value="${Math.round(OPT.music*100)}" data-vol="music"></label>
@@ -1056,7 +1065,7 @@ function optionsHtml(){const kind=!ACC?'':ACC.mode==='email'?T('conta com e-mail
 function afterScreen(){const f=$('#app input');if(f&&!ACC&&!UI.busy)f.focus()}
 document.addEventListener('submit',async ev=>{const f=ev.target.closest('[data-form]');if(!f)return;ev.preventDefault();if(UI.busy)return;
   const v=Object.fromEntries(new FormData(f));const name=(v.name||'').trim();UI.err='';UI.busy=true;render();
-  try{if(f.dataset.form==='guest')await loginGuest(name);else if(f.dataset.form==='register')await register(name,v.email.trim(),v.pass);else await loginEmail(v.email.trim(),v.pass);UI.screen='menu'}
+  try{if(f.dataset.form==='guest')await loginOffline(name);else if(f.dataset.form==='register')await register(name,v.email.trim(),v.pass);else await loginEmail(v.email.trim(),v.pass);UI.screen='menu'}
   catch(e){UI.err=e.message}
   UI.busy=false;render()});
 document.addEventListener('input',ev=>{const r=ev.target.closest('[data-vol]');if(!r)return;const k=r.dataset.vol;OPT[k]=r.value/100;saveOpt();setVol();
