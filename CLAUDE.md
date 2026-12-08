@@ -6,7 +6,7 @@ Este arquivo dá a qualquer sessão do Claude, em qualquer computador, o context
 
 O The Forge é um autobattler de mochila em pixel art, original, inspirado nas mecânicas do Dungeonbound (Steam). Não copie nomes, arte nem personagens de lá. Até 07/12/2026 ele se chamava "Fornalha".
 
-O jogo inteiro está em **`index.html`**: JavaScript puro dentro de um bloco `{ }`, CSS e as fontes Pixelify Sans, Rubik e Silkscreen (só os números). Não há build nem dependências.
+O jogo está em **`index.html`** (JavaScript puro dentro de um bloco `{ }`, CSS e as fontes Pixelify Sans, Rubik e Silkscreen, esta só nos números) e **`i18n.js`** (as traduções). Não há build nem dependências.
 
 ## Como o usuário quer trabalhar
 
@@ -57,7 +57,12 @@ O jogo inteiro está em **`index.html`**: JavaScript puro dentro de um bloco `{ 
   - gelo (`freeze`): atrasa a recarga dos itens do inimigo, no máximo 1,5 s por uso.
 - **Palco da luta:** uma faixa no alto da luta mostra herói e inimigo grandes, frente a frente. Eles respiram, avançam ao atacar, tremem ao apanhar e soltam partículas (faísca, chama, bolha, gelo, cura, espinho). No fim, quem perde cai e quem vence pula. Tudo para com `prefers-reduced-motion`.
 - **Modo adm:** abre só com um link secreto que termina em `#adm-...`. O código guarda apenas o hash SHA-256 do código (`AH`), nunca o código. O dono guarda o link fora do repositório. O modo fica salvo em `fornalha_adm` e sai pelo botão "Sair do modo adm" ou pelo final `#sair-adm`. O painel libera todos os heróis e dá ouro, vida, qualquer item, escolha de sala, troca de andar e vitória ou derrota na luta. Para trocar o código, gere outro e troque o `AH`.
-- **Salvamento:** o `localStorage` usa as chaves antigas `fornalha_run2`, `fornalha_sombras` e `fornalha_recorde`, e a nova `fornalha_chefes` (chefes vencidos). Não renomeie essas chaves, ou os jogos salvos se perdem.
+- **Menu e login:** antes da jornada há uma tela de login e um menu com Jogo solo, Multijogador (botão "em breve"), Teste sua sorte (o jogo sorteia herói e 3 itens iniciais), Ranking, Missões e Opções. Fora de uma jornada, `S=null` e a tela vem de `UI.screen`. Uma jornada salva aparece como "Continuar jornada".
+- **Contas e ranking (PlayFab):** a API de cliente do PlayFab é chamada direto pelo navegador. O código guarda só o Title ID em `const PF_TITLE=''`, nunca a Secret Key. Com `PF_TITLE` vazio, o jogo roda em modo convidado offline e o ranking fica desligado. O ranking usa a estatística `profundidade` (agregação Máxima). No painel do PlayFab é preciso ligar "Allow client to post player statistics".
+- **Missões:** 13 conquistas fixas (`ACH`) e 3 missões diárias sorteadas pela data, de um conjunto de 9 (`DAILY`). O progresso é contado por `track()` e `trackMax()`. As recompensas vão para um cofre (`M.bank`) e viram ouro no início da próxima jornada.
+- **Idiomas:** português, inglês e espanhol. Todo texto visível passa por `T('texto em português {0}', valor)`. O português é a própria chave; as traduções ficam em `i18n.js` (`I18N.en` e `I18N.es`). Os nomes dos itens ficam em `IT`: o inglês põe o adjetivo antes do nome e o espanhol usa o gênero. Texto novo precisa ganhar a tradução nos dois idiomas.
+- **Som:** é todo gerado por WebAudio, sem arquivos: música-tema em lá menor (mais rápida e com tambor na luta) e efeitos em `SFX` tocados por `sfx(nome)`. O volume da música e o dos efeitos ficam em Opções. O áudio só liga depois do primeiro clique ou tecla.
+- **Salvamento:** o `localStorage` usa as chaves antigas `fornalha_run2`, `fornalha_sombras` e `fornalha_recorde`, e as novas `fornalha_chefes` (chefes vencidos), `fornalha_conta` (conta), `fornalha_missoes` e `fornalha_opcoes`. Não renomeie essas chaves, ou os jogos salvos se perdem.
 
 ## Repositórios e publicação
 
@@ -74,7 +79,7 @@ git push origin main
 git push play main
 ```
 
-Depois, republique o artifact com `index.html`.
+Depois, republique o artifact com `index.html` e `i18n.js` (use `publish_files` com os dois arquivos).
 
 O `git push play main` leva este arquivo também, então não escreva aqui nada privado.
 
@@ -112,7 +117,7 @@ Os jogos salvos não vão junto. Eles ficam no `localStorage` do navegador de ca
 
 ## Testes
 
-- O navegador do app não abre `index.html` direto da pasta. Suba um servidor local em segundo plano com `python -m http.server 8765 --bind 127.0.0.1` e abra http://127.0.0.1:8765/.
+- O navegador do app não abre `index.html` direto da pasta. Suba um servidor local em segundo plano com `python -m http.server 8765 --bind 127.0.0.1` e abra http://127.0.0.1:8765/index.html (a raiz sem `index.html` falha no painel).
 - Para ver os heróis travados ou liberados, mude `fornalha_chefes` no `localStorage` e recarregue.
 - O estado `S` fica dentro de um bloco e não aparece em `window`. Para testar, use cliques simulados, como os `data-act`, `data-go` e `data-hero`.
 - Quando o painel do navegador está escondido, os timers ficam lentos. Por isso, rode testes longos sem esperar o retorno e leia o resultado de `window.__out`.

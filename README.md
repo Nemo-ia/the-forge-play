@@ -1,12 +1,14 @@
 # The Forge
 
-Autobattler de mochila em pixel art, feito em um único arquivo HTML (JavaScript puro, sem dependências).
+Autobattler de mochila em pixel art, feito em HTML e JavaScript puro, sem dependências. Disponível em português, inglês e espanhol.
 
 ## Como jogar
 
-Abra `index.html` no navegador.
+Abra `index.html` no navegador (junto com `i18n.js`, na mesma pasta).
 
-- Escolha um herói: Ferreira, Arqueira ou Monge.
+- Entre como convidado (ou com conta, quando o servidor PlayFab estiver ligado) e escolha no menu: Jogo solo, Teste sua sorte (herói e itens sorteados), Ranking, Missões ou Opções (idioma e volume).
+
+- Escolha um herói: Ferreira, Arqueira ou Monge. Ladino, Paladina, Piromante e Bárbaro são liberados vencendo chefes.
 - Ande pela masmorra escolhendo uma das três passagens (esquerda, frente, direita). Cada uma esconde uma sala: luta, elite, mercador, tesouro, fogueira ou mistério.
 - Monte a mochila (grade 6×4). Itens vizinhos se fortalecem e os itens que não são quadrados podem ser girados (tecla R ou botão direito durante o arraste, ou o botão Girar).
 - No Mercador, solte um item sobre outro para forjar os dois.
