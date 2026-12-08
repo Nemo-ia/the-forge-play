@@ -157,6 +157,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 .summ{width:100%;max-width:620px;border-collapse:collapse;font-size:14px}.summ td,.summ th{padding:3px 6px;text-align:right}.summ td:first-child,.summ th:first-child{text-align:left}.summ th{color:var(--mute);font-weight:400}.summ tr+tr td{border-top:1px solid var(--edge)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp .slotc{border:2px dashed var(--edge);border-radius:10px;padding:8px;min-height:90px;display:grid;gap:4px;justify-items:center;align-content:start;text-align:center;font-size:14px}.cmp .art{width:48px;height:48px}.cmp .art svg{width:100%;height:100%}
 .cmpt{width:100%;font-size:14px;border-collapse:collapse;margin-top:8px}.cmpt td{padding:2px 4px;text-align:center}.cmpt td:first-child{text-align:left;color:var(--mute)}.cmpt .bt{color:var(--poison);font-weight:700}
+.k-use{color:var(--gold)}.item.spent{opacity:.3;filter:grayscale(1)}.mech{margin:0;max-width:520px;color:#ffb3a0}.relics{display:grid;gap:8px}.rslots{display:flex;gap:8px;flex-wrap:wrap}.rslot{width:64px;height:64px;border:2px dashed var(--edge);border-radius:10px;display:grid;place-items:center;background:var(--panel2);padding:6px;color:var(--mute);font-size:11px;text-align:center}.rslot svg{width:70%;height:70%}.rslot.on{border-style:solid;border-color:var(--gold);cursor:pointer}.rinv{display:flex;gap:8px;flex-wrap:wrap}.rinv button{display:flex;gap:6px;align-items:center;min-height:40px;font-size:14px}.rinv svg{width:22px;height:22px}
 .fl.dmg{color:#fff}.fl.block{color:var(--steel)}.fl.heal{color:var(--heal)}.fl.burn{color:var(--burn)}.fl.poison{color:var(--poison)}.fl.fury{color:#ff4a4a}.fl.self{color:var(--curse)}.fl.leech{color:#ff5a6e}.fl.freeze{color:var(--ice)}.fl.thorns{color:#d2c39a}
 @keyframes fl{to{transform:translateY(-34px);opacity:0}}
 .vs{display:grid;gap:10px;justify-items:center;padding-top:30px}
@@ -266,7 +267,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 </header>
 <main id="app"></main>
 <div id="layer"></div>
-<script src="i18n.js?v=20261208b"></script>
+<script src="i18n.js?v=20261208c"></script>
 <script>
 {
 const PAL={k:'#1a1110',w:'#f4f1ea',s:'#b3bec7',d:'#5d666e',b:'#a86e3c',B:'#62401f',o:'#ff7a1f',y:'#ffd24a',r:'#d8343a',g:'#82d64e',G:'#2f7a2a',p:'#a56be0',c:'#6cc4ff',n:'#e8ae7f',h:'#3a2a20',m:'#a59e95',M:'#5e5852',z:'#8fae6a',Z:'#56703f',F:'#b5524a',e:'#d9d0bc',i:'#d6f4ff',u:'#4a8fe0',R:'#8e1f2c'};
@@ -348,6 +349,11 @@ horn:["........kk..",".......kok..","......kyok..","......kok...",".....krk...."
 cauldron:["...o..o..o..","..oyo.oyo.o.","...o..o..o..",".kkkkkkkkkk.","kddddddddddk","kdMMMMMMMMdk",".kMMMMMMMMk.",".kMMMoMMMMk.","..kMMMMMMk..","..kkMMMMkk..","..k.kkkk.k..","............"],
 leech:["............","....kkkk....","...kRRRRk...","..kRrrrrRk..",".kRrRRRRrRk.",".kRrRwwRrRk.",".kRrRRRRrRk.","..kRrrrrRk..","...kRRRRk...","....kkkk....","............","............"],
 reliq:[".....kk.....","....kyyk....","...kkyykk...","..kyyyyyyk..","..kywwwwyk..","..kywyywyk..","..kywyywyk..","..kywwwwyk..","..kyyyyyyk..","...kkkkkk...","...kbbbbk...","..kkkkkkkk.."],
+elixir:["....kkkk....","....kwwk....",".....kk.....","....kmmk....","...krrrrk...","..krwrrrrk..","..krwrrrrk..","..krrrrrrk..","..krrrrrrk..","...krrrrk...","....kkkk....","............"],
+keg:["......y.....",".....yoy....","......k.....","...kkkkkk...","..kbBbbBbk..","..kddddddk..","..kbBbbBbk..","..kbBbbBbk..","..kddddddk..","..kbBbbBbk..","...kkkkkk...","............"],
+scroll:["............",".kkkkkkkkkk.","kekeeeeeekek",".keiiciiiek.",".keccicicek.",".keiiciiiek.",".keiciiciek.",".keeeeeeeek.","kekeeeeeekek",".kkkkkkkkkk.","............","............"],
+tonic:["....kkkk....","....kBBk....",".....kk.....","....kssk....","...kmmmmk...","..kmswmmmk..","..kmmmmMmk..","..kmMmmmmk..","..kmmmMmmk..","...kmmmmk...","....kkkk....","............"],
+vial2:[".....kk.....","....kwwk....",".....kk.....",".....kgk....","....kggk....","...kgGggk...","..kgggGggk..","..kgGgggGk..","..kggggggk..","...kGGGGk...","....kkkk....","............"],
 root:["....kGGk....","...kGggGk...","....kGGk....",".....kbk....","....kbBk....","...kbBbk....","..kbBkbBk...",".kbBk.kbBk..","kbBk...kbBk.","kBk.....kBk.","kk.......kk.","............"]
 });
 for(const k of['smith','archer','monk','rogue','paladin','pyro','barb']){SPR[k+'_1']=undead(SPR[k],1);SPR[k+'_2']=undead(SPR[k],2)}
@@ -395,13 +401,49 @@ const DEFS={
  caldeirao:{n:'Caldeirão',f:0,a:['fervente','fervente'],spr:'cauldron',w:2,h:2,cost:9,rar:3,e:{ember:2,hp:5}},
  sanguessuga:{n:'Sanguessuga',f:1,a:['sedento','sedenta'],spr:'leech',w:1,h:1,cost:5,rar:2,cd:2.2,e:{dmg:3,leech:.8}},
  relicario:{n:'Relicário',f:0,a:['sagrado','sagrada'],spr:'reliq',w:1,h:1,cost:7,rar:3,cd:4,e:{block:6,heal:4}},
- raiz:{n:'Raiz anciã',f:1,a:['ancestral','ancestral'],spr:'root',w:1,h:1,cost:5,rar:2,e:{hp:8,thorns:1}}
+ raiz:{n:'Raiz anciã',f:1,a:['ancestral','ancestral'],spr:'root',w:1,h:1,cost:5,rar:2,e:{hp:8,thorns:1}},
+ elixir:{n:'Elixir',f:0,a:['restaurador','restauradora'],spr:'elixir',w:1,h:1,cost:4,rar:1,use:{w:'low'},e:{heal:25}},
+ polvora:{n:'Barril de pólvora',f:0,a:['estrondoso','estrondosa'],spr:'keg',w:1,h:1,cost:5,rar:1,use:{w:'t',at:3},e:{dmg:20}},
+ pergaminho:{n:'Pergaminho de gelo',f:0,a:['congelante','congelante'],spr:'scroll',w:1,h:1,cost:6,rar:2,use:{w:'t',at:0},e:{stun:2.5}},
+ tonico:{n:'Tônico de pedra',f:0,a:['pétreo','pétrea'],spr:'tonic',w:1,h:1,cost:4,rar:1,use:{w:'low'},e:{block:30}},
+ peconha:{n:'Peçonha concentrada',f:1,a:['peçonhento','peçonhenta'],spr:'vial2',w:1,h:1,cost:5,rar:2,use:{w:'t',at:2},e:{poison:7}}
 };
+/* consumíveis: disparam sozinhos uma vez na luta e somem depois */
+const useTxt=k=>{const u=DEFS[k].use;return!u?'':u.w==='low'?T('Uso único: dispara quando sua vida fica abaixo da metade'):u.at?T('Uso único: dispara aos {0}s de luta',u.at):T('Uso único: dispara no início da luta')};
+/* relíquias: ficam fora da masmorra, são colocadas antes da jornada e gastas ao descer */
+const RELICS={
+ brasa:{n:'Coração de brasa',ic:'heart',d:'+20 de vida máxima em todas as lutas.'},
+ bolsa:{n:'Bolsa sem fundo',ic:'coin',d:'Começa a jornada com +15 de ouro.'},
+ martelo:{n:'Martelo ancestral',ic:'hammer',d:'Forjar custa metade do preço.'},
+ fenix:{n:'Pena de fênix',ic:'fire',d:'A primeira derrota da jornada não tira vida.'},
+ areia:{n:'Areia do tempo',ic:'glass',d:'Todos os itens ficam 10% mais rápidos.'},
+ dente:{n:'Dente de dragão',ic:'fang',d:'Causa 15% mais dano.'},
+ escama:{n:'Escama de tartaruga',ic:'shield',d:'Começa cada luta com 15 de bloqueio.'},
+ trevo:{n:'Trevo de ferro',ic:'eye',d:'Itens mais raros aparecem na loja.'}
+};
+const XK='fornalha_reliquias';
+const relLoad=()=>{try{const o=JSON.parse(localStorage.getItem(XK)||'null');return o&&o.inv?o:{inv:{},deep:0}}catch(e){return{inv:{},deep:0}}};
+const relSave=o=>{try{localStorage.setItem(XK,JSON.stringify(o))}catch(e){}};
+const relSlots=()=>{if(ADM)return 3;const d=relLoad().deep;return d>=15?3:d>=10?2:d>=5?1:0};
+const relDeep=f=>{const o=relLoad();if(f>o.deep){o.deep=f;relSave(o)}};
+const has=k=>S&&S.relics&&S.relics.includes(k);
+/* sorteia uma relíquia com a chance dada; ela vai direto para o inventário fora da masmorra */
+function relDrop(ch){if(Math.random()>=ch)return null;const k=rnd(Object.keys(RELICS)),o=relLoad();o.inv[k]=(o.inv[k]||0)+1;relSave(o);track('relics');return k}
+const relMsg=k=>k?' '+T('Você encontrou uma relíquia: {0}! Ela foi para o seu inventário fora da masmorra.',T(RELICS[k].n)):'';
+/* mecânicas dos inimigos: mostradas antes da luta */
+const MECH={
+ furia:{n:'Fúria',d:'Com menos da metade da vida, os itens dele ficam 50% mais rápidos.'},
+ invocador:{n:'Invocador',d:'A cada 8 segundos chama um ajudante que ataca junto (até 3).'},
+ ladrao:{n:'Ladrão',d:'Cada golpe dele rouba 1 ouro seu. Se você vencer, recupera tudo.'},
+ regenerador:{n:'Regenerador',d:'Cura 2% da vida a cada segundo e ignora veneno nos primeiros 5 segundos.'}
+};
+/* mochila que cresce: comprada no Mercador, alternando coluna e linha até 8×6 */
+const EXP=[['c',8],['r',14],['c',22],['r',32]];
 /* famílias: 3 itens da mesma família na mochila dão o bônus; 5 dão o bônus em dobro */
 const FAMOF={adaga:'aco',espada:'aco',machado:'aco',escudo:'aco',broquel:'aco',lanca:'aco',besta:'aco',amolar:'aco',bigorna:'aco',cravado:'aco',
  tocha:'fogo',cajado:'fogo',runa:'fogo',tomo:'fogo',bomba:'inferno',chifre:'inferno',caldeirao:'inferno',veneno:'veneno',acido:'veneno',cogumelo:'veneno',
  cristal:'gelo',martelo:'gelo',cetro:'gelo',foice:'sangue',presa:'sangue',sanguessuga:'sangue',cardo:'natureza',cota:'natureza',coracao:'natureza',raiz:'natureza',
- pocao:'sagrado',bandagem:'sagrado',amuleto:'sagrado',relicario:'sagrado',fole:'raio',ampulheta:'raio',bobina:'raio',tridente:'raio',arco:'sombra',punhal:'sombra',capa:'sombra'};
+ pocao:'sagrado',bandagem:'sagrado',amuleto:'sagrado',relicario:'sagrado',fole:'raio',ampulheta:'raio',bobina:'raio',tridente:'raio',arco:'sombra',punhal:'sombra',capa:'sombra',elixir:'sagrado',polvora:'fogo',pergaminho:'gelo',tonico:'aco',peconha:'veneno'};
 const FAMS={
  aco:{n:'Aço',b:'+{0} de dano nos itens que causam dano',v:2},
  fogo:{n:'Fogo',b:'+{0} de queimadura nos itens que queimam',v:1},
@@ -421,7 +463,7 @@ const famTxt=(f,lv)=>{const F=FAMS[f],v=F.v*Math.max(1,lv);return T(F.b,num(r2(v
 const QN=['','Comum','Raro','Épico','Lendário','Mítico','Divino','Cósmico'];
 const QM=[0,1,1.2,1.45,1.75,2.1,2.5,3];
 const QW=[100,40,16,6,2.2,.8,.25];
-const FLO=['haste','amp','vamp','leech','freeze','crit','critN'];
+const FLO=['haste','amp','vamp','leech','freeze','crit','critN','stun'];
 function rollQ(p){const f=1+Math.max(0,p)*.06,w=QW.map((x,i)=>x*Math.pow(f,i));let t=w.reduce((a,b)=>a+b,0),r=Math.random()*t;for(let i=0;i<7;i++){r-=w[i];if(r<0)return i+1}return 1}
 const priceOf=(k,q)=>Math.max(1,Math.round(DEFS[k].cost*QM[q||1]));
 const sk=x=>!x?null:typeof x==='string'?{k:x,q:1}:x;
@@ -458,12 +500,13 @@ const EVENTS={
  armadilha:{t:'Armadilha',d:'O chão estala sob seus pés. Dá para pular para trás e deixar cair moedas, ou atravessar correndo.',ops:[['Perder 5 ouros','trapGold'],['Correr (metade das vezes custa 1 vida)','trapRisk']]},
  fonte:{t:'Fonte de brasa',d:'Uma água que brilha como lava morna borbulha numa bacia de pedra.',ops:[['Beber (60%: +1 vida, 40%: perde 3 ouros)','fount'],['Não arriscar','leave']]}
 };
-const KEYS=['dmg','shock','crit','block','heal','burn','poison','leech','freeze','thorns','hp','sharp','haste','ember','vamp','critN','amp'];
+const KEYS=['dmg','shock','crit','stun','block','heal','burn','poison','leech','freeze','thorns','hp','sharp','haste','ember','vamp','critN','amp'];
 const KCLS=['dmg','shock','crit','block','heal','burn','poison','leech','freeze','thorns'];
 const ACT=['dmg','shock','block','heal','burn','poison'];
 const pct=v=>Math.round(v*100);
-const LBL={dmg:v=>T('Causa <b>{0}</b> de dano',v),block:v=>T('Ganha <b>{0}</b> de bloqueio',v),heal:v=>T('Cura <b>{0}</b> de vida',v),burn:v=>T('Aplica <b>{0}</b> de queimadura',v),poison:v=>T('Aplica <b>{0}</b> de veneno',v),hp:v=>T('<b>+{0}</b> de vida máxima',v),sharp:v=>T('Vizinhos que causam dano: <b>+{0}</b> de dano',v),haste:v=>T('Vizinhos <b>{0}%</b> mais rápidos',pct(v)),ember:v=>T('Vizinhos aplicam <b>+{0}</b> de queimadura',v),amp:v=>T('Vizinhos com <b>+{0}%</b> de efeito',pct(v)),leech:v=>T('Rouba <b>{0}%</b> do dano como vida',pct(Math.min(1,v))),freeze:v=>T('Congela: atrasa os itens do inimigo em <b>{0}s</b>',num(Math.min(1.5,v))),thorns:v=>T('Espinhos: quem acerta você leva <b>{0}</b> de dano',v),vamp:v=>T('Vizinhos que causam dano roubam <b>+{0}%</b> como vida',pct(v)),shock:v=>T('Choque: <b>{0}</b> de dano que ignora bloqueio',v),crit:v=>T('<b>{0}%</b> de chance de crítico (dano dobrado)',pct(Math.min(1,v))),critN:v=>T('Vizinhos que causam dano: <b>+{0}%</b> de crítico',pct(v))};
-const COLS=6,ROWS=4,BENCH=7,LIVES=3,PER_FLOOR=8,FLOORS_TO_WIN=3;
+const LBL={dmg:v=>T('Causa <b>{0}</b> de dano',v),block:v=>T('Ganha <b>{0}</b> de bloqueio',v),heal:v=>T('Cura <b>{0}</b> de vida',v),burn:v=>T('Aplica <b>{0}</b> de queimadura',v),poison:v=>T('Aplica <b>{0}</b> de veneno',v),hp:v=>T('<b>+{0}</b> de vida máxima',v),sharp:v=>T('Vizinhos que causam dano: <b>+{0}</b> de dano',v),haste:v=>T('Vizinhos <b>{0}%</b> mais rápidos',pct(v)),ember:v=>T('Vizinhos aplicam <b>+{0}</b> de queimadura',v),amp:v=>T('Vizinhos com <b>+{0}%</b> de efeito',pct(v)),leech:v=>T('Rouba <b>{0}%</b> do dano como vida',pct(Math.min(1,v))),freeze:v=>T('Congela: atrasa os itens do inimigo em <b>{0}s</b>',num(Math.min(1.5,v))),thorns:v=>T('Espinhos: quem acerta você leva <b>{0}</b> de dano',v),vamp:v=>T('Vizinhos que causam dano roubam <b>+{0}%</b> como vida',pct(v)),shock:v=>T('Choque: <b>{0}</b> de dano que ignora bloqueio',v),crit:v=>T('<b>{0}%</b> de chance de crítico (dano dobrado)',pct(Math.min(1,v))),critN:v=>T('Vizinhos que causam dano: <b>+{0}%</b> de crítico',pct(v)),stun:v=>T('Congela todos os itens do inimigo por <b>{0}s</b>',num(v))};
+let COLS=6,ROWS=4;const dims=()=>{COLS=S&&S.cols||6;ROWS=S&&S.rows||4};
+const BENCH=7,LIVES=3,PER_FLOOR=8,FLOORS_TO_WIN=3;
 const NAMES=['Brasa_77','Martelo Torto','Lia da Serra','Corvo','Tibúrcio','Ana Faísca','Grimaldo','Zéfiro','Duda Ferro','Velho Bento','Rosa Cinza','Tonho Bigorna'];
 const RK='fornalha_run2',GK='fornalha_sombras',BK='fornalha_recorde',WK='fornalha_chefes';
 const bossWins=()=>{try{return+(localStorage.getItem(WK)||0)}catch(e){return 0}};
@@ -484,6 +527,8 @@ const heroN=h=>T(h.n);
 
 let S=null,B=null,drag=null;
 
+/* herói com os bônus das relíquias */
+const heroFx=()=>{const H=HEROES[S.hero];if(!S.relics||!S.relics.length)return H;return{...H,haste:(H.haste||0)+(has('areia')?.1:0),amp:{...(H.amp||{}),dmg:((H.amp&&H.amp.dmg)||0)+(has('dente')?.15:0)}}};
 /* ---------- itens ---------- */
 const mk=(k,q)=>{const d=DEFS[k];q=q||1;const m=QM[q],e={};for(const x in d.e)e[x]=FLO.includes(x)?r2(d.e[x]*m):Math.round(d.e[x]*m);
   return{id:uid(),base:k,spr:d.spr,w:d.w,h:d.h,cd:d.cd||0,e,q,tier:1,adjs:[],srcs:[],cursed:false,self:d.self||0,value:priceOf(k,q)}};
@@ -513,7 +558,7 @@ const sameKind=sameName;
 const fuseBlock=(a,b)=>!a||!b?'x':!sameKind(a,b)&&!inForja()?T('Só itens com o mesmo nome se fundem fora da Forja'):a.tier!==b.tier?T('Só itens do mesmo nível se fundem (nível {0} e nível {1})',a.tier,b.tier):'';
 const canFuse=(a,b)=>!fuseBlock(a,b);
 /* na Forja a primeira fusão de itens diferentes é grátis; as outras custam caro (iguais pagam o preço normal) */
-const fuseCost=(a,b)=>inForja()&&!sameKind(a,b)?(S.forjaFree?0:Math.max(15,forgeCost(a,b)*3)):forgeCost(a,b);
+const fuseCost=(a,b)=>{const c=inForja()&&!sameKind(a,b)?(S.forjaFree?0:Math.max(15,forgeCost(a,b)*3)):forgeCost(a,b);return has('martelo')?Math.ceil(c/2):c};
 /* atualizar a loja: o preço começa em 1 a cada visita e dobra a cada clique */
 const openShop=()=>{S.rr=1;S.cmp=null;rollShop();S.sel=null;S.phase='shop'};
 const adj=(a,b)=>{const ox=a.x<b.x+b.w&&b.x<a.x+a.w,oy=a.y<b.y+b.h&&b.y<a.y+a.h;return(ox&&(a.y+a.h===b.y||b.y+b.h===a.y))||(oy&&(a.x+a.w===b.x||b.x+b.w===a.x))};
@@ -566,10 +611,11 @@ function rollDoors(){
     if(S.room<=2)w.elite=0;w.mercador+=S.sinceShop*6;let t=0;for(const k in w)t+=w[k];let r=Math.random()*t;for(const k in w){r-=w[k];if(r<0)return k}return'luta'};
   S.doors=[pick(),pick(),pick()];
 }
-function rollShop(){const p=power(),cap=rarCap(p);const pool=[];for(const k in DEFS){const r=DEFS[k].rar;if(r<=cap)for(let i=0;i<4-r;i++)pool.push(k)}S.shop=Array.from({length:5},()=>({k:rnd(pool),q:rollQ(p)}))}
+function rollShop(){const p=power(),cap=rarCap(p);const pool=[];for(const k in DEFS){const r=DEFS[k].rar;if(r<=cap)for(let i=0;i<4-r;i++)pool.push(k)}S.shop=Array.from({length:5},()=>({k:rnd(pool),q:rollQ(has('trevo')?p+4:p)}))}
 function newRun(h,luck){
   const bank=takeBank();musicMode('dungeon');
-  S={phase:'path',hero:h,floor:1,room:1,depth:0,gold:12+bank,bank,luck:!!luck,lives:LIVES,grid:[],bench:[],shop:[],sel:null,run:uid(),modal:null,trail:[],doors:[],cur:null,say:'',sinceShop:0,endless:false,back:'path',bagMode:'bag',ev:null,loot:null,msg:null,won:false,kills:0,deaths:0};
+  S={phase:'path',hero:h,floor:1,room:1,depth:0,gold:12+bank,bank,luck:!!luck,lives:LIVES,cols:6,rows:4,exp:0,relics:(UI.rel||[]).slice(),grid:[],bench:[],shop:[],sel:null,run:uid(),modal:null,trail:[],doors:[],cur:null,say:'',sinceShop:0,endless:false,back:'path',bagMode:'bag',ev:null,loot:null,msg:null,won:false,kills:0,deaths:0};
+  dims();if(S.relics.length){const o=relLoad();for(const k of S.relics)o.inv[k]=Math.max(0,(o.inv[k]||0)-1);relSave(o)}UI.rel=[];if(has('bolsa'))S.gold+=15;
   HEROES[h].start.forEach(k=>place(S.grid,mk(k)));
   if(luck){const pool=Object.keys(DEFS).filter(k=>DEFS[k].rar<=2);for(let i=0;i<3;i++)giveItem(mk(rnd(pool),rollQ(2)));track('luck')}
   rollDoors();S.entry=true;openShop();SAVED=null;render();
@@ -579,7 +625,7 @@ function nextRoom(){
   if(S.entry){S.entry=false;S.sel=null;S.phase='path';return render()}
   if(S.afterLoss){const k=S.afterLoss;S.afterLoss=null;S.sel=null;if(k==='chefe'){S.retry=true;S.phase='reveal';return render()}}
   const t=S.cur;S.trail.push(t);S.depth++;S.room++;track('rooms');S.sinceShop=t==='mercador'?0:S.sinceShop+1;
-  S.cur=null;S.sel=null;S.cmp=null;S.ev=null;S.loot=null;S.msg=null;S.bagMode='bag';rollDoors();S.phase='path';render();
+  S.cur=null;S.sel=null;S.cmp=null;S.relicMsg='';S.ev=null;S.loot=null;S.msg=null;S.bagMode='bag';rollDoors();S.phase='path';render();
 }
 function recordDepth(){try{const b=+(localStorage.getItem(BK)||0);if(S.depth>b)localStorage.setItem(BK,S.depth)}catch(e){}}
 const bestDepth=()=>{try{return+(localStorage.getItem(BK)||0)}catch(e){return 0}};
@@ -639,7 +685,7 @@ function sceneSvg(){
 const itemArt=it=>`${spr(it.spr)}${it.tier>1?`<span class="tier">${T('Nv')}${it.tier}</span>`:''}${it.srcs.length?`<span class="srcs">${it.srcs.map(spr).join('')}</span>`:''}`;
 const itemCls=it=>`item r${DEFS[it.base].rar} q${it.q||1}${it.tier>1?' fz':''}${it.cursed?' cursed':''}${it.rot?' rot':''}`;
 const famN=k=>T(FAMS[FAMOF[k]].n);
-const effList=(e,cd,self,base)=>{let h='';if(cd)h+=`<li>${T('Recarga <b>{0}s</b>',num(cd))}</li>`;for(const k of KEYS)if(e[k]){const up=base&&base[k]!==e[k];h+=`<li class="k-${KCLS.includes(k)?k:'x'}${up?' up':''}">${LBL[k](e[k])}${up?' '+T('(com vizinhos)'):''}</li>`}if(self)h+=`<li class="k-self">${T('Fere você em <b>{0}</b> a cada uso',self)}</li>`;return h};
+const effList=(e,cd,self,base,k)=>{let h='';if(k&&DEFS[k].use)h+=`<li class="k-use">${useTxt(k)}</li>`;if(cd)h+=`<li>${T('Recarga <b>{0}s</b>',num(cd))}</li>`;for(const k of KEYS)if(e[k]){const up=base&&base[k]!==e[k];h+=`<li class="k-${KCLS.includes(k)?k:'x'}${up?' up':''}">${LBL[k](e[k])}${up?' '+T('(com vizinhos)'):''}</li>`}if(self)h+=`<li class="k-self">${T('Fere você em <b>{0}</b> a cada uso',self)}</li>`;return h};
 
 function renderStats(){
   renderAdm();
@@ -648,7 +694,7 @@ function renderStats(){
   $('#stats').innerHTML=`<span class="chip">${heroSpr()}${heroName()}</span><span class="chip">${T('Andar {0}',S.floor)}</span><span class="chip">${spr('coin')}${S.gold}</span><span class="chip hearts" aria-label="${T('{0} vidas',S.lives)}">${hearts}</span><button data-act="menu" style="min-height:36px;padding:4px 12px">${T('Menu')}</button>`;
 }
 function render(){
-  persist();renderStats();const app=$('#app');$('#layer').innerHTML='';
+  dims();persist();renderStats();const app=$('#app');$('#layer').innerHTML='';
   document.documentElement.lang=LANG==='pt'?'pt-BR':LANG;
   if(!S){app.innerHTML=screenHtml();afterScreen();return}
   if(S.phase==='pick'){app.innerHTML=pickHtml();return}
@@ -668,35 +714,40 @@ function pathHtml(){
   <div class="under"><span class="muted">${boss?T('{0} guarda a saída deste andar.',bossN()):T('Você não sabe o que há em cada passagem. Escolha e descubra.')} ${T('Teclado')}: ← ↑ →</span><button data-act="bag">${T('Abrir mochila')}</button></div></div>`;
 }
 function revealHtml(){const R=ROOMS[S.cur];const fight=['luta','elite','chefe'].includes(S.cur);
-  return`<div class="room"><div class="icon">${spr(R.ic)}</div><p class="say">${T(S.say)}</p><h2>${S.cur==='chefe'?bossN():T(R.n)}</h2>${S.retry?`<p class="muted" style="margin:0">${T('Você já caiu aqui uma vez. Reorganize a mochila e tente de novo.')}</p>`:''}<div class="row" style="justify-content:center"><button class="hot" data-act="enter">${fight?T('Lutar'):T('Entrar')}</button>${fight?`<button data-act="bag">${T('Arrumar a mochila antes')}</button>`:''}</div></div>`}
-function treasureHtml(){return`<div class="room"><div class="icon">${spr('chest')}</div><h2>${T('Baú aberto')}</h2><p class="muted" style="margin:0">${T('Leve um dos itens ou as moedas.')}</p><div class="loot">${S.loot.map((x,i)=>{const it=mk(sk(x).k,sk(x).q);return`<button class="card q${it.q}" data-act="take" data-i="${i}"><div class="art">${spr(it.spr)}</div><div class="nm">${nameOf(it)}</div>${qTag(it.q)}<ul class="muted" style="margin:0;padding:0;list-style:none;font-size:13px">${effList(it.e,it.cd,it.self)}</ul></button>`}).join('')}<button class="card" data-act="takegold"><div class="art">${spr('coin')}</div><div class="nm">${T('{0} ouros',8+power())}</div></button></div></div>`}
+  return`<div class="room"><div class="icon">${spr(R.ic)}</div><p class="say">${T(S.say)}</p><h2>${S.cur==='chefe'?bossN():T(R.n)}</h2>${fight&&S.mech?`<p class="mech"><b>${T(MECH[S.mech].n)}:</b> ${T(MECH[S.mech].d)}</p>`:''}${S.retry?`<p class="muted" style="margin:0">${T('Você já caiu aqui uma vez. Reorganize a mochila e tente de novo.')}</p>`:''}<div class="row" style="justify-content:center"><button class="hot" data-act="enter">${fight?T('Lutar'):T('Entrar')}</button>${fight?`<button data-act="bag">${T('Arrumar a mochila antes')}</button>`:''}</div></div>`}
+function treasureHtml(){return`<div class="room"><div class="icon">${spr('chest')}</div><h2>${T('Baú aberto')}</h2>${S.relicMsg?`<p class="win" style="margin:0">${S.relicMsg}</p>`:''}<p class="muted" style="margin:0">${T('Leve um dos itens ou as moedas.')}</p><div class="loot">${S.loot.map((x,i)=>{const it=mk(sk(x).k,sk(x).q);return`<button class="card q${it.q}" data-act="take" data-i="${i}"><div class="art">${spr(it.spr)}</div><div class="nm">${nameOf(it)}</div>${qTag(it.q)}<ul class="muted" style="margin:0;padding:0;list-style:none;font-size:13px">${effList(it.e,it.cd,it.self,null,it.base)}</ul></button>`}).join('')}<button class="card" data-act="takegold"><div class="art">${spr('coin')}</div><div class="nm">${T('{0} ouros',8+power())}</div></button></div></div>`}
 function eventHtml(){const E=EVENTS[S.ev];return`<div class="room"><div class="icon">${spr('eye')}</div><h2>${T(E.t)}</h2><p class="say">${T(E.d)}</p><div class="row" style="justify-content:center">${E.ops.map(([l,a],i)=>`<button class="${i?'':'hot'}" data-act="ev" data-a="${a}">${T(l)}</button>`).join('')}</div></div>`}
 function msgHtml(){const M=S.msg;return`<div class="room"><div class="icon">${spr(M.ic)}</div><h2 class="${M.cls||''}">${M.t}</h2><p class="say">${M.d}</p><div class="row" style="justify-content:center"><button class="hot" data-act="${M.next||'next'}">${M.btn||T('Seguir caminho')}</button></div></div>`}
 function floorEndHtml(){const last=S.floor===FLOORS_TO_WIN&&!S.endless;
-  return`<div class="room"><div class="icon">${spr('skull')}</div><h2 class="win">${T('{0} caiu!',bossN())}</h2><p class="say">${last?T('The Forge é sua. O fundo da masmorra continua chamando, sem fim e cada vez mais quente.'):`${T('Uma escada desce para {0}.',T(FLOORS[S.floor%FLOORS.length].n))} ${S.lives<LIVES?`${T('Você recupera 1 vida no caminho.')}${form()===2?' '+T('A carne volta aos ossos: você será zumbi de novo.'):form()===1?' '+T('A cor volta à pele: você será humano de novo.'):''}`:''}`}</p>${S.newHero?`<p class="win" style="margin:0">${T('Novo herói liberado: {0}! Ele aparece na escolha da próxima jornada.',T(S.newHero))}</p>`:''}
+  return`<div class="room"><div class="icon">${spr('skull')}</div><h2 class="win">${T('{0} caiu!',bossN())}</h2><p class="say">${last?T('The Forge é sua. O fundo da masmorra continua chamando, sem fim e cada vez mais quente.'):`${T('Uma escada desce para {0}.',T(FLOORS[S.floor%FLOORS.length].n))} ${S.lives<LIVES?`${T('Você recupera 1 vida no caminho.')}${form()===2?' '+T('A carne volta aos ossos: você será zumbi de novo.'):form()===1?' '+T('A cor volta à pele: você será humano de novo.'):''}`:''}`}</p>${S.relicMsg?`<p class="win" style="margin:0">${S.relicMsg}</p>`:''}${S.newHero?`<p class="win" style="margin:0">${T('Novo herói liberado: {0}! Ele aparece na escolha da próxima jornada.',T(S.newHero))}</p>`:''}
   <div class="row" style="justify-content:center">${last?`<button class="hot" data-act="endless">${T('Continuar na masmorra infinita')}</button><button data-act="finish">${T('Encerrar jornada com vitória')}</button>`:`<button class="hot" data-act="descend">${T('Descer')}</button>`}</div></div>`}
-const pickHtml=()=>`<div class="pick"><div class="row" style="justify-content:space-between"><h2>${T('Escolha quem desce à masmorra')}</h2><button data-act="menu">← ${T('Menu')}</button></div><p class="muted" style="margin:0;font-size:16px">${T('Escolha passagens às cegas, monte a mochila, forje itens uns nos outros e vença os chefes de {0} andares.',FLOORS_TO_WIN)}</p><div class="heroes">${Object.entries(HEROES).map(([k,h])=>locked(h)?`<button class="hero locked" disabled><div class="por">${spr(h.spr)}</div><h3>???</h3><span>${h.lock>1?T('Vença {0} chefes para liberar.',h.lock):T('Vença 1 chefe para liberar.')}</span><span class="muted">${T('Chefes vencidos até agora: {0}',bossWins())}</span></button>`:`<button class="hero" data-hero="${k}"><div class="por">${spr(h.spr)}</div><h3>${heroN(h)}</h3><span>${T(h.txt)}</span><span class="muted">${T('Começa com: {0}',h.start.map(s=>itemN(s).toLowerCase()).join(T(' e ')))}</span></button>`).join('')}</div></div>`;
-const endHtml=()=>{const w=S.won;return`<div class="pick" style="text-align:center;justify-items:center"><div style="width:140px">${heroSpr()}</div><h2 class="${w?'win':'loss'}">${w?T('The Forge é sua!'):T('A brasa se apagou')}</h2><p style="margin:0">${T('{0} atravessou {1} salas e chegou ao andar {2}',heroName(),S.depth,S.floor)}${S.endless?' '+T('(masmorra infinita)'):''}. ${T('{0} lutas vencidas. Recorde: {1} salas.',S.kills,bestDepth())}</p>${S.luck?`<p class="muted" style="margin:0">${T('Modo Teste sua sorte')}</p>`:''}<p class="muted" style="margin:0" id="rankNote">${rankNote()}</p><div class="bagwrap"><div class="bag">${S.grid.map(it=>`<div class="${itemCls(it)}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}">${itemArt(it)}</div>`).join('')}</div></div><button class="hot" data-act="again">${T('Voltar ao menu')}</button></div>`};
+/* relíquias na escolha do herói */
+function relicsHtml(){const o=relLoad(),n=relSlots(),sel=UI.rel||(UI.rel=[]);const inv=Object.entries(o.inv).filter(([k,c])=>c>0&&RELICS[k]);
+  const left=k=>(o.inv[k]||0)-sel.filter(x=>x===k).length;
+  let sl='';for(let i=0;i<3;i++){const k=sel[i];sl+=i>=n?`<div class="rslot" title="${T('Alcance o andar {0} numa jornada para liberar',5*(i+1))}">🔒<br>${T('Andar {0}',5*(i+1))}</div>`:k?`<button class="rslot on" data-act="relout" data-i="${i}" title="${T(RELICS[k].n)}: ${T(RELICS[k].d)}">${spr(RELICS[k].ic)}</button>`:`<div class="rslot">${T('vazio')}</div>`}
+  return`<div class="panel relics"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${T('Relíquias')}</h3><span class="muted">${T('Cada relíquia colocada é gasta ao descer.')}</span></div><div class="rslots">${sl}</div>${inv.length?`<div class="rinv">${inv.map(([k,c])=>`<button data-act="relin" data-k="${k}" ${left(k)<=0||sel.length>=n?'disabled':''} title="${T(RELICS[k].d)}">${spr(RELICS[k].ic)}${T(RELICS[k].n)} ×${left(k)}</button>`).join('')}</div>`:`<p class="muted" style="margin:0">${T('Você ainda não tem relíquias. Elas caem raramente de chefes, elites e baús.')}</p>`}</div>`}
+const pickHtml=()=>`<div class="pick"><div class="row" style="justify-content:space-between"><h2>${T('Escolha quem desce à masmorra')}</h2><button data-act="menu">← ${T('Menu')}</button></div><p class="muted" style="margin:0;font-size:16px">${T('Escolha passagens às cegas, monte a mochila, forje itens uns nos outros e vença os chefes de {0} andares.',FLOORS_TO_WIN)}</p>${relicsHtml()}<div class="heroes">${Object.entries(HEROES).map(([k,h])=>locked(h)?`<button class="hero locked" disabled><div class="por">${spr(h.spr)}</div><h3>???</h3><span>${h.lock>1?T('Vença {0} chefes para liberar.',h.lock):T('Vença 1 chefe para liberar.')}</span><span class="muted">${T('Chefes vencidos até agora: {0}',bossWins())}</span></button>`:`<button class="hero" data-hero="${k}"><div class="por">${spr(h.spr)}</div><h3>${heroN(h)}</h3><span>${T(h.txt)}</span><span class="muted">${T('Começa com: {0}',h.start.map(s=>itemN(s).toLowerCase()).join(T(' e ')))}</span></button>`).join('')}</div></div>`;
+const endHtml=()=>{const w=S.won;return`<div class="pick" style="text-align:center;justify-items:center"><div style="width:140px">${heroSpr()}</div><h2 class="${w?'win':'loss'}">${w?T('The Forge é sua!'):T('A brasa se apagou')}</h2><p style="margin:0">${T('{0} atravessou {1} salas e chegou ao andar {2}',heroName(),S.depth,S.floor)}${S.endless?' '+T('(masmorra infinita)'):''}. ${T('{0} lutas vencidas. Recorde: {1} salas.',S.kills,bestDepth())}</p>${S.luck?`<p class="muted" style="margin:0">${T('Modo Teste sua sorte')}</p>`:''}<p class="muted" style="margin:0" id="rankNote">${rankNote()}</p><div class="bagwrap"><div class="bag" style="${bagStyle(S.cols||6,S.rows||4)}">${S.grid.map(it=>`<div class="${itemCls(it)}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}">${itemArt(it)}</div>`).join('')}</div></div><button class="hot" data-act="again">${T('Voltar ao menu')}</button></div>`};
 
 function manageHtml(){
   const shop=S.phase==='shop',altar=S.phase==='bag'&&S.bagMode==='altar',forja=inForja();
-  const H=HEROES[S.hero],eff=effective(S.grid,H),sel=S.sel&&S.sel[0]!=='s'&&find(S.sel);
+  const H=heroFx(),eff=effective(S.grid,H),sel=S.sel&&S.sel[0]!=='s'&&find(S.sel);
   const nbs=sel&&inGrid(sel)?S.grid.filter(o=>o!==sel&&adj(sel,o)).map(o=>o.id):[];
   let cells='';for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)cells+=`<div class="cell" data-cell="${x},${y}" style="grid-area:${y+1}/${x+1}"></div>`;
   const gi=S.grid.map(it=>`<div class="${itemCls(it)}${S.sel===it.id||(S.cmp&&S.cmp.includes(it.id))?' sel':''}${nbs.includes(it.id)?' nb':''}" data-item="${it.id}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}" title="${nameOf(it)}">${itemArt(it)}</div>`).join('');
   let bench='';for(let i=0;i<BENCH;i++){const it=S.bench[i];bench+=`<div class="slot" data-zone="bench">${it?`<div class="${itemCls(it)}${S.sel===it.id||(S.cmp&&S.cmp.includes(it.id))?' sel':''}" data-item="${it.id}" title="${nameOf(it)}">${itemArt(it)}</div>`:''}</div>`}
   let insp=`<p class="muted">${T('Toque em um item para ver o que ele faz. Itens vizinhos se fortalecem: a posição na mochila importa. Gire com R ou o botão direito durante o arraste.')}${shop?'':' '+T('Comprar e vender só no Mercador. Itens com o mesmo nome e nível se fundem a qualquer hora e sobem de nível; itens diferentes, só na Forja.')}</p>`;
-  if(sel){const ef=eff.find(x=>x.it===sel);const e=ef?ef.e:sel.e,cd=ef?ef.cd:sel.cd;insp=`<div class="insp"><div class="art">${spr(sel.spr)}</div><div><h3>${nameOf(sel)}</h3><div class="muted">${qTag(sel.q)} · ${famN(sel.base)} · ${T('Nível {0}',sel.tier)} · ${sel.w}×${sel.h} · ${cd?T('ativo'):T('passivo')}${inGrid(sel)?'':' · '+T('na bancada (não luta)')}</div><ul>${effList(e,cd,sel.self,sel.e)}</ul><div class="row" style="margin-top:10px">${sel.w!==sel.h?`<button data-act="rot">${T('Girar')} ↻</button>`:''}${shop?`<button data-act="sell">${T('Vender por {0}',Math.max(1,Math.floor(sel.value/2)))}</button>`:''}</div></div></div>`}
-  else if(shop&&S.sel&&S.sel[0]==='s'){const x=sk(S.shop[+S.sel.slice(1)]);if(x){const it=mk(x.k,x.q),c=it.value;insp=`<div class="insp"><div class="art">${spr(it.spr)}</div><div><h3>${itemN(x.k)}</h3><div class="muted">${qTag(x.q)} · ${famN(x.k)} · ${it.w}×${it.h} · ${it.cd?T('ativo'):T('passivo')} · ${T('custa {0}',c)}</div><ul>${effList(it.e,it.cd,it.self)}</ul><div class="row" style="margin-top:10px"><button data-act="buy" data-i="${S.sel.slice(1)}" ${S.gold<c?'disabled':''}>${T('Comprar')}</button></div></div></div>`}}
+  if(sel){const ef=eff.find(x=>x.it===sel);const e=ef?ef.e:sel.e,cd=ef?ef.cd:sel.cd;insp=`<div class="insp"><div class="art">${spr(sel.spr)}</div><div><h3>${nameOf(sel)}</h3><div class="muted">${qTag(sel.q)} · ${famN(sel.base)} · ${T('Nível {0}',sel.tier)} · ${sel.w}×${sel.h} · ${cd?T('ativo'):T('passivo')}${inGrid(sel)?'':' · '+T('na bancada (não luta)')}</div><ul>${effList(e,cd,sel.self,sel.e,sel.base)}</ul><div class="row" style="margin-top:10px">${sel.w!==sel.h?`<button data-act="rot">${T('Girar')} ↻</button>`:''}${shop?`<button data-act="sell">${T('Vender por {0}',Math.max(1,Math.floor(sel.value/2)))}</button>`:''}</div></div></div>`}
+  else if(shop&&S.sel&&S.sel[0]==='s'){const x=sk(S.shop[+S.sel.slice(1)]);if(x){const it=mk(x.k,x.q),c=it.value;insp=`<div class="insp"><div class="art">${spr(it.spr)}</div><div><h3>${itemN(x.k)}</h3><div class="muted">${qTag(x.q)} · ${famN(x.k)} · ${it.w}×${it.h} · ${it.cd?T('ativo'):T('passivo')} · ${T('custa {0}',c)}</div><ul>${effList(it.e,it.cd,it.self,null,it.base)}</ul><div class="row" style="margin-top:10px"><button data-act="buy" data-i="${S.sel.slice(1)}" ${S.gold<c?'disabled':''}>${T('Comprar')}</button></div></div></div>`}}
   if(S.cmp)insp=cmpHtml();
   const shopHtml=S.shop.map((x0,i)=>{const x=sk(x0);if(!x)return`<div class="card empty">${T('Vendido')}</div>`;const d=DEFS[x.k],c=priceOf(x.k,x.q);return`<div class="card q${x.q}${S.gold<c?' poor':''}${S.sel==='s'+i?' sel':''}${S.cmp&&S.cmp.includes('s'+i)?' sel':''}" data-shop="${i}"><div class="art">${spr(d.spr)}</div><div class="nm">${itemN(x.k)}</div>${qTag(x.q)}<div class="pr">${spr('coin')}${c}</div></div>`}).join('');
-  const top=shop?`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:24px">${S.entry?T('Mercador da entrada'):S.afterLoss?T('Mercador das cinzas'):T('Mercador')}</h2><button data-act="reroll" ${S.gold<(S.rr||1)?'disabled':''} title="${T('O preço dobra a cada clique')}">${T('Atualizar loja · {0} ouro',S.rr||1)}</button></div>${S.afterLoss?`<div class="row" style="gap:12px;margin:-4px 0 10px;align-items:center"><div style="width:56px;flex:none">${heroSpr()}</div><p class="muted" style="margin:0">${T('Você cai e perde 1 vida.')}${TURN[form()]} ${T('Um mercador espera ao seu lado: gaste o que juntou e volte mais forte.')}</p></div>`:''}<div class="shop">${shopHtml}</div></div>
+  const top=shop?`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:24px">${S.entry?T('Mercador da entrada'):S.afterLoss?T('Mercador das cinzas'):T('Mercador')}</h2>${expBtn()}<button data-act="reroll" ${S.gold<(S.rr||1)?'disabled':''} title="${T('O preço dobra a cada clique')}">${T('Atualizar loja · {0} ouro',S.rr||1)}</button></div>${S.afterLoss?`<div class="row" style="gap:12px;margin:-4px 0 10px;align-items:center"><div style="width:56px;flex:none">${heroSpr()}</div><p class="muted" style="margin:0">${S.saved?T('A Pena de fênix queimou no seu lugar.'):T('Você cai e perde 1 vida.')+TURN[form()]} ${T('Um mercador espera ao seu lado: gaste o que juntou e volte mais forte.')}</p></div>`:''}<div class="shop">${shopHtml}</div></div>
    <div class="zones"><div class="zone sell" data-zone="sell"><b>${T('Vender')}</b>${T('Solte um item aqui para receber metade do valor.')}</div><div class="zone" style="border-color:#7a5640"><b style="color:var(--ember)">${T('Bigorna do mercador')}</b>${T('Solte um item sobre outro de mesmo nome e nível para fundir e subir de nível. Itens diferentes só se fundem na Forja.')}</div></div>`
    :forja?`<div class="panel"><h2 style="font-size:24px">${T('Forja')}</h2><p class="muted" style="margin:4px 0 0">${T('Aqui itens diferentes se fundem: solte um item sobre outro. O resultado fica com o formato do item de baixo; o nome muda e o nível fica.')}</p><p class="${S.forjaFree?'ok':'muted'}" style="margin:6px 0 0">${S.forjaFree?T('A primeira fusão é grátis.'):T('A fusão grátis já foi usada. As próximas custam caro.')}</p></div>`
    :altar?`<div class="zones"><div class="zone altar" data-zone="altar"><b>${T('Altar sombrio')}</b>${T('Solte aqui um item ativo: +50% de efeito, mas ele fere você em 2 a cada uso. Só uma oferenda.')}</div></div>`
    :`<div class="panel"><h2 style="font-size:24px">${T('Mochila')}</h2><p class="muted" style="margin:4px 0 0">${T('Arraste para reorganizar. Para girar, aperte R ou o botão direito enquanto arrasta, ou toque no item e use Girar. A bancada guarda itens que não lutam.')}</p></div>`;
   const leave=forja?`<button class="hot" data-act="next">${T('Seguir caminho')}</button>`:shop?`<button class="hot" data-act="next">${S.entry?T('Entrar na masmorra'):S.afterLoss==='chefe'?T('Voltar ao chefe'):T('Seguir caminho')}</button>`:altar?`<button data-act="next">${T('Ir embora sem oferecer')}</button>`:`<button class="hot" data-act="closebag">${T('Fechar mochila')}</button>`;
-  return`<div class="play"><section><p class="lbl">${T('Mochila: só o que está aqui entra na luta')}</p><div class="bagwrap"><div class="bag" id="bag">${cells}${gi}</div></div>
+  return`<div class="play"><section><p class="lbl">${T('Mochila: só o que está aqui entra na luta')}</p><div class="bagwrap"><div class="bag" id="bag" style="${bagStyle(COLS,ROWS)}">${cells}${gi}</div></div>
   ${setsHtml()}<p class="lbl" style="margin-top:14px">${T('Bancada')}</p><div class="bench" id="bench">${bench}</div></section>
   <section class="side">${top}<div class="panel">${insp}${S.cmp?'':`<div class="row" style="justify-content:flex-end;margin-top:8px"><button data-act="cmp" title="${T('Coloque um item em cada lado e compare')}">⚖ ${T('Comparar')}</button></div>`}</div><div class="row" style="justify-content:flex-end">${leave}</div>
   <details><summary>${T('Como jogar')}</summary><p>${T('HOWTO',PER_FLOOR,FLOORS_TO_WIN)}</p></details></section></div>`;
@@ -706,7 +757,7 @@ function setsHtml(){const c=famCount(S.grid),ks=Object.keys(c).sort((a,b)=>c[b]-
   return`<div class="sets" aria-label="${T('Conjuntos')}">${ks.map(f=>{const lv=famLv(c[f]),nx=c[f]>=3?5:3;return`<span class="${lv?'on':''}" title="${famTxt(f,lv||1)}${lv?'':' · '+T('precisa de {0}',3)}">${T(FAMS[f].n)} ${c[f]}/${nx}${lv?' ✓':''}</span>`}).join('')}</div>${ks.filter(f=>famLv(c[f])).map(f=>`<p class="muted ok" style="margin:4px 0 0">${T(FAMS[f].n)}: ${famTxt(f,famLv(c[f]))}</p>`).join('')}`}
 /* comparar: um item de cada lado */
 const cmpItem=r=>{if(!r)return null;if(r[0]==='s'){const x=sk(S.shop[+r.slice(1)]);return x?mk(x.k,x.q):null}return find(r)};
-const KN={dmg:'Dano',shock:'Choque',crit:'Crítico',block:'Bloqueio',heal:'Cura',burn:'Queimadura',poison:'Veneno',leech:'Roubo de vida',freeze:'Congelar',thorns:'Espinhos',hp:'Vida máxima',sharp:'Afiar vizinhos',haste:'Pressa aos vizinhos',ember:'Brasa aos vizinhos',vamp:'Vampirismo aos vizinhos',critN:'Crítico aos vizinhos',amp:'Reforço aos vizinhos'};
+const KN={dmg:'Dano',shock:'Choque',crit:'Crítico',block:'Bloqueio',heal:'Cura',burn:'Queimadura',poison:'Veneno',leech:'Roubo de vida',freeze:'Congelar',thorns:'Espinhos',hp:'Vida máxima',sharp:'Afiar vizinhos',haste:'Pressa aos vizinhos',ember:'Brasa aos vizinhos',vamp:'Vampirismo aos vizinhos',critN:'Crítico aos vizinhos',stun:'Congelar tudo',amp:'Reforço aos vizinhos'};
 function cmpHtml(){const[a,b]=[cmpItem(S.cmp[0]),cmpItem(S.cmp[1])];
   const side=(it,i)=>it?`<div class="slotc"><div class="art">${spr(it.spr)}</div><b>${nameOf(it)}</b><span>${qTag(it.q)} · ${T('Nv')}${it.tier}</span><span class="muted">${famN(it.base)} · ${it.w}×${it.h}</span></div>`:`<div class="slotc muted">${i?T('Lado direito'):T('Lado esquerdo')}<br>${T('Toque num item da mochila, da bancada ou da loja')}</div>`;
   let rows='';if(a&&b){const fv=(k,v)=>v?(FLO.includes(k)&&k!=='freeze'?pct(v)+'%':num(v)):'–';
@@ -716,11 +767,12 @@ function cmpHtml(){const[a,b]=[cmpItem(S.cmp[0]),cmpItem(S.cmp[1])];
     const dps=it=>it.cd&&(it.e.dmg||it.e.shock)?r2(((it.e.dmg||0)+(it.e.shock||0))/it.cd):0;if(dps(a)||dps(b))rows+=line(T('Dano por segundo'),dps(a),dps(b));
     rows+=line(T('Valor'),a.value,b.value)}
   return`<h3 style="margin:0 0 8px">⚖ ${T('Comparar')}</h3><div class="cmp">${side(a,0)}${side(b,1)}</div>${rows?`<table class="cmpt">${rows}</table>`:''}<div class="row" style="justify-content:flex-end;margin-top:8px"><button data-act="cmpclear">${T('Limpar')}</button><button data-act="cmpoff">${T('Fechar')}</button></div>`}
+const expBtn=()=>{const x=EXP[S.exp||0];if(!x)return'';return`<button data-act="expand" ${S.gold<x[1]?'disabled':''}>${x[0]==='c'?T('+1 coluna na mochila · {0} ouro',x[1]):T('+1 linha na mochila · {0} ouro',x[1])}</button>`};
 function renderModal(){
   const L=$('#layer');if(!S.modal){L.innerHTML='';return}
   const a=find(S.modal.a),b=find(S.modal.b);if(!a||!b){S.modal=null;L.innerHTML='';return}
   const r=fuse(a,b),cost=fuseCost(a,b);
-  L.innerHTML=`<div class="modal"><div class="dlg" role="dialog" aria-label="${T('Forjar')}"><h2 style="font-size:28px">${T('Forjar')}</h2><div class="fuseart"><div class="${itemCls(a)}">${itemArt(a)}</div>+<div class="${itemCls(b)}">${itemArt(b)}</div>=<div class="${itemCls(r)} big">${itemArt(r)}</div></div><div><h3 style="font-size:20px">${nameOf(r)}</h3><div class="muted">${qTag(r.q)} · ${T('Nível {0}',r.tier)} · ${T('Formato {0}, como {1}',r.w+'×'+r.h,itemN(b.base).toLowerCase())}</div><div class="muted">${T('O item de cima passa {0}% dos atributos.',num(r2(fusePct(a,b)*100)))} ${sameName(a,b)?T('Mesmo nome: sobe de nível.'):T('Nomes diferentes: o nome muda e o nível fica.')}</div><ul style="margin:6px 0 0;padding-left:18px">${effList(r.e,r.cd,r.self)}</ul></div><div class="row"><button class="hot" data-act="forge" ${S.gold<cost?'disabled':''}>${cost?T('Forjar · {0} ouro',cost):T('Forjar · grátis')}</button><button data-act="cancel">${T('Cancelar')}</button></div>${S.gold<cost?`<p class="muted" style="margin:0">${T('Ouro insuficiente.')}</p>`:''}</div></div>`;
+  L.innerHTML=`<div class="modal"><div class="dlg" role="dialog" aria-label="${T('Forjar')}"><h2 style="font-size:28px">${T('Forjar')}</h2><div class="fuseart"><div class="${itemCls(a)}">${itemArt(a)}</div>+<div class="${itemCls(b)}">${itemArt(b)}</div>=<div class="${itemCls(r)} big">${itemArt(r)}</div></div><div><h3 style="font-size:20px">${nameOf(r)}</h3><div class="muted">${qTag(r.q)} · ${T('Nível {0}',r.tier)} · ${T('Formato {0}, como {1}',r.w+'×'+r.h,itemN(b.base).toLowerCase())}</div><div class="muted">${T('O item de cima passa {0}% dos atributos.',num(r2(fusePct(a,b)*100)))} ${sameName(a,b)?T('Mesmo nome: sobe de nível.'):T('Nomes diferentes: o nome muda e o nível fica.')}</div><ul style="margin:6px 0 0;padding-left:18px">${effList(r.e,r.cd,r.self,null,r.base)}</ul></div><div class="row"><button class="hot" data-act="forge" ${S.gold<cost?'disabled':''}>${cost?T('Forjar · {0} ouro',cost):T('Forjar · grátis')}</button><button data-act="cancel">${T('Cancelar')}</button></div>${S.gold<cost?`<p class="muted" style="margin:0">${T('Ouro insuficiente.')}</p>`:''}</div></div>`;
 }
 let tt=0;const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),2000)};
 
@@ -736,7 +788,7 @@ let walking=false;
 function choose(i){
   if(walking||S.phase!=='path'||i>=S.doors.length)return;walking=true;
   const sv=$('#scene>svg'),o=S.doors.length===1?['50% 60%']:['14% 58%','50% 60%','86% 58%'];
-  const go=()=>{walking=false;S.cur=S.doors[i];S.say=S.cur==='chefe'?ROOMS.chefe.say[0]:rnd(ROOMS[S.cur].say);sfx('door');S.retry=false;S.phase='reveal';render()};
+  const go=()=>{walking=false;S.cur=S.doors[i];S.mech=S.cur==='elite'||S.cur==='chefe'||(S.cur==='luta'&&S.floor>=2&&Math.random()<.3)?rnd(Object.keys(MECH)):null;S.say=S.cur==='chefe'?ROOMS.chefe.say[0]:rnd(ROOMS[S.cur].say);sfx('door');S.retry=false;S.phase='reveal';render()};
   if(!sv||matchMedia('(prefers-reduced-motion: reduce)').matches)return go();
   sv.style.transformOrigin=o[i];sv.style.transform='scale(3.2)';sv.style.opacity='0';setTimeout(go,620);
 }
@@ -745,7 +797,7 @@ function enter(){
   if(t==='luta'||t==='elite'||t==='chefe')return startBattle(t);
   if(t==='mercador'){openShop();return render()}
   if(t==='forja'){S.bagMode='forja';S.forjaFree=true;S.sel=null;S.phase='bag';return render()}
-  if(t==='tesouro'){const cap=rarCap(power()+1),pool=Object.keys(DEFS).filter(k=>DEFS[k].rar<=cap);S.loot=[0,0,0].map(()=>({k:rnd(pool),q:rollQ(power()+2)}));track('treasures');S.phase='treasure';return render()}
+  if(t==='tesouro'){const cap=rarCap(power()+1),pool=Object.keys(DEFS).filter(k=>DEFS[k].rar<=cap);S.loot=[0,0,0].map(()=>({k:rnd(pool),q:rollQ(power()+2)}));S.relicMsg=relMsg(relDrop(.02));track('treasures');S.phase='treasure';return render()}
   if(t==='descanso'){if(S.lives<LIVES){const h=heal();S.msg={ic:'fire',t:T('Descanso'),d:T('O calor da fogueira fecha suas feridas. Você recupera 1 vida.')+h}}else{S.gold+=5;S.msg={ic:'fire',t:T('Descanso'),d:T('Você já está inteiro. Nas cinzas, encontra 5 ouros esquecidos.')}}S.phase='msg';return render()}
   if(t==='evento'){S.ev=rnd(Object.keys(EVENTS));S.phase='event';return render()}
 }
@@ -778,6 +830,7 @@ document.addEventListener('click',ev=>{
   else if(a==='buy'){const i=+t.dataset.i,x=sk(S.shop[i]);if(!x)return;const it=mk(x.k,x.q);if(!(fitsAny(it)||S.bench.length<BENCH))return toast(T('Sem espaço'));if(!buy(i,it))return;giveItem(it);S.sel=it.id;render()}
   else if(a==='sell'){const it=find(S.sel);if(it)sell(it);render()}
   else if(a==='rot'){const it=find(S.sel);if(it)rotateSel(it)}
+  else if(a==='expand'){const x=EXP[S.exp||0];if(!x||S.gold<x[1])return toast(T('Ouro insuficiente'));S.gold-=x[1];S.exp=(S.exp||0)+1;if(x[0]==='c')S.cols=(S.cols||6)+1;else S.rows=(S.rows||4)+1;sfx('forge');track('expand');render()}
   else if(a==='cmp'){S.cmp=S.sel?[S.sel]:[];S.sel=null;render()}
   else if(a==='cmpclear'){S.cmp=[];render()}
   else if(a==='cmpoff'){S.cmp=null;render()}
@@ -785,11 +838,12 @@ document.addEventListener('click',ev=>{
   else if(a==='cancel'){S.modal=null;render()}
   else if(a==='speed'){B.speed=+t.dataset.v;document.querySelectorAll('[data-act=speed]').forEach(b=>b.style.borderColor=b===t?'var(--gold)':'')}
   else if(a==='cont')applyResult();
-  else if(a==='descend'){S.floor++;S.room=1;S.trail=[];heal();S.gold+=5;rollDoors();S.phase='path';render()}
-  else if(a==='endless'){S.endless=true;S.floor++;S.room=1;S.trail=[];heal();rollDoors();S.phase='path';render()}
+  else if(a==='descend'){S.floor++;relDeep(S.floor);S.relicMsg='';S.room=1;S.trail=[];heal();S.gold+=5;rollDoors();S.phase='path';render()}
+  else if(a==='endless'){S.endless=true;S.floor++;relDeep(S.floor);S.relicMsg='';S.room=1;S.trail=[];heal();rollDoors();S.phase='path';render()}
   else if(a==='finish'){S.won=true;track('won');endRun();S.phase='end';render()}
 });
 document.addEventListener('keydown',ev=>{if(!S||S.phase!=='path'||ev.altKey||ev.ctrlKey||ev.metaKey)return;const m={ArrowLeft:0,ArrowUp:1,ArrowRight:2}[ev.key];if(m==null)return;ev.preventDefault();choose(S.doors.length===1?0:m)});
+const bagStyle=(c,r)=>`grid-template-columns:repeat(${c},var(--c));grid-template-rows:repeat(${r},var(--c));--c:clamp(34px,calc((100vw - 76px) / ${Math.max(6,c)}),64px)`;
 const fitsAny=it=>{for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(fitsIn(S.grid,it,x,y))return true;return false};
 
 /* ---------- arrastar ---------- */
@@ -862,21 +916,21 @@ function dropOn(d,t){
 }
 
 /* ---------- luta ---------- */
-function mkF(items,hk,name,tag,p,bonus){const H=HEROES[hk],eff=effective(items,H),nat=famLv(famCount(items).natureza||0);const hp=baseHp(p)+H.hp+(bonus||0)+10*nat+eff.reduce((s,x)=>s+(x.e.hp||0),0);
-  return{name,tag,hero:hk,items,hp,max:hp,block:0,burn:0,poison:0,dot:0,thornDmg:0,thorns:3*nat+eff.reduce((s,x)=>s+(x.e.thorns||0),0),acts:eff.filter(x=>x.cd).map(x=>({id:x.it.id,it:x.it,e:x.e,cd:x.cd,t:0,self:x.it.self||0,st:{dmg:0,heal:0,block:0,dot:0,n:0}}))}}
+function mkF(items,hk,name,tag,p,bonus,Hx){const H=Hx||HEROES[hk],eff=effective(items,H),nat=famLv(famCount(items).natureza||0);const hp=baseHp(p)+H.hp+(bonus||0)+10*nat+eff.reduce((s,x)=>s+(x.e.hp||0),0);
+  return{name,tag,hero:hk,items,hp,max:hp,block:0,burn:0,poison:0,dot:0,thornDmg:0,thorns:3*nat+eff.reduce((s,x)=>s+(x.e.thorns||0),0),uses:eff.filter(x=>DEFS[x.it.base].use).map(x=>({id:x.it.id,it:x.it,e:x.e,u:DEFS[x.it.base].use,used:false,self:0,st:{dmg:0,heal:0,block:0,dot:0,n:0}})),acts:eff.filter(x=>x.cd).map(x=>({id:x.it.id,it:x.it,e:x.e,cd:x.cd,t:0,self:x.it.self||0,st:{dmg:0,heal:0,block:0,dot:0,n:0}}))}}
 function startBattle(kind){
-  if(!S.grid.some(o=>o.cd))return toast(T('Coloque ao menos um item ativo na mochila'));
+  if(!S.grid.some(o=>o.cd||DEFS[o.base].use))return toast(T('Coloque ao menos um item ativo na mochila'));
   const p=power(),op=kind==='elite'?p+1:kind==='chefe'?p+2:p;musicMode(kind==='chefe'?'boss':'battle');
   saveGhost(p);const o=pickOpp(op,kind);S.sel=null;S.modal=null;S.phase='battle';persist();renderStats();$('#layer').innerHTML='';
-  B={kind,p:mkF(S.grid,S.hero,T('Você'),heroName(),p,0),o:mkF(o.items,o.hero,o.name,o.tag,p,kind==='chefe'?10*S.floor:kind==='elite'?5:0),t:0,tick:0,acc:0,speed:1,done:false,res:null,fast:false,shown:false};
-  const fh=(f,id,cls)=>{let cells='';for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)cells+=`<div class="cell" style="grid-area:${y+1}/${x+1}"></div>`;
-    return`<div class="fighter panel ${cls}" id="${id}"><div class="top">${f===B.p?heroSpr():spr(HEROES[f.hero].spr)}<div><h3>${f.name}</h3><div class="muted">${f.tag}</div></div></div><div class="hpwrap"><div class="hp"><i></i></div><div class="hpt"></div></div><div class="st"></div><div class="bagwrap"><div class="bag mini">${cells}${f.items.map(it=>`<div class="${itemCls(it)}" data-bi="${it.id}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}" title="${nameOf(it)}">${itemArt(it)}${it.cd?'<i class="cdf"></i>':''}</div>`).join('')}</div></div></div>`};
+  B={kind,mech:S.mech||null,pw:p,stolen:0,sumT:0,helpers:0,p:mkF(S.grid,S.hero,T('Você'),heroName(),p,has('brasa')?20:0,heroFx()),o:mkF(o.items,o.hero,o.name,S.mech?o.tag+' · '+T(MECH[S.mech].n):o.tag,p,kind==='chefe'?10*S.floor:kind==='elite'?5:0),t:0,tick:0,acc:0,speed:1,done:false,res:null,fast:false,shown:false};
+  const fh=(f,id,cls)=>{let cells='';const fc=Math.max(6,...f.items.map(o=>o.x+o.w)),fr=Math.max(4,...f.items.map(o=>o.y+o.h));for(let y=0;y<fr;y++)for(let x=0;x<fc;x++)cells+=`<div class="cell" style="grid-area:${y+1}/${x+1}"></div>`;
+    return`<div class="fighter panel ${cls}" id="${id}"><div class="top">${f===B.p?heroSpr():spr(HEROES[f.hero].spr)}<div><h3>${f.name}</h3><div class="muted">${f.tag}</div></div></div><div class="hpwrap"><div class="hp"><i></i></div><div class="hpt"></div></div><div class="st"></div><div class="bagwrap"><div class="bag mini" style="${bagStyle(fc,fr)}">${cells}${f.items.map(it=>`<div class="${itemCls(it)}" data-bi="${it.id}" style="grid-area:${it.y+1}/${it.x+1}/span ${it.h}/span ${it.w}" title="${nameOf(it)}">${itemArt(it)}${it.cd?'<i class="cdf"></i>':''}</div>`).join('')}</div></div></div>`};
   const F=floorDef(),big=kind==='chefe'||kind==='elite';
   const actor=(f,cls,svg)=>`<div class="actor ${cls}"><div class="mv"><div class="body">${svg}</div></div><div class="sh"></div></div>`;
   const stage=`<div class="stage" id="stage" style="--wall:${F.wall};--floor:${F.floor};--glow:${F.glow}">${actor(B.p,'me',heroSpr())}${actor(B.o,'foe'+(big?' boss':''),spr(HEROES[B.o.hero].spr))}</div>`;
   $('#app').innerHTML=`<div class="arena">${stage}${fh(B.p,'fP','')}<div class="vs"><span class="px">VS</span><span class="t" id="bt">0,0s</span><div class="row" style="justify-content:center"><button data-act="speed" data-v="1" style="border-color:var(--gold)">1×</button><button data-act="speed" data-v="2">2×</button><button data-act="speed" data-v="4">4×</button></div></div>${fh(B.o,'fO',kind==='chefe'||kind==='elite'?'foe boss':'foe')}<div class="result" id="bres"></div></div>`;
-  for(const[f,id,ac]of[[B.p,'#fP','.actor.me'],[B.o,'#fO','.actor.foe']]){const r=$(id),A=$(ac);f.ui={hp:r.querySelector('.hp i'),hpt:r.querySelector('.hpt'),st:r.querySelector('.st'),wrap:r.querySelector('.hpwrap'),ac:A,mv:A.querySelector('.mv')};f.acts.forEach(a=>{const e=r.querySelector(`[data-bi="${a.id}"]`);a.box=e;a.cdf=e&&e.querySelector('.cdf')})}
-  drawB();renderAdm();last=0;clearInterval(timer);timer=setInterval(loop,33);window.scrollTo(0,0);
+  for(const[f,id,ac]of[[B.p,'#fP','.actor.me'],[B.o,'#fO','.actor.foe']]){const r=$(id),A=$(ac);f.ui={hp:r.querySelector('.hp i'),hpt:r.querySelector('.hpt'),st:r.querySelector('.st'),wrap:r.querySelector('.hpwrap'),ac:A,mv:A.querySelector('.mv')};f.acts.forEach(a=>{const e=r.querySelector(`[data-bi="${a.id}"]`);a.box=e;a.cdf=e&&e.querySelector('.cdf')});f.uses.forEach(a=>{a.box=r.querySelector(`[data-bi="${a.id}"]`)})}
+  if(has('escama'))B.p.block=15;drawB();renderAdm();last=0;clearInterval(timer);timer=setInterval(loop,33);window.scrollTo(0,0);
 }
 const FXP={shock:'spark',dmg:'spark',burn:'flame',poison:'bubble',heal:'heal',leech:'leech',thorns:'thorn',fury:'fury',self:'blood',freeze:'snow'};
 const calm=()=>B.fast||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -901,18 +955,24 @@ function fire(a,me,foe){const e=a.e,st=a.st;st.n++;
     if(e.dmg)d+=hit(foe,e.dmg*cr);
     if(e.shock){const v=e.shock*cr;foe.hp-=v;fx(foe,'shock',v);d+=v}
     st.dmg+=d;
+    if(me===B.o&&B.mech==='ladrao'&&d>0&&S.gold>0){S.gold--;B.stolen++;fx(B.p,'crit',T('-1 ouro'))}
     if(e.leech&&d>0){const h=Math.min(Math.round(d*Math.min(1,e.leech)),me.max-me.hp);if(h>0){me.hp+=h;st.heal+=h;fx(me,'leech',h)}}
     if(foe.thorns){hurt(me,foe.thorns,'thorns');foe.thornDmg+=foe.thorns}}
-  if(e.block){me.block+=e.block;st.block+=e.block;fx(me,'block',e.block)}if(e.heal){const h=Math.min(e.heal,me.max-me.hp);me.hp+=h;st.heal+=h;if(h>0)fx(me,'heal',h)}if(e.burn){foe.burn+=e.burn;st.dot+=e.burn}if(e.poison){foe.poison+=e.poison;st.dot+=e.poison}
+  if(e.block){me.block+=e.block;st.block+=e.block;fx(me,'block',e.block)}if(e.heal){const h=Math.min(e.heal,me.max-me.hp);me.hp+=h;st.heal+=h;if(h>0)fx(me,'heal',h)}if(e.burn){foe.burn+=e.burn;st.dot+=e.burn}if(e.poison){if(foe===B.o&&B.mech==='regenerador'&&B.t<5)fx(foe,'crit',T('Imune'));else{foe.poison+=e.poison;st.dot+=e.poison}}
+  if(e.stun){foe.acts.forEach(x=>x.t=-e.stun);fx(foe,'freeze','-'+num(e.stun)+'s')}
   if(e.freeze){const v=Math.min(1.5,e.freeze);foe.acts.forEach(x=>x.t=Math.max(0,x.t-v));fx(foe,'freeze','-'+num(v)+'s');
     if(!calm()&&foe.ui&&foe.ui.mv){const m=foe.ui.mv;m.classList.add('cold');clearTimeout(m._c);m._c=setTimeout(()=>m.classList.remove('cold'),Math.max(250,v*600/B.speed))}}
   if(a.self)hurt(me,a.self,'self');
   if(!B.fast&&a.box){a.box.classList.remove('pop');void a.box.offsetWidth;a.box.classList.add('pop')}}
 function simStep(dt){
   B.t+=dt;
-  for(const[me,foe]of[[B.p,B.o],[B.o,B.p]])for(const a of me.acts){a.t+=dt;if(a.t>=a.cd){a.t-=a.cd;fire(a,me,foe)}}
+  for(const[me,foe]of[[B.p,B.o],[B.o,B.p]]){for(const a of me.acts){a.t+=dt;if(a.t>=a.cd){a.t-=a.cd;fire(a,me,foe)}}
+    for(const c of me.uses)if(!c.used&&(c.u.w==='low'?me.hp<me.max/2:B.t>=c.u.at)){c.used=true;fire(c,me,foe);if(c.box)c.box.classList.add('spent')}}
+  if(B.mech==='furia'&&!B.o.mad&&B.o.hp<B.o.max/2){B.o.mad=true;B.o.acts.forEach(a=>a.cd=r2(a.cd/1.5));fx(B.o,'fury',T('Fúria!'))}
+  if(B.mech==='invocador'){B.sumT+=dt;if(B.sumT>=8&&B.helpers<3){B.sumT=0;B.helpers++;B.o.acts.push({id:'h'+B.helpers,e:{dmg:2+Math.ceil(B.pw/2)},cd:2,t:0,self:0,st:{dmg:0,heal:0,block:0,dot:0,n:0}});fx(B.o,'crit',T('Ajudante!'))}}
   B.tick+=dt;
   while(B.tick>=1){B.tick-=1;for(const[f,g]of[[B.p,B.o],[B.o,B.p]]){if(f.burn>0){hurt(f,f.burn,'burn');g.dot+=f.burn;f.burn--}if(f.poison>0){hurt(f,f.poison,'poison');g.dot+=f.poison}}
+    if(B.mech==='regenerador'&&B.o.hp>0){const h=Math.min(Math.ceil(B.o.max*.02),B.o.max-B.o.hp);if(h>0){B.o.hp+=h;fx(B.o,'heal',h)}}
     if(B.t>20){const d=Math.floor((B.t-20)*1.5);hurt(B.p,d,'fury');hurt(B.o,d,'fury')}}
   if(B.p.hp<=0||B.o.hp<=0||B.t>=60){B.done=true;B.res=B.p.hp<=0&&B.o.hp<=0?'draw':B.o.hp<=0?'win':B.p.hp<=0?'loss':'draw'}
 }
@@ -931,25 +991,30 @@ function finishB(){if(B.shown)return;B.shown=true;const r=B.res,k=B.kind;
   const W=r==='win'?B.p:r==='loss'?B.o:null,L=r==='win'?B.o:r==='loss'?B.p:null;
   for(const f of[B.p,B.o])if(f.ui&&f.ui.mv){f.ui.mv.classList.remove('hurt','cold');f.ui.mv.querySelector('.body').style.animationPlayState=f===L?'paused':''}
   if(L&&L.ui&&L.ui.mv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){L.ui.mv.classList.add('fall');W.ui.mv.classList.add('cheer')}
-  $('#bres').innerHTML=`<h2 class="${r}">${txt}</h2><p style="margin:0">${sub}</p><button class="hot" data-act="cont">${T('Continuar')}</button>${summaryHtml(B.p)}`;
+  const fen=r==='loss'&&has('fenix')&&!S.fenix?T('A Pena de fênix queima no seu lugar: você não perde vida.')+' '+(k==='chefe'?T('Um mercador espera você antes de voltar ao chefe.'):T('Um mercador espera você.')):'';
+  const st=B.stolen?' '+(r==='loss'?T('O ladrão fugiu com {0} ouros.',B.stolen):T('Você recupera os {0} ouros roubados.',B.stolen)):'';
+  $('#bres').innerHTML=`<h2 class="${r}">${txt}</h2><p style="margin:0">${fen||sub}${st}</p><button class="hot" data-act="cont">${T('Continuar')}</button>${summaryHtml(B.p)}`;
   $('#bres').scrollIntoView({behavior:'smooth',block:'nearest'});renderAdm();
 }
 /* resumo da luta: o que cada item ativo fez */
-function summaryHtml(f){const rows=f.acts.slice().sort((x,y)=>(y.st.dmg+y.st.heal+y.st.block)-(x.st.dmg+x.st.heal+x.st.block));
+function summaryHtml(f){const rows=f.acts.concat(f.uses.filter(u=>u.used)).sort((x,y)=>(y.st.dmg+y.st.heal+y.st.block)-(x.st.dmg+x.st.heal+x.st.block));
   const c=v=>v?v:'<span class="muted">·</span>';
   let h=rows.map(a=>`<tr><td>${nameOf(a.it)}</td><td>${a.st.n}</td><td class="k-dmg">${c(a.st.dmg)}</td><td class="k-heal">${c(a.st.heal)}</td><td class="k-block">${c(a.st.block)}</td><td class="k-burn">${c(a.st.dot)}</td></tr>`).join('');
   if(f.dot)h+=`<tr><td>${T('Dano de queimadura e veneno')}</td><td></td><td class="k-dmg">${f.dot}</td><td></td><td></td><td></td></tr>`;
   if(f.thornDmg)h+=`<tr><td>${T('Espinhos')}</td><td></td><td class="k-dmg">${f.thornDmg}</td><td></td><td></td><td></td></tr>`;
   return`<details class="panel" style="width:100%;max-width:640px" open><summary>${T('Resumo da luta')}</summary><table class="summ"><tr><th>${T('Item')}</th><th>${T('Usos')}</th><th>${T('Dano')}</th><th>${T('Cura')}</th><th>${T('Bloqueio')}</th><th>${T('Queim./veneno')}</th></tr>${h}</table></details>`}
 function applyResult(){
-  const r=B.res,k=B.kind;B=null;
-  if(r==='loss')die();
+  const r=B.res,k=B.kind,spent=B.p.uses.filter(u=>u.used).map(u=>u.id),stolen=B.stolen;B=null;if(!(k==='chefe'&&r!=='win'))S.mech=null;
+  if(spent.length)S.grid=S.grid.filter(o=>!spent.includes(o.id));
+  if(r!=='loss'&&stolen)S.gold+=stolen;
+  let saved=false;if(r==='loss'&&has('fenix')&&!S.fenix){S.fenix=true;saved=true}S.saved=saved;
+  if(r==='loss'&&!saved)die();
   if(r==='win'){track('kills');const f=form();if(f===1)track('zwins');if(f===2)track('swins');if(k==='elite')track('elites');if(k==='chefe')track('bosses')}
   if(S.lives<=0){endRun();S.phase='end';return render()}
   if(r==='win'){S.kills++;S.gold+=reward(k)}else S.gold+=3;
   if(r==='loss'){S.afterLoss=k;openShop();return render()}
-  if(k==='chefe'){if(r==='win'){const w=bossWins()+1;try{localStorage.setItem(WK,w)}catch(e){}const nh=Object.values(HEROES).find(h=>h.lock===w);S.newHero=nh?nh.n:null;S.trail.push('chefe');S.depth++;recordDepth();trackMax('deep',S.depth);S.phase='floorEnd'}else{S.retry=true;S.phase='reveal'}return render()}
-  if(r==='win'&&k==='elite'){const pool=Object.keys(DEFS).filter(x=>DEFS[x].rar>=2&&DEFS[x].rar<=rarCap(power()+2));const it=mk(rnd(pool),Math.max(2,rollQ(power()+4)));const ok=giveItem(it);S.msg={ic:it.spr,t:T('Saque da elite'),d:ok?T('Entre os restos você encontra: {0}.',nameOf(it)):T('A elite deixou um item, mas não há espaço na mochila nem na bancada.')};S.phase='msg';return render()}
+  if(k==='chefe'){if(r==='win'){const w=bossWins()+1;try{localStorage.setItem(WK,w)}catch(e){}const nh=Object.values(HEROES).find(h=>h.lock===w);S.newHero=nh?nh.n:null;S.relicMsg=relMsg(relDrop(.05));S.trail.push('chefe');S.depth++;recordDepth();trackMax('deep',S.depth);S.phase='floorEnd'}else{S.retry=true;S.phase='reveal'}return render()}
+  if(r==='win'&&k==='elite'){const pool=Object.keys(DEFS).filter(x=>DEFS[x].rar>=2&&DEFS[x].rar<=rarCap(power()+2));const it=mk(rnd(pool),Math.max(2,rollQ(power()+4)));const ok=giveItem(it);S.msg={ic:it.spr,t:T('Saque da elite'),d:(ok?T('Entre os restos você encontra: {0}.',nameOf(it)):T('A elite deixou um item, mas não há espaço na mochila nem na bancada.'))+relMsg(relDrop(.01))};S.phase='msg';return render()}
   nextRoom();
 }
 
@@ -971,7 +1036,7 @@ function renderAdm(){let el=$('#adm');if(!ADM){if(el)el.remove();return}
     if(!run)h+='<p style="margin:0">Comece uma jornada para ver mais opções.</p>';
     else if(S.phase==='battle'){h+=B&&!B.done?'<div class="row"><button data-adm="win">Vencer a luta</button><button data-adm="lose">Perder a luta</button></div>':'<p style="margin:0">Clique em Continuar para ver as opções.</p>'}
     else{h+=`<div class="row"><button data-adm="gold" data-v="10">+10 ouro</button><button data-adm="gold" data-v="100">+100 ouro</button><button data-adm="life">+1 vida</button></div>
-      <label>Item<select id="admItem">${Object.entries(DEFS).map(([k,d])=>`<option value="${k}">${d.n}</option>`).join('')}</select></label><label>Raridade<select id="admQ">${QN.slice(1).map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')}</select></label><button data-adm="item">Pegar o item</button>
+      <label>Item<select id="admItem">${Object.entries(DEFS).map(([k,d])=>`<option value="${k}">${d.n}</option>`).join('')}</select></label><label>Raridade<select id="admQ">${QN.slice(1).map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')}</select></label><button data-adm="item">Pegar o item</button><label>Relíquia<select id="admRel">${Object.entries(RELICS).map(([k,r])=>`<option value="${k}">${r.n}</option>`).join('')}</select></label><button data-adm="relic">Ganhar a relíquia</button>
       <label>Próxima sala<select id="admRoom">${Object.entries(ROOMS).map(([k,r])=>`<option value="${k}">${r.n}</option>`).join('')}</select></label><button data-adm="room">Ir para a sala</button>
       <label>Andar<select id="admFloor">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===S.floor?' selected':''}>${n}. ${n>FLOORS_TO_WIN?'Profundezas '+(n-FLOORS_TO_WIN):FLOORS[n-1].n}</option>`).join('')}</select></label><button data-adm="floor">Ir para o andar</button>`}
     h+='<button data-adm="exit">Sair do modo adm</button></div>'}
@@ -983,6 +1048,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-adm]');i
   if(!S)return;S.modal=null;
   if(a==='gold')S.gold+=+t.dataset.v;
   else if(a==='life'){if(S.lives<LIVES)heal();else toast('As vidas já estão cheias')}
+  else if(a==='relic'){const o=relLoad(),k=$('#admRel').value;o.inv[k]=(o.inv[k]||0)+1;relSave(o);toast('Relíquia guardada no inventário')}
   else if(a==='item'){const it=mk($('#admItem').value,+$('#admQ').value);if(!giveItem(it))toast('Mochila e bancada cheias')}
   else if(a==='room'){const k=$('#admRoom').value;if(k==='chefe')S.room=PER_FLOOR+1;S.doors=[k];S.entry=false;S.afterLoss=null;S.cur=k;S.say=k==='chefe'?ROOMS.chefe.say[0]:rnd(ROOMS[k].say);S.retry=false;S.sel=null;S.phase='reveal'}
   else if(a==='floor'){const n=+$('#admFloor').value;S.floor=n;S.room=1;S.trail=[];S.endless=n>FLOORS_TO_WIN;S.entry=false;S.afterLoss=null;S.sel=null;rollDoors();S.phase='path'}
@@ -1219,6 +1285,8 @@ const MENU_ACTS={
   lang:()=>{},
   cont0:()=>{if(!SAVED)return;S=SAVED;SAVED=null;musicMode('dungeon');render()},
   solo:()=>{if(!soloOk())return;S={phase:'pick'};render()},
+  relin:t=>{const k=t.dataset.k;UI.rel=UI.rel||[];if(UI.rel.length<relSlots())UI.rel.push(k);render()},
+  relout:t=>{UI.rel.splice(+t.dataset.i,1);render()},
   luck:()=>{if(!soloOk())return;const hs=Object.keys(HEROES).filter(k=>!locked(HEROES[k]));newRun(rnd(hs),true);toast(T('A sorte escolheu: {0}',heroN(HEROES[S.hero])))},
   mp:()=>{UI.screen='soon';render()},
   rank:()=>{UI.screen='rank';loadRank();render()},

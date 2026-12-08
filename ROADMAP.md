@@ -2,7 +2,7 @@
 
 Decisões do dono em 08/12/2026. Cada fase é testada e publicada antes da próxima.
 
-## Fase 1: itens
+## Fase 1: itens (feita)
 - **Raridades (7):** comum, raro, épico, lendário, mítico, divino e cósmico. A raridade é sorteada em cada cópia (loja, baú, elite, inimigos) e fica mais comum nos andares fundos. Ela multiplica os efeitos e o preço do item.
 - **Fusão:**
   - Os dois itens precisam ter o mesmo nível (Nv).
@@ -12,7 +12,7 @@ Decisões do dono em 08/12/2026. Cada fase é testada e publicada antes da próx
 - **Resumo da luta:** depois da luta, mostra o dano, a cura e o bloqueio de cada item.
 - **Botão Comparar:** põe um item em cada lado e compara os dois.
 
-## Fase 2: profundidade
+## Fase 2: profundidade (feita)
 - **Relíquias:**
   - Ganhas na masmorra, vão para um inventário fora dela.
   - Antes de começar uma jornada, o jogador as coloca em espaços próprios, e cada relíquia usada é gasta ao descer.
