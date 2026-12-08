@@ -65,13 +65,39 @@ git push play main
 
 Depois, republique o artifact com `index.html`.
 
-Num computador novo, ligue o remote do site uma vez:
-
-```powershell
-git remote add play https://github.com/Nemo-ia/the-forge-play.git
-```
-
 O `git push play main` leva este arquivo também, então não escreva aqui nada privado.
+
+## Computador novo
+
+Faça estes passos uma vez. O Git costuma já estar instalado; confira com `git --version`.
+
+1. Instale o GitHub CLI:
+
+   ```powershell
+   winget install --id GitHub.cli -e
+   ```
+
+2. Faça o login. Use um terminal novo, para ele achar o `gh`. O usuário faz este passo; responda `Y` em "Authenticate Git" e espere "Logged in as".
+
+   ```powershell
+   & "C:\Program Files\GitHub CLI\gh.exe" auth login --web --git-protocol https --hostname github.com
+   ```
+
+3. Clone o projeto em Documentos:
+
+   ```powershell
+   gh repo clone Nemo-ia/the-forge "$HOME\Documents\the-forge"
+   ```
+
+4. Ligue o remote do site:
+
+   ```powershell
+   git remote add play https://github.com/Nemo-ia/the-forge-play.git
+   ```
+
+5. Abra a pasta `Documentos\the-forge` no Claude.
+
+Os jogos salvos não vão junto. Eles ficam no `localStorage` do navegador de cada computador.
 
 ## Testes
 
