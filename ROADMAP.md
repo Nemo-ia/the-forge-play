@@ -21,7 +21,7 @@ Decisões do dono em 08/12/2026. Cada fase é testada e publicada antes da próx
 - **Inimigos com mecânicas:** fúria, invocação, roubo de ouro, com a intenção mostrada antes da luta.
 - **Mochila que cresce:** espaços extras e bolsas.
 
-## Fase 3: jogar de novo
+## Fase 3: jogar de novo (feita)
 - Níveis de dificuldade, desafio diário (com ranking próprio) e coleção de itens e inimigos.
 - Tutorial guiado e versão para celular.
 
