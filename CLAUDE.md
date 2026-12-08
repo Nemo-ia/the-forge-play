@@ -35,8 +35,8 @@ O jogo está em **`index.html`** (JavaScript puro dentro de um bloco `{ }`, CSS 
 - **Mochila e forja:**
   - A mochila (6×4) e a bancada (7 espaços) podem ser reorganizadas a qualquer hora.
   - Comprar e vender só acontecem no Mercador.
-  - Itens iguais (mesma base) se fundem a qualquer hora em que a mochila esteja aberta, pelo preço normal. Itens diferentes só se fundem na sala Forja. Nos dois casos os itens precisam ter o mesmo nível (`tier`: 1 com 1, 2 com 2…); o item mostra o selo "Nv2", "Nv3"… e o inspetor mostra "Nível N" (`fuseBlock()`, `canFuse()`).
-  - Forjar soma os efeitos dos dois itens e o resultado fica com o formato do item de baixo.
+  - Fusão (`fuse()`, `fuseBlock()`, `canFuse()`): os dois itens precisam ter o mesmo nível (`tier`; selo "Nv2", "Nv3"…). Itens com o **mesmo nome** (mesma base, mesmos adjetivos, `sameName()`) se fundem a qualquer hora pelo preço normal e sobem de nível. Itens de nomes diferentes só se fundem na sala Forja: o nome ganha adjetivos e o nível fica.
+  - O resultado fica com o formato do item de baixo e recebe parte dos atributos do de cima (`fusePct()`): 50% com a mesma raridade, metade disso para cada raridade a menos (25%, 12,5%…). Se o de cima for mais raro, o resultado sobe para essa raridade e recebe 50%.
   - Itens vizinhos se fortalecem.
   - Itens que não são quadrados giram 90°: tecla R ou botão direito durante o arraste, ou o botão "Girar ↻" do inspetor.
 - **Vidas e morte:**
@@ -53,7 +53,12 @@ O jogo está em **`index.html`** (JavaScript puro dentro de um bloco `{ }`, CSS 
   - Piromante: +1 de queimadura nos itens que queimam; começa com cajado. Libera com 3 chefes.
   - Bárbaro: dano 25% maior e 10 de vida a menos; começa com machado. Libera com 4 chefes.
   - Os chefes vencidos somam entre jornadas (campo `lock` em `HEROES`). Os bônus usam `plus` (soma fixa) e `amp` (porcentagem por efeito).
-- **Itens:** são 32 (16 originais e 16 novos). Os efeitos novos são:
+- **Raridades:** 7, sorteadas em cada cópia (`it.q`, 1 a 7: comum, raro, épico, lendário, mítico, divino, cósmico; `QN`, `QM`, `rollQ()`). A raridade multiplica efeitos e preço (`mk(k,q)`, `priceOf()`) e fica mais comum nos andares fundos. A loja e o baú guardam `{k,q}` (`sk()` aceita o formato antigo). `DEFS[k].rar` (1 a 3) só controla em que andar o item começa a aparecer.
+- **Famílias:** 10 (`FAMOF`, `FAMS`): aço, fogo, inferno, veneno, gelo, sangue, natureza, sagrado, raio e sombra. 3 itens da mesma família na mochila dão o bônus e 5 dão em dobro (`famCount()`, `famLv()`, aplicados em `effective()` e `mkF()`). A mochila mostra os conjuntos (`setsHtml()`).
+- **Comparar e resumo:** o botão "Comparar" põe um item em cada lado (`S.cmp`, `cmpHtml()`). Depois de cada luta, `summaryHtml()` mostra usos, dano, cura e bloqueio de cada item ativo.
+- **Roteiro:** as próximas fases estão em `ROADMAP.md`.
+- **Itens:** são 41. Os efeitos além de dano, bloqueio, cura, queimadura e veneno são:
+  - choque (`shock`): dano que ignora bloqueio; crítico (`crit`, chance de dano dobrado), e a Capa das sombras dá crítico aos vizinhos (`critN`);
   - roubo de vida (`leech`), e a Presa de vampiro dá roubo aos vizinhos (`vamp`);
   - espinhos (`thorns`): passivo, fere quem acerta você;
   - gelo (`freeze`): atrasa a recarga dos itens do inimigo, no máximo 1,5 s por uso.
@@ -83,7 +88,7 @@ git push origin main
 git push play main
 ```
 
-Depois, republique o artifact com `index.html` e `i18n.js` (use `publish_files` com os dois arquivos).
+Depois, republique o artifact com `index.html` e `i18n.js` (use `publish_files` com os dois arquivos). Ao mudar o `i18n.js`, troque o `?v=` do `<script src="i18n.js?v=...">` para o navegador não usar a cópia velha.
 
 O `git push play main` leva este arquivo também, então não escreva aqui nada privado.
 
