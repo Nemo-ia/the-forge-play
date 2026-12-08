@@ -775,7 +775,7 @@ function mkF(items,hk,name,tag,p,bonus){const H=HEROES[hk],eff=effective(items,H
   return{name,tag,hero:hk,items,hp,max:hp,block:0,burn:0,poison:0,thorns:eff.reduce((s,x)=>s+(x.e.thorns||0),0),acts:eff.filter(x=>x.cd).map(x=>({id:x.it.id,e:x.e,cd:x.cd,t:0,self:x.it.self||0}))}}
 function startBattle(kind){
   if(!S.grid.some(o=>o.cd))return toast(T('Coloque ao menos um item ativo na mochila'));
-  const p=power(),op=kind==='elite'?p+1:kind==='chefe'?p+2:p;musicMode('battle');
+  const p=power(),op=kind==='elite'?p+1:kind==='chefe'?p+2:p;musicMode(kind==='chefe'?'boss':'battle');
   saveGhost(p);const o=pickOpp(op,kind);S.sel=null;S.modal=null;S.phase='battle';persist();renderStats();$('#layer').innerHTML='';
   B={kind,p:mkF(S.grid,S.hero,T('Você'),heroName(),p,0),o:mkF(o.items,o.hero,o.name,o.tag,p,kind==='chefe'?10*S.floor:kind==='elite'?5:0),t:0,tick:0,acc:0,speed:1,done:false,res:null,fast:false,shown:false};
   const fh=(f,id,cls)=>{let cells='';for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)cells+=`<div class="cell" style="grid-area:${y+1}/${x+1}"></div>`;
@@ -911,16 +911,43 @@ const SFX={click:()=>tone(720,.05,'square',.12),hit:()=>{noise(.09,.35,900);tone
   win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.14,SND.ctx.currentTime+i*.12)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.28,'triangle',.2,SND.ctx.currentTime+i*.16))};
 const sfxLast={};
 function sfx(k){if(!OPT.sfx||!SND.ctx||!SFX[k])return;const now=performance.now();if(now-(sfxLast[k]||0)<70)return;sfxLast[k]=now;try{SFX[k]()}catch(e){}}
-/* tema: lá menor (Am F C G); na luta o ritmo acelera e entra bateria */
+/* três músicas, todas geradas na hora:
+   menu e masmorra: o tema em lá menor (Am F C G), calmo;
+   luta: ação em mi menor (Em C D B), 143 bpm, baixo galopando, acordes de força e bateria;
+   chefe: épica em ré menor harmônica (Dm Bb Gm A Dm Eb Dm A), tímpanos, órgão, coro e bumbo duplo. */
 const PROG=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]];
 const MEL=[76,74,72,71,72,74,76,79, 77,76,74,72,74,72,69,67, 72,71,72,74,76,74,72,67, 71,72,74,71,67,69,71,74];
-function musicTick(){const c=SND.ctx;if(!c)return;const battle=SND.mode==='battle',beat=battle?.17:.3;
-  while(SND.next<c.currentTime+.4){const st=SND.step++,ch=PROG[Math.floor(st/8)%4],at=SND.next,i=st%8;
-    if(i%4===0)tone(mf(ch[0]-24),beat*3.6,'triangle',.5,at,SND.mus);
-    tone(mf(ch[[0,1,2,1][i%4]]),beat*.9,battle?'square':'triangle',battle?.1:.13,at,SND.mus);
-    if(battle||st%2===0){const m=MEL[st%32];if(battle||i%2===0)tone(mf(m-(battle?0:12)),beat*(battle?.8:1.7),'square',.07,at,SND.mus)}
-    if(battle){if(i%2===0)tone(110,.12,'sine',.5,at,SND.mus,45);if(i%4===2)noise(.08,.22,1800,at,SND.mus)}
-    SND.next+=beat}}
+const kick=(at,v)=>tone(150,.16,'sine',v||.6,at,SND.mus,42);
+const snare=(at,v)=>{noise(.13,v||.3,1900,at,SND.mus);tone(190,.08,'triangle',.14,at,SND.mus,120)};
+const hat=(at,v)=>noise(.03,v||.07,8000,at,SND.mus);
+function themeStep(st,at){const beat=.3,ch=PROG[Math.floor(st/8)%4],i=st%8;
+  if(i%4===0)tone(mf(ch[0]-24),beat*3.6,'triangle',.5,at,SND.mus);
+  tone(mf(ch[[0,1,2,1][i%4]]),beat*.9,'triangle',.13,at,SND.mus);
+  if(st%2===0&&i%2===0)tone(mf(MEL[st%32]-12),beat*1.7,'square',.07,at,SND.mus);
+  return beat}
+const B_ROOT=[40,36,38,35],B_CH=[[52,55,59],[48,52,55],[50,54,57],[47,51,54]];
+const B_MEL=[71,0,71,74,76,0,74,71, 72,0,72,76,79,0,76,72, 74,0,74,78,81,79,78,74, 75,0,78,0,83,81,78,75];
+function battleStep(st,at){const step=.105,bar=Math.floor(st/16)%4,i=st%16,r=B_ROOT[bar];
+  if(i%2===0)tone(mf(r+(i%8===4?12:0)),step*1.7,'sawtooth',.2,at,SND.mus);
+  if(i===0||i===6||i===10)for(const n of [r+12,r+19,r+24])tone(mf(n),step*(i===0?2.4:1.3),'square',.06,at,SND.mus);
+  if(i%4===2)for(const n of B_CH[bar])tone(mf(n),step*.8,'triangle',.05,at,SND.mus);
+  if(i%2===0){const m=B_MEL[bar*8+i/2];if(m)tone(mf(m),step*1.8,'square',.075,at,SND.mus)}
+  if(i===0||i===8||i===10)kick(at);if(i===4||i===12)snare(at);if(i%2===0)hat(at);if(i===15&&bar===3)snare(at,.22);
+  return step}
+const K_ROOT=[38,34,31,33,38,39,38,33],K_CH=[[50,53,57],[46,50,53],[43,46,50],[45,49,52],[50,53,57],[51,55,58],[50,53,57],[45,49,52]];
+const K_MEL=[74,77, 74,70, 70,74, 73,76, 77,74, 75,79, 77,74, 73,69];
+function bossStep(st,at){const step=.115,bar=Math.floor(st/16)%8,i=st%16,r=K_ROOT[bar];
+  if(i===0){tone(mf(r-12),step*16,'triangle',.32,at,SND.mus);for(const n of K_CH[bar]){tone(mf(n),step*15,'triangle',.07,at,SND.mus);tone(mf(n),step*15,'sawtooth',.022,at,SND.mus)}}
+  if(i===0&&bar%2===0)noise(.9,.16,5200,at,SND.mus);
+  if(i===0||i===8){tone(95,.6,'sine',.6,at,SND.mus,38);tone(mf(r+24),1.2,'triangle',.05,at,SND.mus)}
+  if(i%4!==1)tone(mf(r),step*.9,'sawtooth',.19,at,SND.mus);
+  if(i%8===0){const m=K_MEL[bar*2+i/8];tone(mf(m),step*7.6,'triangle',.11,at,SND.mus);tone(mf(m-12),step*7.6,'square',.04,at,SND.mus)}
+  if(bar%2===1&&i>=12)tone(mf(r+12+[0,1,0,-1][i-12]),step*.9,'square',.06,at,SND.mus);
+  if(i%2===0)kick(at,.42);if(i===4||i===12)snare(at,.34);if(i%4===2)hat(at,.06);
+  return step}
+function musicTick(){const c=SND.ctx;if(!c)return;
+  const fn=SND.mode==='boss'?bossStep:SND.mode==='battle'?battleStep:themeStep;
+  while(SND.next<c.currentTime+.4){const st=SND.step++;SND.next+=fn(st,SND.next)}}
 function startMusic(){const c=audio();if(!c)return;if(c.state==='suspended')c.resume();if(SND.timer)return;SND.next=c.currentTime+.1;SND.timer=setInterval(musicTick,100)}
 function musicMode(m){if(SND.mode===m)return;SND.mode=m;SND.step=0;if(SND.ctx)SND.next=SND.ctx.currentTime+.05}
 document.addEventListener('pointerdown',()=>startMusic(),{capture:true});
