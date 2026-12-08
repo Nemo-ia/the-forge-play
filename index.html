@@ -158,6 +158,12 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 .win{color:var(--gold)}.loss{color:#ff6b6b}
 @media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}.arena{grid-template-columns:minmax(0,1fr)}.vs{grid-auto-flow:column;padding:0;align-items:center}.fighter{--c:clamp(30px,calc((100vw - 92px) / 6),48px)}}
 @media(max-width:600px){header h1{font-size:32px}.stats{margin-left:0}.insp{grid-template-columns:56px minmax(0,1fr)}.insp .art{width:56px;height:56px}.pip{width:24px;height:24px}.pip svg{width:16px;height:16px}.scene{aspect-ratio:4/3}}
+/* modo adm */
+#adm{position:fixed;right:12px;bottom:12px;z-index:70;display:grid;justify-items:end;gap:8px}
+.admb{background:#4a1d5c;border-color:var(--curse)}
+.admp{background:var(--panel);border:2px solid var(--curse);border-radius:12px;padding:12px;display:grid;gap:8px;width:min(300px,calc(100vw - 24px));max-height:70vh;overflow:auto;box-shadow:0 8px 30px #000a}
+.admp label{display:grid;gap:4px;font-size:14px}
+.admp select{font:inherit;font-size:16px;padding:6px;background:var(--panel2);color:var(--ink);border:1px solid var(--edge);border-radius:8px}
 /* heróis na escolha */
 .hero .por svg{animation:idle 1.4s steps(2) infinite;transform-origin:50% 100%}
 .hero:hover .por svg{animation-duration:.5s}
@@ -368,7 +374,8 @@ const COLS=6,ROWS=4,BENCH=7,LIVES=3,PER_FLOOR=8,FLOORS_TO_WIN=3;
 const NAMES=['Brasa_77','Martelo Torto','Lia da Serra','Corvo','Tibúrcio','Ana Faísca','Grimaldo','Zéfiro','Duda Ferro','Velho Bento','Rosa Cinza','Tonho Bigorna'];
 const RK='fornalha_run2',GK='fornalha_sombras',BK='fornalha_recorde',WK='fornalha_chefes';
 const bossWins=()=>{try{return+(localStorage.getItem(WK)||0)}catch(e){return 0}};
-const locked=h=>(h.lock||0)>bossWins();
+let ADM=false;
+const locked=h=>!ADM&&(h.lock||0)>bossWins();
 let uidN=Date.now()%100000;
 const uid=()=>'i'+(uidN++)+Math.random().toString(36).slice(2,5);
 const rnd=a=>a[Math.random()*a.length|0];
@@ -505,6 +512,7 @@ const itemCls=it=>`item r${DEFS[it.base].rar}${it.tier>1?' fz':''}${it.cursed?' 
 const effList=(e,cd,self,base)=>{let h='';if(cd)h+=`<li>Recarga <b>${cd}s</b></li>`;for(const k of KEYS)if(e[k]){const up=base&&base[k]!==e[k];h+=`<li class="k-${KCLS.includes(k)?k:'x'}${up?' up':''}">${LBL[k](e[k])}${up?' (com vizinhos)':''}</li>`}if(self)h+=`<li class="k-self">Fere você em <b>${self}</b> a cada uso</li>`;return h};
 
 function renderStats(){
+  renderAdm();
   if(!S||S.phase==='pick'){$('#stats').innerHTML='';return}
   const H=HEROES[S.hero];let hearts='';for(let i=0;i<LIVES;i++)hearts+=`<span class="${i<S.lives?'':'off'}">${spr('heart')}</span>`;
   $('#stats').innerHTML=`<span class="chip">${heroSpr()}${heroName()}</span><span class="chip">Andar ${S.floor}</span><span class="chip">${spr('coin')}${S.gold}</span><span class="chip hearts" aria-label="${S.lives} vidas">${hearts}</span><button id="reset" style="min-height:36px;padding:4px 12px">Recomeçar</button>`;
@@ -706,7 +714,7 @@ function startBattle(kind){
   const stage=`<div class="stage" id="stage" style="--wall:${F.wall};--floor:${F.floor};--glow:${F.glow}">${actor(B.p,'me',heroSpr())}${actor(B.o,'foe'+(big?' boss':''),spr(HEROES[B.o.hero].spr))}</div>`;
   $('#app').innerHTML=`<div class="arena">${stage}${fh(B.p,'fP','')}<div class="vs"><span class="px">VS</span><span class="t" id="bt">0,0s</span><div class="row" style="justify-content:center"><button data-act="speed" data-v="1" style="border-color:var(--gold)">1×</button><button data-act="speed" data-v="2">2×</button><button data-act="speed" data-v="4">4×</button></div><button data-act="skip">Pular</button></div>${fh(B.o,'fO',kind==='chefe'||kind==='elite'?'foe boss':'foe')}<div class="result" id="bres"></div></div>`;
   for(const[f,id,ac]of[[B.p,'#fP','.actor.me'],[B.o,'#fO','.actor.foe']]){const r=$(id),A=$(ac);f.ui={hp:r.querySelector('.hp i'),hpt:r.querySelector('.hpt'),st:r.querySelector('.st'),wrap:r.querySelector('.hpwrap'),ac:A,mv:A.querySelector('.mv')};f.acts.forEach(a=>{const e=r.querySelector(`[data-bi="${a.id}"]`);a.box=e;a.cdf=e&&e.querySelector('.cdf')})}
-  drawB();last=0;clearInterval(timer);timer=setInterval(loop,33);window.scrollTo(0,0);
+  drawB();renderAdm();last=0;clearInterval(timer);timer=setInterval(loop,33);window.scrollTo(0,0);
 }
 const FXP={dmg:'spark',burn:'flame',poison:'bubble',heal:'heal',leech:'leech',thorns:'thorn',fury:'fury',self:'blood',freeze:'snow'};
 const calm=()=>B.fast||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -758,7 +766,7 @@ function finishB(){if(B.shown)return;B.shown=true;const r=B.res,k=B.kind;
   for(const f of[B.p,B.o])if(f.ui&&f.ui.mv){f.ui.mv.classList.remove('hurt','cold');f.ui.mv.querySelector('.body').style.animationPlayState=f===L?'paused':''}
   if(L&&L.ui&&L.ui.mv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){L.ui.mv.classList.add('fall');W.ui.mv.classList.add('cheer')}
   $('#bres').innerHTML=`<h2 class="${r}">${txt}</h2><p style="margin:0">${sub}</p><button class="hot" data-act="cont">Continuar</button>`;
-  $('#bres').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('#bres').scrollIntoView({behavior:'smooth',block:'nearest'});renderAdm();
 }
 function applyResult(){
   const r=B.res,k=B.kind;B=null;
@@ -771,12 +779,49 @@ function applyResult(){
   nextRoom();
 }
 
+/* ---------- modo adm: só abre com o link secreto; o código guarda apenas o hash dele ---------- */
+const AK='fornalha_adm',AH='a823ad9409917622ddc3634913977b36eabec8109d4b32dcc09f09dfa57684d9';
+const clearHash=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(e2){}}};
+async function checkAdm(){
+  const h=location.hash.slice(1);
+  if(h==='sair-adm'){try{localStorage.removeItem(AK)}catch(e){}clearHash();return false}
+  let tok=h.startsWith('adm-')?h:'';if(!tok)try{tok=localStorage.getItem(AK)||''}catch(e){}
+  if(!tok||!window.crypto||!crypto.subtle)return false;
+  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(tok));
+  if([...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')!==AH)return false;
+  try{localStorage.setItem(AK,tok)}catch(e){}if(h)clearHash();return true}
+function renderAdm(){let el=$('#adm');if(!ADM){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='adm';document.body.appendChild(el)}
+  const open=el.dataset.open==='1',run=S&&S.phase!=='pick'&&S.phase!=='end';let h='';
+  if(open){h+=`<div class="admp"><b>Modo adm</b><p class="muted" style="margin:0">Vale só neste navegador. Todos os heróis estão liberados.</p>`;
+    if(!run)h+='<p style="margin:0">Comece uma jornada para ver mais opções.</p>';
+    else if(S.phase==='battle'){h+=B&&!B.done?'<div class="row"><button data-adm="win">Vencer a luta</button><button data-adm="lose">Perder a luta</button></div>':'<p style="margin:0">Clique em Continuar para ver as opções.</p>'}
+    else{h+=`<div class="row"><button data-adm="gold" data-v="10">+10 ouro</button><button data-adm="gold" data-v="100">+100 ouro</button><button data-adm="life">+1 vida</button></div>
+      <label>Item<select id="admItem">${Object.entries(DEFS).map(([k,d])=>`<option value="${k}">${d.n} (${['','comum','incomum','raro'][d.rar]})</option>`).join('')}</select></label><button data-adm="item">Pegar o item</button>
+      <label>Próxima sala<select id="admRoom">${Object.entries(ROOMS).map(([k,r])=>`<option value="${k}">${r.n}</option>`).join('')}</select></label><button data-adm="room">Ir para a sala</button>
+      <label>Andar<select id="admFloor">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===S.floor?' selected':''}>${n}. ${n>FLOORS_TO_WIN?'Profundezas '+(n-FLOORS_TO_WIN):FLOORS[n-1].n}</option>`).join('')}</select></label><button data-adm="floor">Ir para o andar</button>`}
+    h+='<button data-adm="exit">Sair do modo adm</button></div>'}
+  el.innerHTML=h+`<button class="admb" data-adm="toggle" aria-expanded="${open}">ADM</button>`}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-adm]');if(!t||!ADM)return;const a=t.dataset.adm,el=$('#adm');
+  if(a==='toggle'){el.dataset.open=el.dataset.open==='1'?'0':'1';return renderAdm()}
+  if(a==='exit'){try{localStorage.removeItem(AK)}catch(e){}ADM=false;return S&&S.phase==='battle'?renderAdm():render()}
+  if(a==='win'||a==='lose'){if(B&&!B.done)(a==='win'?B.o:B.p).hp=0;return}
+  if(!S)return;S.modal=null;
+  if(a==='gold')S.gold+=+t.dataset.v;
+  else if(a==='life'){if(S.lives<LIVES)heal();else toast('As vidas já estão cheias')}
+  else if(a==='item'){const it=mk($('#admItem').value);if(!giveItem(it))toast('Mochila e bancada cheias')}
+  else if(a==='room'){const k=$('#admRoom').value;if(k==='chefe')S.room=PER_FLOOR+1;S.doors=[k];S.entry=false;S.afterLoss=null;S.cur=k;S.say=k==='chefe'?ROOMS.chefe.say[0]:rnd(ROOMS[k].say);S.retry=false;S.sel=null;S.phase='reveal'}
+  else if(a==='floor'){const n=+$('#admFloor').value;S.floor=n;S.room=1;S.trail=[];S.endless=n>FLOORS_TO_WIN;S.entry=false;S.afterLoss=null;S.sel=null;rollDoors();S.phase='path'}
+  render()});
+const syncAdm=()=>checkAdm().then(v=>{if(v!==ADM){ADM=v;if(!S||S.phase!=='battle')render();else renderAdm()}}).catch(()=>{});
+window.addEventListener('hashchange',syncAdm);
+
 /* ---------- início ---------- */
 function start(data){
   let s=data&&data.phase?data:null;
   if(!s)try{s=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}
   if(s&&s.phase){S=s;if(S.phase==='battle')S.phase='reveal';S.modal=null;if(S.lives>LIVES)S.lives=LIVES;S.deaths=S.deaths||0}
-  render();
+  render();syncAdm();
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

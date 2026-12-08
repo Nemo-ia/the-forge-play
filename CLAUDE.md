@@ -56,6 +56,7 @@ O jogo inteiro está em **`index.html`**: JavaScript puro dentro de um bloco `{ 
   - espinhos (`thorns`): passivo, fere quem acerta você;
   - gelo (`freeze`): atrasa a recarga dos itens do inimigo, no máximo 1,5 s por uso.
 - **Palco da luta:** uma faixa no alto da luta mostra herói e inimigo grandes, frente a frente. Eles respiram, avançam ao atacar, tremem ao apanhar e soltam partículas (faísca, chama, bolha, gelo, cura, espinho). No fim, quem perde cai e quem vence pula. Tudo para com `prefers-reduced-motion`.
+- **Modo adm:** abre só com um link secreto que termina em `#adm-...`. O código guarda apenas o hash SHA-256 do código (`AH`), nunca o código. O dono guarda o link fora do repositório. O modo fica salvo em `fornalha_adm` e sai pelo botão "Sair do modo adm" ou pelo final `#sair-adm`. O painel libera todos os heróis e dá ouro, vida, qualquer item, escolha de sala, troca de andar e vitória ou derrota na luta. Para trocar o código, gere outro e troque o `AH`.
 - **Salvamento:** o `localStorage` usa as chaves antigas `fornalha_run2`, `fornalha_sombras` e `fornalha_recorde`, e a nova `fornalha_chefes` (chefes vencidos). Não renomeie essas chaves, ou os jogos salvos se perdem.
 
 ## Repositórios e publicação
