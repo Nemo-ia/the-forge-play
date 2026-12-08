@@ -361,7 +361,7 @@ tonic:["....kkkk....","....kBBk....",".....kk.....","....kssk....","...kmmmmk...
 vial2:[".....kk.....","....kwwk....",".....kk.....",".....kgk....","....kggk....","...kgGggk...","..kgggGggk..","..kgGgggGk..","..kggggggk..","...kGGGGk...","....kkkk....","............"],
 root:["....kGGk....","...kGggGk...","....kGGk....",".....kbk....","....kbBk....","...kbBbk....","..kbBkbBk...",".kbBk.kbBk..","kbBk...kbBk.","kBk.....kBk.","kk.......kk.","............"]
 });
-for(const k of['smith','archer','monk','rogue','paladin','pyro','barb']){SPR[k+'_1']=undead(SPR[k],1);SPR[k+'_2']=undead(SPR[k],2)}
+for(const k of['smith','archer','monk','rogue','paladin','pyro','barb','gambler']){SPR[k+'_1']=undead(SPR[k],1);SPR[k+'_2']=undead(SPR[k],2)}
 const SC={};
 const spr=k=>{if(SC[k])return SC[k];const rows=SPR[k],h=rows.length,w=Math.max(...rows.map(r=>r.length));let s='';rows.forEach((row,y)=>{for(let x=0;x<row.length;x++){const c=PAL[row[x]];if(c)s+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${c}"/>`}});return SC[k]=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`};
 
