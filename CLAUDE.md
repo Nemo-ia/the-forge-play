@@ -20,7 +20,8 @@ O jogo está em **`index.html`** (JavaScript puro dentro de um bloco `{ }`, CSS 
 - **Salas:**
   - luta
   - elite (deixa um item)
-  - mercador (com bigorna para forjar)
+  - mercador (loja; o botão "Atualizar loja" sorteia novos itens e custa 1 ouro, dobrando a cada clique na mesma visita: `S.rr`, `openShop()`)
+  - forja: funde itens diferentes; a primeira fusão é grátis e as outras custam `max(15, 3× o preço normal)` (`S.forjaFree`, `fuseCost()`)
   - tesouro
   - fogueira (+1 vida)
   - mistério, com quatro eventos: altar, andarilho, armadilha e fonte
@@ -33,7 +34,8 @@ O jogo está em **`index.html`** (JavaScript puro dentro de um bloco `{ }`, CSS 
 - **Início:** a jornada começa no Mercador da entrada.
 - **Mochila e forja:**
   - A mochila (6×4) e a bancada (7 espaços) podem ser reorganizadas a qualquer hora.
-  - Comprar, vender e forjar só acontecem no Mercador.
+  - Comprar e vender só acontecem no Mercador.
+  - Itens iguais (mesma base) se fundem a qualquer hora em que a mochila esteja aberta, pelo preço normal. Itens diferentes só se fundem na sala Forja (`canFuse()`).
   - Forjar soma os efeitos dos dois itens e o resultado fica com o formato do item de baixo.
   - Itens vizinhos se fortalecem.
   - Itens que não são quadrados giram 90°: tecla R ou botão direito durante o arraste, ou o botão "Girar ↻" do inspetor.
