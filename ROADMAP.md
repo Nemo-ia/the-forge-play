@@ -25,9 +25,9 @@ Decisões do dono em 08/12/2026. Cada fase é testada e publicada antes da próx
 - Níveis de dificuldade, desafio diário (com ranking próprio) e coleção de itens e inimigos.
 - Tutorial guiado e versão para celular.
 
-## Fase 4: multijogador
-- Fantasmas de outros jogadores (PlayFab) aparecendo na masmorra.
-- Modo Arena separado, com ranking próprio.
+## Fase 4: multijogador (feita)
+- Fantasmas de outros jogadores (PlayFab) em 40% das lutas comuns da masmorra.
+- Arena: rodadas de loja e luta contra fantasmas, 10 vitórias e depois infinita. Sem ranking por enquanto.
 
 ## Fase 5: masmorra em grupo (ao vivo)
 - Dois modos: **cada um com sua mochila** e **mochila compartilhada**.
