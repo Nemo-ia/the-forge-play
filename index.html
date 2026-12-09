@@ -158,6 +158,8 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp .slotc{border:2px dashed var(--edge);border-radius:10px;padding:8px;min-height:90px;display:grid;gap:4px;justify-items:center;align-content:start;text-align:center;font-size:14px}.cmp .art{width:48px;height:48px}.cmp .art svg{width:100%;height:100%}
 .cmpt{width:100%;font-size:14px;border-collapse:collapse;margin-top:8px}.cmpt td{padding:2px 4px;text-align:center}.cmpt td:first-child{text-align:left;color:var(--mute)}.cmpt .bt{color:var(--poison);font-weight:700}
 .k-use{color:var(--gold)}.item.spent{opacity:.3;filter:grayscale(1)}.mech{margin:0;max-width:520px;color:#ffb3a0}.relics{display:grid;gap:8px}.rslots{display:flex;gap:8px;flex-wrap:wrap}.rslot{width:64px;height:64px;border:2px dashed var(--edge);border-radius:10px;display:grid;place-items:center;background:var(--panel2);padding:6px;color:var(--mute);font-size:11px;text-align:center}.rslot svg{width:70%;height:70%}.rslot.on{border-style:solid;border-color:var(--gold);cursor:pointer}.rinv{display:flex;gap:8px;flex-wrap:wrap}.rinv button{display:flex;gap:6px;align-items:center;min-height:40px;font-size:14px}.rinv svg{width:22px;height:22px}
+button.lockbtn.on{border-color:var(--gold);color:var(--gold);background:#3a2a10}
+.held{color:var(--gold);margin:-4px 0 8px}
 #luck{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:2px solid var(--gold);border-radius:12px;padding:12px 14px;z-index:61;box-shadow:0 8px 24px #000a;cursor:pointer}
 #luck.bad{border-color:#d8343a}#luck .por{width:56px;flex:none}#luck h3{margin:0 0 4px}#luck p{margin:4px 0}#luck .god{font-style:italic}#luck .god.bad{color:#ff8a80}#luck button{margin-top:6px}
 #tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--panel2);border:2px solid var(--gold);border-radius:12px;padding:12px 14px;z-index:60;box-shadow:0 8px 24px #000a}#tip p{margin:0 0 8px}
@@ -271,7 +273,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:500}
 </header>
 <main id="app"></main>
 <div id="layer"></div>
-<script src="i18n.js?v=20261208g"></script>
+<script src="i18n.js?v=20261209a"></script>
 <script>
 {
 const PAL={k:'#1a1110',w:'#f4f1ea',s:'#b3bec7',d:'#5d666e',b:'#a86e3c',B:'#62401f',o:'#ff7a1f',y:'#ffd24a',r:'#d8343a',g:'#82d64e',G:'#2f7a2a',p:'#a56be0',c:'#6cc4ff',n:'#e8ae7f',h:'#3a2a20',m:'#a59e95',M:'#5e5852',z:'#8fae6a',Z:'#56703f',F:'#b5524a',e:'#d9d0bc',i:'#d6f4ff',u:'#4a8fe0',R:'#8e1f2c'};
@@ -626,7 +628,8 @@ const canFuse=(a,b)=>!fuseBlock(a,b);
 /* na Forja a primeira fusão de itens diferentes é grátis; as outras custam caro (iguais pagam o preço normal) */
 const fuseCost=(a,b)=>{const c=inForja()&&!sameKind(a,b)?(S.forjaFree?0:Math.max(15,forgeCost(a,b)*3)):forgeCost(a,b);return has('martelo')?Math.ceil(c/2):c};
 /* atualizar a loja: o preço começa em 1 a cada visita e dobra a cada clique */
-const openShop=()=>{S.rr=1;S.cmp=null;reseed('s'+(S.deaths||0));rollShop();S.sel=null;S.phase='shop'};
+/* trancar a loja: os itens que sobraram esperam no próximo Mercador (S.lock); destranca ao atualizar ou ao comprar tudo */
+const openShop=()=>{S.rr=1;S.cmp=null;reseed('s'+(S.deaths||0));if(S.lock&&S.shop&&S.shop.some(x=>x))S.held=true;else{S.lock=false;S.held=false;rollShop()}S.sel=null;S.phase='shop'};
 const adj=(a,b)=>{const ox=a.x<b.x+b.w&&b.x<a.x+a.w,oy=a.y<b.y+b.h&&b.y<a.y+a.h;return(ox&&(a.y+a.h===b.y||b.y+b.h===a.y))||(oy&&(a.x+a.w===b.x||b.x+b.w===a.x))};
 function effective(items,H){
   const fc=famCount(items),L=f=>famLv(fc[f]||0);
@@ -815,7 +818,7 @@ function manageHtml(){
   else if(shop&&S.sel&&S.sel[0]==='s'){const x=sk(S.shop[+S.sel.slice(1)]);if(x){const it=mk(x.k,x.q),c=shopPrice(x.k,x.q);insp=`<div class="insp"><div class="art">${spr(it.spr)}</div><div><h3>${itemN(x.k)}</h3><div class="muted">${qTag(x.q)} · ${famN(x.k)} · ${it.w}×${it.h} · ${it.cd?T('ativo'):T('passivo')} · ${T('custa {0}',c)}</div><ul>${effList(it.e,it.cd,it.self,null,it.base)}</ul><div class="row" style="margin-top:10px"><button data-act="buy" data-i="${S.sel.slice(1)}" ${S.gold<c?'disabled':''}>${T('Comprar')}</button></div></div></div>`}}
   if(S.cmp)insp=cmpHtml();
   const shopHtml=S.shop.map((x0,i)=>{const x=sk(x0);if(!x)return`<div class="card empty">${T('Vendido')}</div>`;const d=DEFS[x.k],c=shopPrice(x.k,x.q);return`<div class="card q${x.q}${S.gold<c?' poor':''}${S.sel==='s'+i?' sel':''}${S.cmp&&S.cmp.includes('s'+i)?' sel':''}" data-shop="${i}"><div class="art">${spr(d.spr)}</div><div class="nm">${itemN(x.k)}</div>${qTag(x.q)}<div class="pr">${spr('coin')}${c}</div></div>`}).join('');
-  const top=shop?`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:24px">${S.arena?T('Arena · rodada {0}',S.round):S.entry?T('Mercador da entrada'):S.afterLoss?T('Mercador das cinzas'):T('Mercador')}</h2>${expBtn()}<button data-act="reroll" ${S.gold<(S.rr||1)?'disabled':''} title="${T('O preço dobra a cada clique')}">${T('Atualizar loja · {0} ouro',S.rr||1)}</button></div>${S.afterLoss?`<div class="row" style="gap:12px;margin:-4px 0 10px;align-items:center"><div style="width:56px;flex:none">${heroSpr()}</div><p class="muted" style="margin:0">${S.saved?T('A Pena de fênix queimou no seu lugar.'):T('Você cai e perde 1 vida.')+TURN[form()]} ${T('Um mercador espera ao seu lado: gaste o que juntou e volte mais forte.')}</p></div>`:''}<div class="shop">${shopHtml}</div></div>
+  const top=shop?`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:24px">${S.arena?T('Arena · rodada {0}',S.round):S.entry?T('Mercador da entrada'):S.afterLoss?T('Mercador das cinzas'):T('Mercador')}</h2>${expBtn()}<button data-act="reroll" ${S.gold<(S.rr||1)?'disabled':''} title="${S.lock?T('Atualizar destranca a loja.'):T('O preço dobra a cada clique')}">${T('Atualizar loja · {0} ouro',S.rr||1)}</button><button data-act="lock" class="lockbtn${S.lock?' on':''}" title="${T('Os itens que sobrarem esperam por você no próximo Mercador.')}">${S.lock?'🔒 '+T('Loja trancada'):'🔓 '+T('Trancar loja')}</button></div>${S.held&&S.lock?`<p class="held">🔒 ${T('Os itens que você trancou esperaram por você.')}</p>`:''}${S.afterLoss?`<div class="row" style="gap:12px;margin:-4px 0 10px;align-items:center"><div style="width:56px;flex:none">${heroSpr()}</div><p class="muted" style="margin:0">${S.saved?T('A Pena de fênix queimou no seu lugar.'):T('Você cai e perde 1 vida.')+TURN[form()]} ${T('Um mercador espera ao seu lado: gaste o que juntou e volte mais forte.')}</p></div>`:''}<div class="shop">${shopHtml}</div></div>
    <div class="zones"><div class="zone sell" data-zone="sell"><b>${T('Vender')}</b>${T('Solte um item aqui para receber metade do valor.')}</div><div class="zone" style="border-color:#7a5640"><b style="color:var(--ember)">${T('Bigorna do mercador')}</b>${T('Solte um item sobre outro de mesmo nome e nível para fundir e subir de nível. Itens diferentes só se fundem na Forja.')}</div></div>`
    :forja?`<div class="panel"><h2 style="font-size:24px">${T('Forja')}</h2><p class="muted" style="margin:4px 0 0">${T('Aqui itens diferentes se fundem: solte um item sobre outro. O resultado fica com o formato do item de baixo; o nome muda e o nível fica.')}</p><p class="${S.forjaFree?'ok':'muted'}" style="margin:6px 0 0">${S.forjaFree?T('A primeira fusão é grátis.'):T('A fusão grátis já foi usada. As próximas custam caro.')}</p></div>`
    :altar?`<div class="zones"><div class="zone altar" data-zone="altar"><b>${T('Altar sombrio')}</b>${T('Solte aqui um item ativo: +50% de efeito, mas ele fere você em 2 a cada uso. Só uma oferenda.')}</div></div>`
@@ -851,7 +854,7 @@ function renderModal(){
 let tt=0;const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),2000)};
 
 /* ---------- ações ---------- */
-function buy(i,it){const x=sk(S.shop[i]);if(!x)return null;const c=shopPrice(x.k,x.q);if(S.gold<c){toast(T('Ouro insuficiente'));return null}S.gold-=c;S.shop[i]=null;sfx('coin');return it||mk(x.k,x.q)}
+function buy(i,it){const x=sk(S.shop[i]);if(!x)return null;const c=shopPrice(x.k,x.q);if(S.gold<c){toast(T('Ouro insuficiente'));return null}S.gold-=c;S.shop[i]=null;if(!S.shop.some(x=>x)){S.lock=false;S.held=false}sfx('coin');return it||mk(x.k,x.q)}
 function sell(it){sfx('coin');track('sells');S.gold+=Math.max(1,Math.floor(it.value/2));removeIt(it);if(S.sel===it.id)S.sel=null}
 function curse(it){if(!it.cd)return toast(T('Só itens ativos podem ser amaldiçoados'));if(it.cursed)return toast(T('Este item já está amaldiçoado'));for(const k of ACT)if(it.e[k])it.e[k]=Math.round(it.e[k]*1.5);it.self+=2;it.cursed=true;
   track('curses');S.msg={ic:'eye',t:T('O altar aceitou'),d:T('{0} volta pulsando. Mais forte, e com sede.',nameOf(it))};S.phase='msg'}
@@ -900,7 +903,8 @@ document.addEventListener('click',ev=>{
   else if(a==='ev')evAct(t.dataset.a);
   else if(a==='take'){const L=sk(S.loot[+t.dataset.i]),it=mk(L.k,L.q);if(!giveItem(it))return toast(T('Mochila e bancada cheias. Venda algo no Mercador ou leve as moedas.'));S.msg={ic:it.spr,t:T('Achado!'),d:T('{0} agora é seu.',nameOf(it))};S.phase='msg';render()}
   else if(a==='takegold'){const g=8+power();S.gold+=g;sfx('coin');S.msg={ic:'coin',t:T('Moedas'),d:T('Você enche os bolsos com {0} ouros.',g)};S.phase='msg';render()}
-  else if(a==='reroll'){const c=S.rr||1;if(S.gold<c)return toast(T('Ouro insuficiente'));S.gold-=c;S.rr=c*2;sfx('coin');track('rerolls');rollShop();S.sel=null;if(S.cmp)S.cmp=S.cmp.filter(r=>r[0]!=='s');render()}
+  else if(a==='reroll'){const c=S.rr||1;if(S.gold<c)return toast(T('Ouro insuficiente'));S.gold-=c;S.lock=false;S.held=false;S.rr=c*2;sfx('coin');track('rerolls');rollShop();S.sel=null;if(S.cmp)S.cmp=S.cmp.filter(r=>r[0]!=='s');render()}
+  else if(a==='lock'){S.lock=!S.lock;sfx('coin');toast(S.lock?T('Loja trancada: estes itens esperam no próximo Mercador.'):T('Loja destrancada.'));render()}
   else if(a==='buy'){const i=+t.dataset.i,x=sk(S.shop[i]);if(!x)return;const it=mk(x.k,x.q);if(!(fitsAny(it)||S.bench.length<BENCH))return toast(T('Sem espaço'));if(!buy(i,it))return;giveItem(it);S.sel=it.id;render()}
   else if(a==='sell'){const it=find(S.sel);if(it)sell(it);render()}
   else if(a==='rot'){const it=find(S.sel);if(it)rotateSel(it)}

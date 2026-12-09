@@ -20,7 +20,7 @@ O jogo está em **`index.html`** (JavaScript puro dentro de um bloco `{ }`, CSS 
 - **Salas:**
   - luta
   - elite (deixa um item)
-  - mercador (loja; o botão "Atualizar loja" sorteia novos itens e custa 1 ouro, dobrando a cada clique na mesma visita: `S.rr`, `openShop()`)
+  - mercador (loja; o botão "Atualizar loja" sorteia novos itens e custa 1 ouro, dobrando a cada clique na mesma visita: `S.rr`, `openShop()`); o botão "Trancar loja" guarda os itens que sobraram para o próximo Mercador, inclusive em outro andar (`S.lock`, `S.held`). Atualizar a loja ou comprar tudo destranca
   - forja: funde itens diferentes; a primeira fusão é grátis e as outras custam `max(15, 3× o preço normal)` (`S.forjaFree`, `fuseCost()`)
   - tesouro
   - fogueira (+1 vida)

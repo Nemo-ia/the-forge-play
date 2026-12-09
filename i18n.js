@@ -5,6 +5,13 @@ pt:{
  'HOWTO':'Cada andar tem {0} salas e um chefe. Nas setas você não sabe o que vem: luta, elite, mercador, tesouro, fogueira, forja ou mistério. Só o que está na mochila luta. Solte um item sobre outro de mesmo nome e nível, a qualquer hora, para <b>forjar</b> e subir de nível (itens diferentes só se fundem na sala Forja, onde o nome muda e o nível fica). O resultado fica com o formato do item de baixo e recebe 50% dos atributos do de cima, menos se o de cima for de raridade menor. Cada item tem uma raridade, de comum a cósmico, e uma família: 3 itens da mesma família na mochila dão um bônus, e 5 dão o bônus em dobro. Passivos (como pedra, fole, runa, presa e bigorna) fortalecem os vizinhos que encostam neles. Espinhos ferem quem acerta você. Gelo atrasa os itens do inimigo. Roubo de vida transforma parte do dano em cura. Cada chefe vencido libera um herói novo. Queimadura fere a cada segundo e diminui; veneno fere e não passa. Depois de 20s a fúria da masmorra fere os dois lados. Perder uma luta custa 1 vida. Consumíveis disparam uma vez na luta e somem. Alguns inimigos têm mecânicas próprias, mostradas antes da luta. O Mercador vende espaço extra na mochila. Relíquias raras caem de chefes, elites e baús e são colocadas antes da jornada. Vença {1} chefes para conquistar The Forge.'
 },
 en:{
+"Atualizar destranca a loja.":"Refreshing unlocks the shop.",
+"Os itens que sobrarem esperam por você no próximo Mercador.":"Items left over wait for you at the next Merchant.",
+"Loja trancada":"Shop locked",
+"Trancar loja":"Lock shop",
+"Loja trancada: estes itens esperam no próximo Mercador.":"Shop locked: these items will wait at the next Merchant.",
+"Loja destrancada.":"Shop unlocked.",
+"Os itens que você trancou esperaram por você.":"The items you locked waited for you.",
 "Gambler":"Gambler",
 "Depois de cada luta, a sorte mexe num item da mochila: forja instantânea, sobe de nível, amaldiçoa ou quebra (25% cada).":"After each fight, luck meddles with an item in the backpack: instant forge, level up, curse or break (25% each).",
 "Chegue ao andar 5 na dificuldade 5 ou maior para liberar.":"Reach floor 5 on difficulty 5 or higher to unlock.",
@@ -382,6 +389,13 @@ en:{
  'Convidado':'Guest'
 },
 es:{
+"Atualizar destranca a loja.":"Actualizar desbloquea la tienda.",
+"Os itens que sobrarem esperam por você no próximo Mercador.":"Los objetos que queden te esperan en el próximo Mercader.",
+"Loja trancada":"Tienda bloqueada",
+"Trancar loja":"Bloquear tienda",
+"Loja trancada: estes itens esperam no próximo Mercador.":"Tienda bloqueada: estos objetos esperan en el próximo Mercader.",
+"Loja destrancada.":"Tienda desbloqueada.",
+"Os itens que você trancou esperaram por você.":"Los objetos que bloqueaste te esperaron.",
 "Gambler":"Gambler",
 "Depois de cada luta, a sorte mexe num item da mochila: forja instantânea, sobe de nível, amaldiçoa ou quebra (25% cada).":"Después de cada combate, la suerte toca un objeto de la mochila: forja instantánea, sube de nivel, lo maldice o lo rompe (25% cada uno).",
 "Chegue ao andar 5 na dificuldade 5 ou maior para liberar.":"Llega al piso 5 en dificultad 5 o mayor para desbloquear.",
